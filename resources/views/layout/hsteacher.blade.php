@@ -112,12 +112,32 @@
                                     </a>
                                 </li>
 
+                            </ul>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link has-arrow" href="#" aria-expanded="false">
+                                <span class="d-flex">
+                                    <i class="ti ti-report-search"></i>
+                                </span>
+                                <span class="hide-menu">Assessment Record</span>
+                            </a>
+                            <ul aria-expanded="false" class="collapse first-level">
                                 <li class="sidebar-item">
                                     <a href="{{ route('high_school.assessment_record') }}" class="sidebar-link">
                                         <div class="round-16 d-flex align-items-center justify-content-center">
                                             <i class="ti ti-circle"></i>
                                         </div>
-                                        <span class="hide-menu">Assessment Record</span>
+                                        <span class="hide-menu">Internal</span>
+                                    </a>
+                                </li>
+
+                                <li class="sidebar-item">
+                                    <a href="{{ route('high_school.kurmer_assessment') }}" class="sidebar-link">
+                                        <div class="round-16 d-flex align-items-center justify-content-center">
+                                            <i class="ti ti-circle"></i>
+                                        </div>
+                                        <span class="hide-menu">Kurmer</span>
                                     </a>
                                 </li>
 

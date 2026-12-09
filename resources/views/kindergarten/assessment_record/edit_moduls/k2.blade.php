@@ -24,7 +24,7 @@
 
                         <button type="submit" class="btn btn-danger mb-3">Simpan</button>
 
-                        <p>Assessment Record <b>{{ $assessment->name . ' - ' . $assessment->class }}</b></p>
+                        <p>Assessment Record <b>{{ $assessment->name . ' - ' . $assessment->class . ' - ' . $assessment->academic_year . ' - ' . $assessment->term  }}</b></p>
 
                         @php
                         $options = ['', 'I', 'G', 'S', 'E'];
@@ -92,14 +92,14 @@
                         'LITERACY' => [
                         'Copy Words' => 'copy_words',
                         'Write 3 letters word' => 'write_3_letters',
-                        // 'Write blend consonant word' => 'write_blend_consonant',
+                        'Write blend consonant word' => 'write_blend_consonant',
                         'Build 3 letters word' => 'build_3_letters',
                         'Read 3 letters word' => 'read_3_letters',
                         'Read 3 letters word phrase' => 'build_3_letters_word_phrase',
                         'Read 3 letters word sentence' => 'build_3_letters_word_sentence',
-                        // 'Identify blend consonant sound' => 'identify_blend_consonant',
-                        // 'Build blend consonant word' => 'build_blend_consonant',
-                        // 'Read blend consonant word' => 'read_blend_consonant_word',
+                        'Identify blend consonant sound' => 'identify_blend_consonant',
+                        'Build blend consonant word' => 'build_blend_consonant',
+                        'Read blend consonant word' => 'read_blend_consonant_word',
                         // 'Read blend consonant phrase' => 'read_blend_consonant_phrase',
                         // 'Read blend consonant sentence' => 'read_blend_consonant_sentence',
                         ],
@@ -111,10 +111,10 @@
                         'Understand units and tens' => 'understand_units_and_tens',
                         'Able to add objects' => 'able_to_add_objects',
                         'Sequence numbers' => 'sequence_numbers',
-                        // 'Understand odd and even numbers' => 'understand_odd_and_even_numbers',
-                        // 'Compare tall height' => 'compare_tall_height',
-                        // 'Compare short height' => 'compare_short_height',
-                        // 'Able to subtract objects' => 'able_to_subtract_objects',
+                        'Understand odd and even numbers' => 'understand_odd_and_even_numbers',
+                        'Compare tall height' => 'compare_tall_height',
+                        'Compare short height' => 'compare_short_height',
+                        'Able to subtract objects' => 'able_to_subtract_objects',
                         // 'Recognize time (half past)' => 'recognize_time_half_past',
                         // 'Able to add numbers' => 'able_to_add_numbers',
                         // 'Able to subtract numbers' => 'able_to_subtract_numbers',
@@ -126,7 +126,7 @@
                         'Recognizing letters' => 'indo_recognizing_letters',
                         'Recognizing syllables' => 'indo_recognizing_syllables',
                         'Reading words' => 'indo_reading_words',
-                        // 'Reading phrase' => 'indo_reading_phrase',
+                        'Reading phrase' => 'indo_reading_phrase',
                         // 'Reading sentence' => 'indo_reading_sentence',
                         // 'Reading comprehension story' => 'indo_reading_comprehension_story',
                         ],

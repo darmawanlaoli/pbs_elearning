@@ -18,6 +18,7 @@ class HwWsScheduleController extends Controller
     {
         $title = 'HW & WS Schedule';
         $path = 'Schedule';
+        $id_teacher = session('id');
 
         $search = $request->input('search');
         if($search == null) {
@@ -28,6 +29,7 @@ class HwWsScheduleController extends Controller
         }else {
             $schedule = DB::table('hw_ws_schedules')
                 ->join('primary_teachers', 'hw_ws_schedules.id_teacher', '=', 'primary_teachers.id')
+                ->where('id_teacher', $id_teacher)
                 ->select('hw_ws_schedules.*', 'primary_teachers.name as teacher_name')
                 ->get();
         }
@@ -54,6 +56,7 @@ class HwWsScheduleController extends Controller
                 'subject' => 'required|string|max:255',
                 'kind_of_assessment' => 'required|string|max:255',
                 'class' => 'required|string|max:255',
+                'no_of_assessment' => 'required|integer|min:1|max:5',
             ],
 
         );
@@ -78,6 +81,7 @@ class HwWsScheduleController extends Controller
             'term' => $request->term,
             'subject' => $request->subject,
             'class' => $request->class,
+            'no_of_assessment' => $request->no_of_assessment,
         ]);
 
         return redirect()->route('primary.hw_ws_schedule')->with('success', 'Jadwal HW & WS berhasil ditambahkan!');
@@ -85,11 +89,10 @@ class HwWsScheduleController extends Controller
 
     public function edit(string $id)
     {
-        $title = 'Edit Cabang';
-        $path = 'Master Data';
-        return redirect()->route('primary.hw_ws_schedule')->with('success', 'Fitur edit sedang dalam tahap pengembangan!');
-        $branch = Branch::findOrFail($id);
-        return view('superadmin.cabang.edit', compact('title', 'path', 'branch'));
+        $title = 'Edit Schedule';
+        $path = 'Schedule';
+        $schedule = HwWsSchedule::findOrFail($id);
+        return view('primary.hw_ws_schedule.edit', compact('title', 'path', 'schedule'));
     }
 
     public function update(Request $request, $id){

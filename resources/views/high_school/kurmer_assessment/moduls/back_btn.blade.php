@@ -1,6 +1,6 @@
 @if(session('role') == 'hsteacher')
 
-<a href="{{ route('high_school.assessment_record') }}" class="btn btn-secondary">
+<a href="{{ route('high_school.kurmer_assessment') }}" class="btn btn-secondary">
     <i class="fa-solid fa-circle-arrow-left"></i> Back
 </a>
 

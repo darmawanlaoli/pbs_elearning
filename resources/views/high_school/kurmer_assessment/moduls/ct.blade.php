@@ -8,7 +8,7 @@
                 <th colspan="5">SUMMATIVE ASSESSEMENT (SA)</th>
                 <th rowspan="2">STS</th>
                 <th rowspan="2">PROJECT</th>
-                <th rowspan="2">TOTAL <br> TERM 1</th>
+                <th rowspan="2">TOTAL</th>
             </tr>
             <tr class="text-center">
                 {{-- Formative --}}
@@ -16,19 +16,32 @@
                 <th>FA 2</th>
                 <th>FA 3</th>
                 <th>FA 4</th>
-                <th class="bg-success">TOTAL</th>
+                <th class="bg-success">AVG FA</th>
 
                 {{-- SUMMATIVE --}}
                 <th>HW 1</th>
                 <th>HW 2</th>
                 <th>WS 1</th>
                 <th>WS 2</th>
-                <th class="bg-success">TOTAL</th>
+                <th class="bg-success">AVG SA</th>
             </tr>
         </thead>
         <tbody>
             @foreach($assessments as $ass)
-            <tr data-student-id="{{ $ass->id }}">
+            @php
+            // Ambil semua komponen nilai
+            $komponen_nilai = [$ass->ku1, $ass->ku2, $ass->hw1, $ass->hw2];
+
+            // Filter hanya yang berisi angka (mengabaikan null, string kosong, atau teks)
+            $nilai_terisi = array_filter($komponen_nilai, 'is_numeric');
+
+            // Hitung rata-rata hanya berdasarkan tugas yang sudah ada nilainya
+            $total_tugas = count($nilai_terisi);
+            $rata_rata_sa = $total_tugas > 0 ? round(array_sum($nilai_terisi) / $total_tugas) : '-';
+            @endphp
+
+            <tr data-student-id="{{ $ass->id }}" data-avg-sa="{{ $rata_rata_sa == '-' ? '' : $rata_rata_sa }}"
+                data-sts="{{ $ass->ku_total ?? '' }}" data-project="{{ $ass->dk_total ?? '' }}">
                 <td>{{ $loop->iteration }}</td>
                 <td>{{ $ass->name }}</td>
 
@@ -68,24 +81,15 @@
 
                 {{-- Total Summative (Dinamis & Aman) --}}
                 <td class="text-center">
-                    @php
-                    // Ambil semua komponen nilai
-                    $komponen_nilai = [$ass->ku1, $ass->ku2, $ass->hw1, $ass->hw2];
-
-                    // Filter hanya yang berisi angka (mengabaikan null, string kosong, atau teks)
-                    $nilai_terisi = array_filter($komponen_nilai, 'is_numeric');
-
-                    // Hitung rata-rata hanya berdasarkan tugas yang sudah ada nilainya
-                    $total_tugas = count($nilai_terisi);
-                    $rata_rata_sa = $total_tugas > 0 ? round(array_sum($nilai_terisi) / $total_tugas) : '-';
-                    @endphp
-
                     <strong>{{ $rata_rata_sa }}</strong>
                 </td>
 
                 <td class="text-center">{{ $ass->ku_total ?? '-' }}</td>
                 <td class="text-center">{{ $ass->dk_total ?? '-' }}</td>
-                <td></td>
+                <td>
+                    <input type="number" value="{{ $ass->total_kurmer ?? '' }}" class="score-input total-kurmer-input"
+                        name="students[{{ $ass->id }}][total_kurmer]" readonly>
+                </td>
 
             </tr>
             @endforeach
@@ -94,126 +98,73 @@
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const rows = document.querySelectorAll('tbody tr');
 
-        rows.forEach(row => {
-            // === Element Definitions ===
-            const ctInput = row.querySelector('.ct-input');
-            const ctAvgInput = row.querySelector('.ct-avg-input');
+document.addEventListener('DOMContentLoaded', function () {
 
-            const kuInputs = row.querySelectorAll('.ku-input');
-            const kuAvgInput = row.querySelector('.ku-avg-input');
+    function calculateTotalFA(row) {
+        const inputs = row.querySelectorAll('.fa-input');
+        const totalInput = row.querySelector('.ku-final-input');
 
-            const hwInputs = row.querySelectorAll('.hw-input');
-            const hwAvgInput = row.querySelector('.hw-avg-input');
+        let total = 0;
+        let count = 0;
 
-            const kuAttInput = row.querySelector('.ku-att-input');
-            const kuFinalInput = row.querySelector('.ku-final-input');
+        inputs.forEach(input => {
+            const value = input.value.trim();
 
-            const dkInputs = row.querySelectorAll('.dk-input');
-            const dkAvgInput = row.querySelector('.dk-avg-input');
-            const dkAttInput = row.querySelector('.dk-att-input');
-            const dkFinalInput = row.querySelector('.dk-final-input');
-
-            // === Hitung Knowledge & Understanding (CT + KU + HW + Att) ===
-            function calculateKUSection() {
-                // 1. Chapter Test (60%)
-                let ctVal = parseFloat(ctInput.value);
-                let ctAvg = 0;
-                if (!isNaN(ctVal)) {
-                    ctAvg = ctVal * 0.60;
-                    ctAvgInput.value = ctAvg.toFixed(0);
-                } else {
-                    ctAvgInput.value = '';
-                }
-
-                // 2. Exercise / KU (25%)
-                let kuTotal = 0, kuCount = 0;
-                kuInputs.forEach(input => {
-                    const value = parseFloat(input.value);
-                    if (!isNaN(value)) { kuTotal += value; kuCount++; }
-                });
-                let kuAvg = 0;
-                if (kuCount > 0) {
-                    kuAvg = (kuTotal / kuCount) * 0.25;
-                    kuAvgInput.value = kuAvg.toFixed(0);
-                } else {
-                    kuAvgInput.value = '';
-                }
-
-                // 3. Homework / HW (10%)
-                let hwTotal = 0, hwCount = 0;
-                hwInputs.forEach(input => {
-                    const value = parseFloat(input.value);
-                    if (!isNaN(value)) { hwTotal += value; hwCount++; }
-                });
-                let hwAvg = 0;
-                if (hwCount > 0) {
-                    hwAvg = (hwTotal / hwCount) * 0.10;
-                    hwAvgInput.value = hwAvg.toFixed(0);
-                } else {
-                    hwAvgInput.value = '';
-                }
-
-                // 4. Validasi Attendance KU
-                let att = parseFloat(kuAttInput.value);
-                if (isNaN(att)) att = 0;
-                if (att > 5) { att = 5; kuAttInput.value = 5; }
-                if (att < 0) { att = 0; kuAttInput.value = 0; }
-
-                // 5. Final Score (CT 60% + KU 25% + HW 10% + Att)
-                if (!isNaN(ctVal) || kuCount > 0 || hwCount > 0 || kuAttInput.value !== '') {
-                    const finalScore = ctAvg + kuAvg + hwAvg + att;
-                    kuFinalInput.value = finalScore.toFixed(0);
-                } else {
-                    kuFinalInput.value = '';
-                }
+            if (value !== '' && !isNaN(value)) {
+                total += parseFloat(value);
+                count++;
             }
-
-            // === Hitung Demonstrate Knowledge ===
-            function calculateDK() {
-                let dkTotal = 0, dkCount = 0;
-                dkInputs.forEach(input => {
-                    const value = parseFloat(input.value);
-                    if (!isNaN(value)) { dkTotal += value; dkCount++; }
-                });
-
-                let dkAvg = 0;
-                if (dkCount > 0) {
-                    dkAvg = (dkTotal / dkCount) * 0.95;
-                    dkAvgInput.value = dkAvg.toFixed(0);
-                } else {
-                    dkAvgInput.value = '';
-                }
-
-                // Validasi Attendance DK
-                let att = parseFloat(dkAttInput.value);
-                if (isNaN(att)) att = 0;
-                if (att > 5) { att = 5; dkAttInput.value = 5; }
-                if (att < 0) { att = 0; dkAttInput.value = 0; }
-
-                // Final Score DK
-                if (dkCount > 0 || dkAttInput.value !== '') {
-                    const finalScore = dkAvg + att;
-                    dkFinalInput.value = finalScore.toFixed(0);
-                } else {
-                    dkFinalInput.value = '';
-                }
-            }
-
-            // === Event Listeners ===
-            ctInput.addEventListener('input', calculateKUSection);
-            kuInputs.forEach(input => input.addEventListener('input', calculateKUSection));
-            hwInputs.forEach(input => input.addEventListener('input', calculateKUSection));
-            kuAttInput.addEventListener('input', calculateKUSection);
-
-            dkInputs.forEach(input => input.addEventListener('input', calculateDK));
-            dkAttInput.addEventListener('input', calculateDK);
-
-            // === Initial Calculation Saat Halaman Dimuat ===
-            calculateKUSection();
-            calculateDK();
         });
+
+        let avgFA = '';
+
+        if (count > 0) {
+            avgFA = total / count;
+            totalInput.value = avgFA.toFixed(0);
+        } else {
+            totalInput.value = '';
+        }
+
+        calculateTotalKurmer(row);
+    }
+
+    function calculateTotalKurmer(row) {
+
+        const avgFAInput = row.querySelector('.ku-final-input');
+        const totalKurmerInput = row.querySelector('.total-kurmer-input');
+
+        const avgFA = parseFloat(avgFAInput.value);
+        const avgSA = parseFloat(row.dataset.avgSa);
+        const sts = parseFloat(row.dataset.sts);
+        const project = parseFloat(row.dataset.project);
+
+        const values = [avgFA, avgSA, sts, project];
+
+        // Pastikan seluruh komponen nilai sudah tersedia
+        if (values.every(value => !isNaN(value))) {
+
+            const total = (avgFA + avgSA + sts + project) / 4;
+
+            totalKurmerInput.value = total.toFixed(0);
+
+        } else {
+            totalKurmerInput.value = '';
+        }
+    }
+
+    document.querySelectorAll('tr[data-student-id]').forEach(row => {
+
+        row.querySelectorAll('.fa-input').forEach(input => {
+            input.addEventListener('input', function () {
+                calculateTotalFA(row);
+            });
+        });
+
+        calculateTotalFA(row);
+
     });
+
+});
+
 </script>

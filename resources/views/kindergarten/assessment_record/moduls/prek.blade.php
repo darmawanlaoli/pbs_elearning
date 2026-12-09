@@ -146,9 +146,9 @@
                 <td class="text-center">{{ $assesment->recognize_sound_of_i_l_t_f_k }}</td>
                 <td class="text-center">{{ $assesment->recognize_shape_of_i_l_t_f_k }}</td>
                 <td class="text-center">{{ $assesment->trace_alphabets_of_i_l_t_f_k }}</td>
-                <td class="text-center no-t1">{{ $assesment->recognize_sound_of_r_n_m_c_a_d_g }}</td>
-                <td class="text-center no-t1">{{ $assesment->recognize_shape_of_r_n_m_c_a_d_g }}</td>
-                <td class="text-center no-t1">{{ $assesment->trace_alphabets_r_n_m_c_a_d_g }}</td>
+                <td class="text-center {{ $assessment->term == 'Term 1' ? 'no-t1' : '' }}">{{ $assesment->recognize_sound_of_r_n_m_c_a_d_g }}</td>
+                <td class="text-center {{ $assessment->term == 'Term 1' ? 'no-t1' : '' }}">{{ $assesment->recognize_shape_of_r_n_m_c_a_d_g }}</td>
+                <td class="text-center {{ $assessment->term == 'Term 1' ? 'no-t1' : '' }}">{{ $assesment->trace_alphabets_r_n_m_c_a_d_g }}</td>
                 <td class="text-center no-t1">{{ $assesment->recognize_sound_of_h_b_p_e_o_q_s }}</td>
                 <td class="text-center no-t1">{{ $assesment->recognize_shape_of_h_b_p_e_o_q_s }}</td>
                 <td class="text-center no-t1">{{ $assesment->trace_alphabets_h_b_p_e_o_q_s }}</td>
@@ -159,10 +159,10 @@
                 <td class="text-center">{{ $assesment->recognize_colors_green_orange_purple }}</td>
                 <td class="text-center">{{ $assesment->identify_number_0_5 }}</td>
                 <td class="text-center">{{ $assesment->understand_quantity_0_5 }}</td>
-                <td class="text-center no-t1">{{ $assesment->identify_shapes_square_circle_triangle }}</td>
-                <td class="text-center no-t1">{{ $assesment->discriminate_long_and_short }}</td>
-                <td class="text-center no-t1">{{ $assesment->identify_number_6_9 }}</td>
-                <td class="text-center no-t1">{{ $assesment->understand_quantity_6_9 }}</td>
+                <td class="text-center {{ $assessment->term == 'Term 1' ? 'no-t1' : '' }}">{{ $assesment->identify_shapes_square_circle_triangle }}</td>
+                <td class="text-center {{ $assessment->term == 'Term 1' ? 'no-t1' : '' }}">{{ $assesment->discriminate_long_and_short }}</td>
+                <td class="text-center {{ $assessment->term == 'Term 1' ? 'no-t1' : '' }}">{{ $assesment->identify_number_6_9 }}</td>
+                <td class="text-center {{ $assessment->term == 'Term 1' ? 'no-t1' : '' }}">{{ $assesment->understand_quantity_6_9 }}</td>
                 <td class="text-center no-t1">{{ $assesment->recognize_shapes_rectangle_diamond_oval }}</td>
                 <td class="text-center no-t1">{{ $assesment->identify_number_10_12 }}</td>
                 <td class="text-center no-t1">{{ $assesment->understand_quantity_10_12 }}</td>

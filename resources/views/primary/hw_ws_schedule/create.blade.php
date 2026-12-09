@@ -100,7 +100,7 @@
                     </div>
 
                     <div class="mb-3 position-relative">
-                        <label class="control-label col-form-label">HW/WS</label>
+                        <label class="control-label col-form-label">Assessment Type</label>
                         <div class="input-group">
                             <select name="kind_of_assessment" class="form-control @error('kind_of_assessment') is-invalid @enderror">
                                 <option value="" disabled selected>Select HW/WS</option>
@@ -110,6 +110,21 @@
                                 <option value="Writing">Writing</option>
                             </select>
                             @error('kind_of_assessment')
+                            <div class="invalid-feedback">{{$message}}</div>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <div class="mb-3 position-relative">
+                        <label class="control-label col-form-label">No. of assessments</label>
+                        <div class="input-group">
+                            <select name="no_of_assessment" class="form-control @error('no_of_assessment') is-invalid @enderror">
+                                <option value="" disabled selected>No. of assessments</option>
+                                @for ($i = 1; $i <= 5; $i++)
+                                    <option value="{{ $i }}">{{ $i }}</option>
+                                @endfor
+                            </select>
+                            @error('no_of_assessment')
                             <div class="invalid-feedback">{{$message}}</div>
                             @enderror
                         </div>

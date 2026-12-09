@@ -135,6 +135,12 @@ class KindergartenAssesmentRecordDetail  extends Model
         'trace_alphabets_of_i_l_t_f_k',
         'recognize_sound_of_r_n_m_c_a_d_g',
         'recognize_sound_of_i_l_t_f_k',
+        'trace_alphabets_of_i_l_t',
+        'recognize_shape_of_i_l_t',
+        'understand_quantity_concept',
+        'discriminate_big_and_small',
+        'recognize_shapes_circle_triangle_square',
+
 
         'able_to_jump',
         'trace_vertical_lines',
@@ -179,6 +185,11 @@ class KindergartenAssesmentRecordDetail  extends Model
         'able_to_eat_independetly',
         'able_to_match_object',
         'recognize_colors_red_yellow_blue',
+        'recognize_shapes_circle_triangle_square',
+        'discriminate_big_and_small',
+        'understand_quantity_concept',
+
+
 
         'audio_reading',
         'spelling',

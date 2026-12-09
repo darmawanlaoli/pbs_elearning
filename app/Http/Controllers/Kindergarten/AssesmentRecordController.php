@@ -75,12 +75,14 @@ class AssesmentRecordController extends Controller
             'is_confirmed' => 'accepted',
         ]);
 
-        $cekData = KindergartenAssesmentRecordDetail::where('class', $request->class)->first();
+        // $cekData = KindergartenAssesmentRecordDetail::where('class', $request->class)->first();
 
         $cekData = DB::table('kindergarten_assesment_records')
             ->join('kindergarten_assesment_record_details', 'kindergarten_assesment_records.id', '=', 'kindergarten_assesment_record_details.id_assesment')
             ->select('kindergarten_assesment_records.class','kindergarten_assesment_records.id', 'kindergarten_assesment_records.academic_year', 'kindergarten_assesment_record_details.class', 'kindergarten_assesment_records.term')
             ->where('kindergarten_assesment_records.class', $request->class)
+            ->where('kindergarten_assesment_records.term', $request->term)
+            ->where('kindergarten_assesment_records.academic_year', $request->academic_year)
             ->first();
 
         if ($cekData != NULL) {
@@ -147,7 +149,22 @@ class AssesmentRecordController extends Controller
     {
         $title = 'Edit Assessment Record';
         $path = 'Assessment Record';
-        $assessment = KindergartenAssesmentRecordDetail::findOrFail($id);
+        // $assessment = KindergartenAssesmentRecordDetail::findOrFail($id);
+        $assessment = KindergartenAssesmentRecordDetail::query()
+            ->join(
+                'kindergarten_assesment_records',
+                'kindergarten_assesment_record_details.id_assesment',
+                '=',
+                'kindergarten_assesment_records.id'
+            )
+            ->select([
+                'kindergarten_assesment_record_details.*',
+                'kindergarten_assesment_records.term',
+                'kindergarten_assesment_records.academic_year',
+                // tambahkan kolom lain yang dibutuhkan
+            ])
+            ->where('kindergarten_assesment_record_details.id', $id)
+            ->firstOrFail();
         $class = $assessment->class;
 
         if (str_contains($class, 'K2')) {
@@ -225,8 +242,10 @@ class AssesmentRecordController extends Controller
 
         // $assessments = DB::table('kindergarten_assesment_record_details')->where('id_assesment', $id)->where('teachers', $teacher)->orderBy('teachers', 'ASC')->orderBy('name', 'ASC')->get();
 
-        $assessments = DB::table('kindergarten_assesment_record_details')->where('id_assesment', $id)->where('teachers', $teacher)->orderBy('teachers', 'ASC')->orderBy('name', 'ASC')->get();
-        return view('kindergarten/assessment_record/input', compact('title', 'path', 'assessments'));
+        $assessment = DB::table('kindergarten_assesment_records')->where('id', $id)->first();
+
+        $assessments = DB::table('kindergarten_assesment_record_details')->where('id_assesment', $id)->orderBy('teachers', 'ASC')->orderBy('name', 'ASC')->get();
+        return view('kindergarten/assessment_record/input', compact('title', 'path', 'assessments', 'assessment'));
     }
 
     // public function inputAction(Request $request)
@@ -323,7 +342,7 @@ class AssesmentRecordController extends Controller
         $title = 'Report Data';
         $path = 'Report';
         $teacher = session('name');
-        $assessments = DB::table('kindergarten_assesment_record_details')->where('id_assesment', $id)->where('teachers', $teacher)->orderBy('name', 'ASC')->get();
+        $assessments = DB::table('kindergarten_assesment_record_details')->where('id_assesment', $id)->orderBy('name', 'ASC')->get();
         return view('kindergarten/assessment_record/report_data', compact('title', 'path', 'assessments'));
     }
 
@@ -371,8 +390,6 @@ class AssesmentRecordController extends Controller
             $assessment = DB::table('kindergarten_assesment_records')->where('id', $id)->first();
             $report = DB::table('kindergarten_assesment_record_details')->where('name', $student)->orderBy('name', 'ASC')->first();
         }
-
-
 
         return view('kindergarten/assessment_record/print_preview', compact('title', 'path', 'assessments', 'assessment', 'student', 'report', 'request'));
     }

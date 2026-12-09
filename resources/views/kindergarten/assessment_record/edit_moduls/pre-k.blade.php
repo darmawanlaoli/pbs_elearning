@@ -24,7 +24,7 @@
 
                         <button type="submit" class="btn btn-danger mb-3">Simpan</button>
 
-                        <p>Assessment Record <b>{{ $assessment->name . ' - ' . $assessment->class }}</b></p>
+                        <p>Assessment Record <b>{{ $assessment->name . ' - ' . $assessment->class . ' - ' . $assessment->academic_year . ' - ' . $assessment->term }}</b></p>
 
                         @php
                         $options = ['', 'I', 'G', 'S', 'E'];
@@ -97,9 +97,9 @@
                         'Recognize shape of i, l, t, f, k' => 'recognize_shape_of_i_l_t_f_k',
                         'Trace alphabets: i, l, t, f, k' => 'trace_alphabets_of_i_l_t_f_k',
 
-                        // 'Recognize sound of r, n, m, c, a, d, g' => 'recognize_sound_of_r_n_m_c_a_d_g',
-                        // 'Recognize shape of r, n, m, c, a, d, g' => 'recognize_shape_of_r_n_m_c_a_d_g',
-                        // 'Trace alphabets: r, n, m, c, a, d, g' => 'trace_alphabets_r_n_m_c_a_d_g',
+                        'Recognize sound of r, n, m, c, a, d, g' => 'recognize_sound_of_r_n_m_c_a_d_g',
+                        'Recognize shape of r, n, m, c, a, d, g' => 'recognize_shape_of_r_n_m_c_a_d_g',
+                        'Trace alphabets: r, n, m, c, a, d, g' => 'trace_alphabets_r_n_m_c_a_d_g',
 
                         // 'Recognize sound of h, b, p, e, o, q, s' => 'recognize_sound_of_h_b_p_e_o_q_s',
                         // 'Recognize shape of h, b, p, e, o, q, s' => 'recognize_shape_of_h_b_p_e_o_q_s',
@@ -115,10 +115,10 @@
                         'Recognize colors: green, orange, purple' => 'recognize_colors_green_orange_purple',
                         'Identify number 0-5' => 'identify_number_0_5',
                         'Understand quantity 0-5' => 'understand_quantity_0_5',
-                        // 'Identify shapes: square, circle, triangle' => 'identify_shapes_square_circle_triangle',
-                        // 'Discriminate long and short' => 'discriminate_long_and_short',
-                        // 'Identify number 6-9' => 'identify_number_6_9',
-                        // 'Understand quantity 6-9' => 'understand_quantity_6_9',
+                        'Identify shapes: square, circle, triangle' => 'identify_shapes_square_circle_triangle',
+                        'Discriminate long and short' => 'discriminate_long_and_short',
+                        'Identify number 6-9' => 'identify_number_6_9',
+                        'Understand quantity 6-9' => 'understand_quantity_6_9',
                         // 'Recognize shapes: rectangle, diamond, oval' => 'recognize_shapes_rectangle_diamond_oval',
                         // 'Identify number 10-12' => 'identify_number_10_12',
                         // 'Understand quantity 10-12' => 'understand_quantity_10_12',

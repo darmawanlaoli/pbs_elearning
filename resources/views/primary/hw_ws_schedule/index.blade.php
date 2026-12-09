@@ -42,7 +42,7 @@
                                 <th>Academic Year - Term</th>
                                 <th>Class</th>
                                 <th>Subject</th>
-                                <th>Kind of Assessment</th>
+                                <th>Assessment Type</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -56,7 +56,7 @@
                                 <td>{{ $item->academic_year }} - {{ $item->term }}</td>
                                 <td>{{ $item->class }}</td>
                                 <td>{{ $item->subject }}</td>
-                                <td>{{ $item->kind_of_assessment }}</td>
+                                <td style="white-space: pre;">{{ $item->kind_of_assessment }} {{ $item->no_of_assessment }}</td>
                                 <td><a href="{{ route('primary.hw_ws_schedule.edit', $item->id) }}" class="btn btn-primary btn-sm">Edit</a></td>
                             </tr>
                             @endforeach

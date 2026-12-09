@@ -24,7 +24,7 @@
 
                         <button type="submit" class="btn btn-danger mb-3">Simpan</button>
 
-                        <p>Assessment Record <b>{{ $assessment->name . ' - ' . $assessment->class }}</b></p>
+                        <p>Assessment Record <b>{{ $assessment->name . ' - ' . $assessment->class . ' - ' . $assessment->academic_year . ' - ' . $assessment->term }}</b></p>
 
                         <div class="table-responsive">
 
@@ -713,6 +713,22 @@
                                     </td>
                                 </tr>
 
+                                @if($assessment->term == 'Term 2' || $assessment->term == 'Term 3' || $assessment->term == 'Term 4')
+                                <tr>
+                                    <td>Copy words</td>
+                                    <td>
+                                        <select name="copy_words" class="form-select">
+                                            @foreach(['', 'I', 'G', 'S', 'E'] as $option)
+                                            <option value="{{ $option }}" @selected(old('copy_words', $assessment->copy_words ?? '') ==
+                                                $option)>
+                                                {{ $option }}
+                                            </option>
+                                            @endforeach
+                                        </select>
+                                    </td>
+                                </tr>
+                                @endif
+
                                 <tr>
                                     <td>Recognize sound of the alphabets</td>
                                     <td>
@@ -740,6 +756,64 @@
                                         </select>
                                     </td>
                                 </tr>
+
+                                @if($assessment->term == 'Term 2' || $assessment->term == 'Term 3' || $assessment->term == 'Term 4')
+                                <tr>
+                                    <td>Identify first sound of 3 letters word</td>
+                                    <td>
+                                        <select name="identify_first_sound" class="form-select">
+                                            @foreach(['', 'I', 'G', 'S', 'E'] as $option)
+                                            <option value="{{ $option }}" @selected(old('identify_first_sound', $assessment->identify_first_sound ?? '') ==
+                                                $option)>
+                                                {{ $option }}
+                                            </option>
+                                            @endforeach
+                                        </select>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Identify second sound of 3 letters word</td>
+                                    <td>
+                                        <select name="identify_second_sound" class="form-select">
+                                            @foreach(['', 'I', 'G', 'S', 'E'] as $option)
+                                            <option value="{{ $option }}" @selected(old('identify_second_sound', $assessment->identify_second_sound ?? '') ==
+                                                $option)>
+                                                {{ $option }}
+                                            </option>
+                                            @endforeach
+                                        </select>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Identify third sound of 3 letters word</td>
+                                    <td>
+                                        <select name="identify_third_sound" class="form-select">
+                                            @foreach(['', 'I', 'G', 'S', 'E'] as $option)
+                                            <option value="{{ $option }}" @selected(old('identify_third_sound', $assessment->identify_third_sound ?? '') ==
+                                                $option)>
+                                                {{ $option }}
+                                            </option>
+                                            @endforeach
+                                        </select>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Build 3 letters word</td>
+                                    <td>
+                                        <select name="build_3_letters_word" class="form-select">
+                                            @foreach(['', 'I', 'G', 'S', 'E'] as $option)
+                                            <option value="{{ $option }}" @selected(old('build_3_letters_word', $assessment->build_3_letters_word ?? '') ==
+                                                $option)>
+                                                {{ $option }}
+                                            </option>
+                                            @endforeach
+                                        </select>
+                                    </td>
+                                </tr>
+                                @endif
 
                                 <tr>
                                     <td>Identify shapes</td>
@@ -824,6 +898,53 @@
                                         </select>
                                     </td>
                                 </tr>
+
+                                @if($assessment->term == 'Term 2' || $assessment->term == 'Term 3' || $assessment->term == 'Term 4')
+                                <tr>
+                                    <td>Discriminate more and less</td>
+                                    <td>
+                                        <select name="discriminate_more_less" class="form-select">
+                                            @foreach(['', 'I', 'G', 'S', 'E'] as $option)
+                                            <option value="{{ $option }}" @selected(old('discriminate_more_less', $assessment->discriminate_more_less ?? '')
+                                                ==
+                                                $option)>
+                                                {{ $option }}
+                                            </option>
+                                            @endforeach
+                                        </select>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Understand ones and ten</td>
+                                    <td>
+                                        <select name="understand_ones_and_ten" class="form-select">
+                                            @foreach(['', 'I', 'G', 'S', 'E'] as $option)
+                                            <option value="{{ $option }}" @selected(old('understand_ones_and_ten', $assessment->understand_ones_and_ten ?? '')
+                                                ==
+                                                $option)>
+                                                {{ $option }}
+                                            </option>
+                                            @endforeach
+                                        </select>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Able to add objects</td>
+                                    <td>
+                                        <select name="able_to_add_objects" class="form-select">
+                                            @foreach(['', 'I', 'G', 'S', 'E'] as $option)
+                                            <option value="{{ $option }}" @selected(old('able_to_add_objects', $assessment->able_to_add_objects ?? '')
+                                                ==
+                                                $option)>
+                                                {{ $option }}
+                                            </option>
+                                            @endforeach
+                                        </select>
+                                    </td>
+                                </tr>
+                                @endif
 
                                 {{-- Additional Programs --}}
 

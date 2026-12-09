@@ -15,6 +15,7 @@ class HwWsSchedule extends Model
         'term',
         'subject',
         'class',
+        'no_of_assessment',
         'created_at',
         'updated_at',
         'deleted_at',

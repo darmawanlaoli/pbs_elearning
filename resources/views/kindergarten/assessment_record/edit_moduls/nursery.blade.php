@@ -24,7 +24,7 @@
 
                         <button type="submit" class="btn btn-danger mb-3">Simpan</button>
 
-                        <p>Assessment Record <b>{{ $assessment->name . ' - ' . $assessment->class }}</b></p>
+                        <p>Assessment Record <b>{{ $assessment->name . ' - ' . $assessment->class . ' - ' . $assessment->academic_year . ' - ' . $assessment->term }}</b></p>
 
                         @php
                         $options = ['', 'I', 'G', 'S', 'E'];
@@ -85,14 +85,22 @@
 
                         'LITERACY' => [
                         'Trace vertical lines' => 'trace_vertical_lines',
-                        'Able to match object or picture' => 'able_to_match_object',
+                        'Trace horizontal lines' => 'trace_horizontal_lines',
+                        'Recognize sound of i, l, t' => 'recognize_sound_of_i_l_t',
+                        'Recognize shape of i, l, t' => 'recognize_shape_of_i_l_t',
+                        'Trace alphabets i, l, t' => 'trace_alphabets_of_i_l_t',
                         ],
 
                         'MATHEMATICS' => [
+                        'Able to match object or picture' => 'able_to_match_object',
                         'Recognize colors red, yellow, blue' => 'recognize_colors_red_yellow_blue',
+                        'Recognize shapes circle, triangle, square' => 'recognize_shapes_circle_triangle_square',
+                        'Discriminate big and small' => 'discriminate_big_and_small',
+                        'Understand quantity concept' => 'understand_quantity_concept',
                         ],
                         ];
                         @endphp
+
 
                         <table class="table table-bordered">
 

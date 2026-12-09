@@ -25,10 +25,13 @@
     </div>
     <div class="widget-content searchable-container list">
 
-
         <div class="card card-custome">
 
             <div class="card-body">
+
+                <a href="{{ route('high_school.kurmer_assessment.cp') }}" class="btn btn-sm btn-primary m-1">
+                    <i class="ti ti-book"></i> Capaian Pembelajaran
+                </a>
 
                 <div class="table-responsive">
                     <table class="table search-table align-middle text-nowrap">
@@ -44,12 +47,10 @@
                             @forelse ($assesments as $assesment)
                             <tr class="bg-danger">
                                 <td>{{ $loop->iteration }}</td>
-                                <td>{{ $assesment->academic_year . ' - ' . $assesment->term }}</td>
+                                <td>{{ $assesment->academic_year }} - {{ $assesment->term }}</td>
                                 <td>{{ $assesment->teacher }}</td>
                                 <td>{{ $assesment->class }}</td>
                                 <td>{{ $assesment->subject }}</td>
-
-                                @if($academicyears['term'] == $assesment->term)
                                 <td class="d-flex">
 
                                     <div class="d-flex justify-content-center gap-1 flex-wrap">
@@ -59,13 +60,10 @@
                                         <a href="{{ route('high_school.kurmer_assessment.input', $assesment->id) }}" class="btn btn-sm btn-success m-1">
                                             <i class="ti ti-pencil"></i> Input
                                         </a>
+
                                     </div>
 
                                 </td>
-                                @else
-                                <td class="text-center"><span class="btn btn-sm btn-danger"><i class="ti ti-lock"></i></span></td>
-                                <td class="text-center"><span class="btn btn-sm btn-danger"><i class="ti ti-lock"></i></span></td>
-                                @endif
                             <tr>
 
                                 @empty

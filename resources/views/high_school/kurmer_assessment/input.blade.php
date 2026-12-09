@@ -71,7 +71,8 @@
         thead tr:nth-child(1) th {
             position: sticky;
             top: 0;
-            height: 25px; /* Mengunci tinggi baris pertama */
+            height: 25px;
+            /* Mengunci tinggi baris pertama */
             z-index: 10;
             background-clip: padding-box;
         }
@@ -79,8 +80,10 @@
         /* Baris ke-2 Header */
         thead tr:nth-child(2) th {
             position: sticky;
-            top: 25px; /* Sama dengan tinggi baris ke-1 */
-            height: 25px; /* WAJIB DITAMBAHKAN agar kalkulasi baris ke-3 presisi */
+            top: 25px;
+            /* Sama dengan tinggi baris ke-1 */
+            height: 25px;
+            /* WAJIB DITAMBAHKAN agar kalkulasi baris ke-3 presisi */
             z-index: 10;
             background-clip: padding-box;
         }
@@ -88,7 +91,8 @@
         /* Baris ke-3 Header (Baru) */
         thead tr:nth-child(3) th {
             position: sticky;
-            top: 50px; /* Hasil penjumlahan tinggi baris ke-1 (25px) + baris ke-2 (25px) */
+            top: 50px;
+            /* Hasil penjumlahan tinggi baris ke-1 (25px) + baris ke-2 (25px) */
             z-index: 10;
             background-clip: padding-box;
         }
@@ -140,90 +144,110 @@
     <div class="container-fluid">
         <!-- 1. FORM SUBMIT DIPINDAH KE ATAS / LUAR (TIDAK TERLIHAT DI LAYOUT) -->
         @if (session('role') == 'hsteacher')
-            @if ($assessment->submitted_at == null)
-                <form id="form-submit-assessment"
-                    action="{{ route('high_school.assessment_record.submit', $assessment->id) }}" method="POST"
-                    style="display: none;">
-                    @csrf
-                    @method('PUT')
-                </form>
-            @endif
+        @if ($assessment->submitted_at == null)
+        <form id="form-submit-assessment" action="{{ route('high_school.assessment_record.submit', $assessment->id) }}"
+            method="POST" style="display: none;">
+            @csrf
+            @method('PUT')
+        </form>
+        @endif
         @endif
 
         <!-- 2. FORM UTAMA (SAVE) -->
-        <form action="{{ route('high_school.assessment_record.input_action') }}" method="POST">
+        <form action="{{ route('high_school.kurmer_assessment.input_action') }}" method="POST">
             @csrf
             @method('PUT')
 
             <div class="m-2 d-flex align-items-center gap-2">
-                @include('high_school.assessment_record.moduls.back_btn')
+                @include('high_school.kurmer_assessment.moduls.back_btn')
 
 
                 @if(session('role') == 'hsteacher' && session('homeroom') == null)
-                    @if ($assessment->submitted_at == null)
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fa-regular fa-floppy-disk"></i> Save
-                    </button>
-                    @endif
-                @else
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fa-regular fa-floppy-disk"></i> Save
-                    </button>
+                @if ($assessment->submitted_at == null)
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-regular fa-floppy-disk"></i> Save
+                </button>
                 @endif
-
-
-
+                @else
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-regular fa-floppy-disk"></i> Save
+                </button>
+                @endif
 
                 @include('high_school.assessment_record.moduls.assessment_list_btn')
 
 
                 <!-- Teks ini otomatis terdorong ke paling kanan -->
-                    <span class="ms-auto fw-bold text-primary">
-                        {{ 'Kurmer Assessment Record ' . $assessment->class . ' - ' . $assessment->subject }}
-                    </span>
+                <span class="ms-auto fw-bold text-primary">
+                    {{ $assessment->class . ' - ' . $assessment->subject }}
+
+                    @if (session('role') == 'hsteacher')
+
+
+                    <!-- TAMPILAN TOMBOL SUBMIT TETAP DI SINI -->
+                    @if ($assessment->submitted_at == null)
+                    <!-- Ditambahkan atribut form="form-submit-assessment" -->
+                    <button type="submit" form="form-submit-assessment" class="btn btn-success">
+                        <i class="fa-solid fa-circle-arrow-right"></i> Submit
+                    </button>
+                    @else
+                    <i>Sudah submit pada {{ $assessment->submitted_at }}</i>
+                    @endif
+
+                    @elseif (session('role') == 'hsadmin')
+                    <i>Disubmit pada {{ $assessment->submitted_at }}</i>
+                    @endif
+                </span>
             </div>
 
             <div class="container-fluid">
+                <small>
+                    Pada saat menginput assessment record, pastikan tombol "Save" diklik secara berkala
+                    agar data tidak hilang.
+                    Jika Anda ingin menutup halaman ini, pastikan semua data sudah tersimpan.
+                </small>
 
                 @if (
-                    $assessment->subject == 'Physical Education' ||
-                        $assessment->subject == 'Music' ||
-                        $assessment->subject == 'Performing Arts' ||
-                        $assessment->subject == 'Digital Marketing' ||
-                        $assessment->subject == 'Art' ||
-                        $assessment->subject == 'Visual Art' ||
-                        $assessment->subject == 'Design and Technology')
-                    @include('high_school.kurmer_report.moduls.non_ct')
+                $assessment->subject == 'Physical Education' ||
+                $assessment->subject == 'Music' ||
+                $assessment->subject == 'Performing Arts' ||
+                $assessment->subject == 'Digital Marketing' ||
+                $assessment->subject == 'Art' ||
+                $assessment->subject == 'Visual Art' ||
+                $assessment->subject == 'Design and Technology')
+                @include('high_school.assessment_record.moduls.non_ct')
                 @elseif ($assessment->subject == 'IMYC')
-                    @include('high_school.assessment_record.moduls.imyc')
+                @include('high_school.assessment_record.moduls.imyc')
                 @elseif ($assessment->subject == 'Entrepreneurship')
-                    @include('high_school.assessment_record.moduls.entrepreneurship')
+                @include('high_school.assessment_record.moduls.entrepreneurship')
                 @elseif ($assessment->subject == 'PKN' ||
-                        $assessment->subject == 'IPA' ||
-                        $assessment->subject == 'IPS' ||
-                        $assessment->subject == 'Religious Education' ||
-                        $assessment->subject == 'Sosiologi' ||
-                        $assessment->subject == 'Sejarah' ||
-                        $assessment->subject == 'Ekonomi' ||
-                        $assessment->subject == 'Geografi' ||
-                        $assessment->subject == 'Biologi' ||
-                        $assessment->subject == 'Kimia' ||
-                        $assessment->subject == 'Fisika' ||
-                        $assessment->subject == 'Japanese'
-                    )
-                    @include('high_school.kurmer_assessment.moduls.ct')
+                $assessment->subject == 'IPA' ||
+                $assessment->subject == 'IPS' ||
+                $assessment->subject == 'Religious Education' ||
+                $assessment->subject == 'Sosiologi' ||
+                $assessment->subject == 'Sejarah' ||
+                $assessment->subject == 'Ekonomi' ||
+                $assessment->subject == 'Geografi' ||
+                $assessment->subject == 'Biologi' ||
+                $assessment->subject == 'Kimia' ||
+                $assessment->subject == 'Fisika' ||
+                $assessment->subject == 'Japanese'||
+                $assessment->subject == 'Math'
+                )
+                @include('high_school.kurmer_assessment.moduls.ct')
                 @elseif ($assessment->subject == 'English' ||
-                        $assessment->subject == 'Bahasa Indonesia')
-                    @include('high_school.assessment_record.moduls.language')
+                $assessment->subject == 'Bahasa Indonesia')
+                @include('high_school.kurmer_assess.moduls.language')
                 @elseif ($assessment->subject == 'Math' ||
-                        $assessment->subject == 'Matematika')
-                    @include('high_school.kurmer_assessment.moduls.ct')
+                $assessment->subject == 'Matematika')
+                @include('high_school.kurmer_assess.moduls.math')
                 @elseif ($assessment->subject == 'Unit of Inquiry')
-                    @include('high_school.assessment_record.moduls.uoi')
+                @include('high_school.assessment_record.moduls.uoi')
                 @else
                 <div class="card col-6 mx-auto text-center bg-warning fw-bold mt-5">
                     <div class="card-body">
-                        Form Assessment Record {{ $assessment->subject }} belum tersedia. <br> Silahkan coba beberapa saat lagi
+                        Form Assessment Record {{ $assessment->subject }} belum tersedia. <br> Silahkan coba beberapa
+                        saat lagi
                     </div>
                 </div>
                 @endif

@@ -224,6 +224,7 @@ class LoginController extends Controller
 
             session([
                 'role' => 'hsteacher',
+                'id' => $user->id,
                 'name' => $user->name,
                 'username' => $user->username,
                 'homeroom' => $user->homeroom,

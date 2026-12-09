@@ -54,14 +54,22 @@
                 <th>Participate in games</th>
                 <th>Trace alphabets</th>
                 <th>Copy alphabets</th>
+                <th>Copy Words</th>
                 <th>Recognize sound of the alphabets</th>
                 <th>Recognize shapes of the alphabets</th>
+                <th>Identify first sound of 3 letters word</th>
+                <th>Identify second sound of 3 letters word</th>
+                <th>Identify third sound of 3 letters word</th>
+                <th>Build 3 letters word</th>
                 <th>Identify shapes</th>
                 <th>Master quantity 0-10</th>
                 <th>Recognize shapes of the numbers</th>
                 <th>Sequence numbers</th>
                 <th>Compare small sizes</th>
                 <th>Compare big sizes</th>
+                <th>Discriminate more and less</th>
+                <th>Understand ones and ten</th>
+                <th>Able to add objects</th>
                 <th>Description</th>
                 <th>Score</th>
                 <th>Description</th>
@@ -281,11 +289,31 @@
                 </td>
 
                 <td class="text-center">
+                    {{ $assesment->copy_words }}
+                </td>
+
+                <td class="text-center">
                     {{ $assesment->recognize_sound_of_the_alphabets }}
                 </td>
 
                 <td class="text-center">
                     {{ $assesment->recognize_shapes_of_the_alphabets }}
+                </td>
+
+                <td class="text-center">
+                    {{ $assesment->identify_first_sound_of_3_letters_word }}
+                </td>
+
+                <td class="text-center">
+                    {{ $assesment->identify_second_sound_of_3_letters_word }}
+                </td>
+
+                <td class="text-center">
+                    {{ $assesment->identify_third_sound_of_3_letters_word }}
+                </td>
+
+                <td class="text-center">
+                    {{ $assesment->build_3_letters_word }}
                 </td>
 
                 <td class="text-center">
@@ -310,6 +338,18 @@
 
                 <td class="text-center">
                     {{ $assesment->compare_big_sizes }}
+                </td>
+
+                <td class="text-center">
+                    {{ $assesment->discriminate_more_and_less }}
+                </td>
+
+                <td class="text-center">
+                    {{ $assesment->understand_ones_and_ten }}
+                </td>
+
+                <td class="text-center">
+                    {{ $assesment->able_to_add_objects }}
                 </td>
 
                 <td class="text-center">
