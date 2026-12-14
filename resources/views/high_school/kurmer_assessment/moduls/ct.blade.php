@@ -87,8 +87,8 @@
                 <td class="text-center">{{ $ass->ku_total ?? '-' }}</td>
                 <td class="text-center">{{ $ass->dk_total ?? '-' }}</td>
                 <td>
-                    <input type="number" value="{{ $ass->total_kurmer ?? '' }}" class="score-input total-kurmer-input"
-                        name="students[{{ $ass->id }}][total_kurmer]" readonly>
+                    <input type="number" value="{{ $ass->kurmer_total ?? '' }}" class="score-input total-kurmer-input"
+                        name="students[{{ $ass->id }}][kurmer_total]" readonly>
                 </td>
 
             </tr>

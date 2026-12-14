@@ -42,6 +42,7 @@ class HsAssessmentRecordDetail extends Authenticatable
         'mandarin_able_to_pronounce',
         'is_able_to_transfer_the_words_listened_into_written_form',
         'mandarin_able_to_transfer_the_words',
+        'kurmer_total'
     ];
 
     /**

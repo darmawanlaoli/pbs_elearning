@@ -203,8 +203,8 @@ class KurmerAssessment extends Controller
         DB::transaction(function () use ($students) {
 
             foreach ($students as $assessmentId => $data) {
-
                 HsAssessmentRecordDetail::where('id', $assessmentId)
+
 
                     ->update([
                         'kurmer_fa1' => $data['kurmer_fa1'] ?? null,
@@ -212,7 +212,7 @@ class KurmerAssessment extends Controller
                         'kurmer_fa3' => $data['kurmer_fa3'] ?? null,
                         'kurmer_fa4' => $data['kurmer_fa4'] ?? null,
                         'kurmer_total_fa' => $data['kurmer_total_fa'] ?? null,
-                        'total_kurmer' => $data['total_kurmer'] ?? null,
+                        'kurmer_total' => $data['kurmer_total'] ?? null,
 
                 ]);
             }

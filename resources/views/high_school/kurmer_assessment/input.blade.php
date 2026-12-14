@@ -174,19 +174,17 @@
                 </button>
                 @endif
 
-                @include('high_school.assessment_record.moduls.assessment_list_btn')
-
+                @include('high_school.kurmer_assessment.moduls.assessment_list_btn')
 
                 <!-- Teks ini otomatis terdorong ke paling kanan -->
                 <span class="ms-auto fw-bold text-primary">
                     {{ $assessment->class . ' - ' . $assessment->subject }}
 
-                    @if (session('role') == 'hsteacher')
+                    {{-- @if (session('role') == 'hsteacher') --}}
 
 
                     <!-- TAMPILAN TOMBOL SUBMIT TETAP DI SINI -->
-                    @if ($assessment->submitted_at == null)
-                    <!-- Ditambahkan atribut form="form-submit-assessment" -->
+                    {{-- @if ($assessment->submitted_at == null)
                     <button type="submit" form="form-submit-assessment" class="btn btn-success">
                         <i class="fa-solid fa-circle-arrow-right"></i> Submit
                     </button>
@@ -196,7 +194,7 @@
 
                     @elseif (session('role') == 'hsadmin')
                     <i>Disubmit pada {{ $assessment->submitted_at }}</i>
-                    @endif
+                    @endif --}}
                 </span>
             </div>
 
@@ -215,11 +213,24 @@
                 $assessment->subject == 'Art' ||
                 $assessment->subject == 'Visual Art' ||
                 $assessment->subject == 'Design and Technology')
-                @include('high_school.assessment_record.moduls.non_ct')
+                <div class="text-white card col-6 mx-auto text-center bg-success fw-bold mt-5">
+                    <div class="card-body">
+                        Santai, subject {{ $assessment->subject }} tidak perlu mengisi assessment record KURMER, karena sudah otomatis dihitung oleh sistem 😊. <br> Cukup isi Capaian Pembelajaran saja yaa.
+                    </div>
+                </div>
+                {{-- @include('high_school.assessment_record.moduls.non_ct') --}}
                 @elseif ($assessment->subject == 'IMYC')
-                @include('high_school.assessment_record.moduls.imyc')
+                <div class="text-white card col-6 mx-auto text-center bg-success fw-bold mt-5">
+                    <div class="card-body">
+                        Subject {{ $assessment->subject }} tidak perlu mengisi assessment record KURMER 😊.
+                    </div>
+                </div>
                 @elseif ($assessment->subject == 'Entrepreneurship')
-                @include('high_school.assessment_record.moduls.entrepreneurship')
+                <div class="text-white card col-6 mx-auto text-center bg-success fw-bold mt-5">
+                    <div class="card-body">
+                        Subject {{ $assessment->subject }} tidak perlu mengisi assessment record KURMER 😊.
+                    </div>
+                </div>
                 @elseif ($assessment->subject == 'PKN' ||
                 $assessment->subject == 'IPA' ||
                 $assessment->subject == 'IPS' ||
@@ -231,18 +242,25 @@
                 $assessment->subject == 'Biologi' ||
                 $assessment->subject == 'Kimia' ||
                 $assessment->subject == 'Fisika' ||
-                $assessment->subject == 'Japanese'||
-                $assessment->subject == 'Math'
+                $assessment->subject == 'Japanese'
                 )
                 @include('high_school.kurmer_assessment.moduls.ct')
                 @elseif ($assessment->subject == 'English' ||
                 $assessment->subject == 'Bahasa Indonesia')
-                @include('high_school.kurmer_assess.moduls.language')
+                @include('high_school.kurmer_assessment.moduls.language')
                 @elseif ($assessment->subject == 'Math' ||
                 $assessment->subject == 'Matematika')
-                @include('high_school.kurmer_assess.moduls.math')
+                <div class="text-white card col-6 mx-auto text-center bg-success fw-bold mt-5">
+                    <div class="card-body">
+                        Form assessment KURMER untuk Subject {{ $assessment->subject }} belum tersedia, cek lagi nanti ya 😊.
+                    </div>
+                </div>
                 @elseif ($assessment->subject == 'Unit of Inquiry')
-                @include('high_school.assessment_record.moduls.uoi')
+                <div class="text-white card col-6 mx-auto text-center bg-success fw-bold mt-5">
+                    <div class="card-body">
+                        Subject {{ $assessment->subject }} tidak perlu mengisi assessment record KURMER 😊.
+                    </div>
+                </div>
                 @else
                 <div class="card col-6 mx-auto text-center bg-warning fw-bold mt-5">
                     <div class="card-body">
