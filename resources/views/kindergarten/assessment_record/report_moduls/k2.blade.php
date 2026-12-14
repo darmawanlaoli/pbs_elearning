@@ -755,7 +755,7 @@
             <tr>
                 <td>● Read blend consonant phrase</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->read_3_letters_word_phrase == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -764,8 +764,8 @@
             <tr>
                 <td>● Read blend consonant sentence</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center disabled" {{ $isDisabledT1 }}>
-                    {{ $report->read_blend_consonant_phrase == $code ? 'X' : '' }}
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
+                    {{ $report->read_blend_consonant_sentence == $code ? 'X' : '' }}
                 </td>
                 @endforeach
             </tr>
@@ -884,7 +884,7 @@
             <tr>
                 <td>● Recognize time (half past)</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->recognize_time_half_past == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -893,7 +893,7 @@
             <tr>
                 <td>● Able to add numbers</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->able_to_add_numbers == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -902,7 +902,7 @@
             <tr>
                 <td>● Able to subtract numbers</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->able_to_subtract_numbers == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -911,7 +911,7 @@
             <tr>
                 <td>● Understand hundreds</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->understand_hundreds == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -1000,7 +1000,7 @@
             <tr>
                 <td>● Reading sentence</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->indo_reading_sentence == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -1009,7 +1009,7 @@
             <tr>
                 <td>● Reading comprehension story</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->indo_reading_comprehension_story == $code ? 'X' : '' }}
                 </td>
                 @endforeach
