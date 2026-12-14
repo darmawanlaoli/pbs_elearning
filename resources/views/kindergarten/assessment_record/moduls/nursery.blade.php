@@ -12,10 +12,10 @@
                 <th>Repeat day, date, month, year</th>
                 <th>Sing songs</th>
                 <th>Recite rhymes</th>
-                <th class="no-t1">Inform gender</th>
-                <th class="no-t1">Inform age</th>
-                <th class="no-t1">Mention day, date, month, year</th>
-                <th class="no-t1">Name body parts</th>
+                <th >Inform gender</th>
+                <th >Inform age</th>
+                <th >Mention day, date, month, year</th>
+                <th >Name body parts</th>
                 <th>Listen to teachers</th>
                 <th>Follow instruction</th>
                 <th>Respond to questions</th>
@@ -39,7 +39,7 @@
                 <th>Enjoy doing art works</th>
                 <th>Able to eat independently</th>
                 <th>Hold pencil appropriately</th>
-                <th class="no-t1">Stroke pencil</th>
+                <th >Stroke pencil</th>
                 <th>Color picture</th>
                 <th>Use paint brush</th>
                 <th>Use of glue</th>
@@ -52,29 +52,29 @@
                 <th>Able to follow movements</th>
                 <th>Participate in games</th>
                 <th>Trace vertical lines</th>
-                <th class="no-t1">Trace horizontal lines</th>
-                <th class="no-t1">Recognize sound of i, l, t</th>
-                <th class="no-t1">Recognize shape of i, l, t</th>
-                <th class="no-t1">Trace alphabets i, l, t</th>
-                <th class="no-t1">Trace wiggle lines</th>
-                <th class="no-t1">Trace curve lines</th>
-                <th class="no-t1">Recognize sound of r, n, m</th>
-                <th class="no-t1">Recognize shape of r, n, m</th>
-                <th class="no-t1">Trace alphabets r, n, m</th>
-                <th class="no-t1">Trace shapes</th>
-                <th class="no-t1">Recognize sound of c, a, d</th>
-                <th class="no-t1">Recognize shape of c, a, d</th>
-                <th class="no-t1">Trace alphabets c, a, d</th>
+                <th >Trace horizontal lines</th>
+                <th >Recognize sound of i, l, t</th>
+                <th >Recognize shape of i, l, t</th>
+                <th >Trace alphabets i, l, t</th>
+                <th >Trace wiggle lines</th>
+                <th >Trace curve lines</th>
+                <th >Recognize sound of r, n, m</th>
+                <th >Recognize shape of r, n, m</th>
+                <th >Trace alphabets r, n, m</th>
+                <th >Trace shapes</th>
+                <th >Recognize sound of c, a, d</th>
+                <th >Recognize shape of c, a, d</th>
+                <th >Trace alphabets c, a, d</th>
                 <th>Able to match object or picture</th>
                 <th>Recognize colors red, yellow, blue</th>
-                <th class="no-t1">Recognize shapes circle, triangle, square</th>
-                <th class="no-t1">Discriminate big and small</th>
-                <th class="no-t1">Understand quantity concept</th>
-                <th class="no-t1">Identify number 1-2</th>
-                <th class="no-t1">Understand quantity 1-2</th>
-                <th class="no-t1">Able to pattern object or picture</th>
-                <th class="no-t1">Identify number 3-5</th>
-                <th class="no-t1">Understand quantity 3-5</th>
+                <th >Recognize shapes circle, triangle, square</th>
+                <th >Discriminate big and small</th>
+                <th >Understand quantity concept</th>
+                <th >Identify number 1-2</th>
+                <th >Understand quantity 1-2</th>
+                <th >Able to pattern object or picture</th>
+                <th >Identify number 3-5</th>
+                <th >Understand quantity 3-5</th>
                 <th>Additional Program</th>
                 <th>Score</th>
             </tr>
@@ -136,10 +136,10 @@
                 <td class="text-center">{{ $assesment->able_to_follow_movements }}</td>
                 <td class="text-center">{{ $assesment->participate_in_games }}</td>
                 <td class="text-center">{{ $assesment->trace_vertical_lines }}</td>
-                <td class="text-center no-t1">{{ $assesment->trace_horizontal_lines }}</td>
-                <td class="text-center no-t1">{{ $assesment->recognize_sound_of_i_l_t }}</td>
-                <td class="text-center no-t1"></td>
-                <td class="text-center no-t1"></td>
+                <td class="text-center">{{ $assesment->trace_horizontal_lines }}</td>
+                <td class="text-center">{{ $assesment->recognize_sound_of_i_l_t }}</td>
+                <td class="text-center">{{ $assesment->recognize_shape_of_i_l_t }}</td>
+                <td class="text-center">{{ $assesment->trace_alphabets_of_i_l_t }}</td>
                 <td class="text-center no-t1"></td>
                 <td class="text-center no-t1"></td>
                 <td class="text-center no-t1"></td>
@@ -151,9 +151,9 @@
                 <td class="text-center no-t1"></td>
                 <td class="text-center">{{ $assesment->able_to_match_object }}</td>
                 <td class="text-center">{{ $assesment->recognize_colors_red_yellow_blue }}</td>
-                <td class="text-center no-t1"></td>
-                <td class="text-center no-t1"></td>
-                <td class="text-center no-t1"></td>
+                <td class="text-center">{{ $assesment->recognize_shapes_circle_triangle_square }}</td>
+                <td class="text-center">{{ $assesment->discriminate_big_and_small }}</td>
+                <td class="text-center">{{ $assesment->understand_quantity_concept }}</td>
                 <td class="text-center no-t1"></td>
                 <td class="text-center no-t1"></td>
                 <td class="text-center no-t1"></td>

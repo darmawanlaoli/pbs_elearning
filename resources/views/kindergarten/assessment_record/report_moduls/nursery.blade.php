@@ -175,7 +175,7 @@
             <tr>
                 <td>● Inform gender</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->inform_gender == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -184,7 +184,7 @@
             <tr>
                 <td>● Inform age</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->inform_age == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -193,7 +193,7 @@
             <tr>
                 <td>● Mention day, date, month, year</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->mention_day_date_month_year == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -202,7 +202,7 @@
             <tr>
                 <td>● Name body parts</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->name_body_parts == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -500,7 +500,7 @@
             <tr>
                 <td>● Stroke pencil</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->stroke_pencil == $code ? 'X' : '' }}
                 </td>
                 @endforeach
