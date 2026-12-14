@@ -690,7 +690,7 @@
             <tr>
                 <td>● Trace wiggle lines</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
 
                 </td>
                 @endforeach
@@ -699,7 +699,7 @@
             <tr>
                 <td>● Recognize sound of r, n, m</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
 
                 </td>
                 @endforeach
@@ -708,7 +708,7 @@
             <tr>
                 <td>● Recognize shape of r, n, m</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
 
                 </td>
                 @endforeach
@@ -717,7 +717,7 @@
             <tr>
                 <td>● Trace alphabets r, n, m</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
 
                 </td>
                 @endforeach
@@ -726,7 +726,7 @@
             <tr>
                 <td>● Trace shapes</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
 
                 </td>
                 @endforeach
@@ -735,7 +735,7 @@
             <tr>
                 <td>● Recognize sound of c, a, d</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
 
                 </td>
                 @endforeach
@@ -744,7 +744,7 @@
             <tr>
                 <td>● Recognize shape of c, a, d</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
 
                 </td>
                 @endforeach
@@ -753,7 +753,7 @@
             <tr>
                 <td>● Trace alphabets c, a, d</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
 
                 </td>
                 @endforeach
@@ -828,7 +828,7 @@
             <tr>
                 <td>● Identify number 1-2</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
 
                 </td>
                 @endforeach
@@ -837,7 +837,7 @@
             <tr>
                 <td>● Understand quantity 1-2</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
 
                 </td>
                 @endforeach
@@ -846,7 +846,7 @@
             <tr>
                 <td>● Able to pattern object or picture</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
 
                 </td>
                 @endforeach
@@ -855,7 +855,7 @@
             <tr>
                 <td>● Identify number 3-5</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
 
                 </td>
                 @endforeach
@@ -864,7 +864,7 @@
             <tr>
                 <td>● Understand quantity 3-5</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
 
                 </td>
                 @endforeach
@@ -1017,8 +1017,6 @@
             <p class="signature-name">{{ $report->teachers }}</p>
             <p class="signature-nip">Teacher</p>
         </div>
-
-
 
         <!-- Kolom 3: Orang Tua / Wali (Kanan) -->
         <div class="signature-box">

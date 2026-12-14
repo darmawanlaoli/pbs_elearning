@@ -21,6 +21,7 @@ class KindergartenReportData extends Authenticatable
         'academic_year',
         'term',
         'distribution_date',
+        'status_aktif',
     ];
 
     /**

@@ -110,49 +110,49 @@
 
                     <div class="mb-3">
                         <label class="control-label col-form-label">Capaian Pembelajaran</label>
+                        <small class="text-info">
+                            <ul>
+                                <li>- Awali dengan huruf kapital dan diakhiri dengan titik.</li>
+                                <li>- Awali dengan "kata kerja transitif (contoh: Merancang, Mempraktikkan, Membuat, dll)</li>
+                            </ul>
+                        </small>
                         <textarea name="cp" class="form-control @error('cp') is-invalid @enderror" cols="20" rows="5">{{ old('cp') }}</textarea>
                         @error('cp')
                         <div class="invalid-feedback">{{$message}}</div>
                         @enderror
                     </div>
 
-                    <small class="text-danger">
-                        <ul>
-                            <li>- Awali dengan huruf kapital dan diakhiri dengan titik.</li>
-                            <li>- Awali dengan "kata kerja transitif (contoh: Merancang, Mempraktikkan, Membuat, dll)</li>
-                        </ul>
-                    </small>
-
                     <button type="submit" class="btn btn-primary mt-4">Create</button>
                 </form>
             </div>
         </div>
     </div>
+</div>
 
-    <script type="text/javascript" src="https://unpkg.com/trix@2.0.8/dist/trix.umd.min.js"></script>
+<script type="text/javascript" src="https://unpkg.com/trix@2.0.8/dist/trix.umd.min.js"></script>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const subjectSelect = document.getElementById('subjectSelect');
-            const religionContainer = document.getElementById('religionContainer');
-            const religionSelect = document.getElementById('religionSelect');
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const subjectSelect = document.getElementById('subjectSelect');
+        const religionContainer = document.getElementById('religionContainer');
+        const religionSelect = document.getElementById('religionSelect');
 
-            function toggleReligionField() {
-                // Sesuaikan string 'Religious Education' dengan value pasti yang ada di database Anda
-                if (subjectSelect.value.trim().toLowerCase() === 'religious education') {
-                    religionContainer.style.display = 'block';
-                } else {
-                    religionContainer.style.display = 'none';
-                    religionSelect.value = ''; // Reset nilai jika disembunyikan
-                }
+        function toggleReligionField() {
+            // Sesuaikan string 'Religious Education' dengan value pasti yang ada di database Anda
+            if (subjectSelect.value.trim().toLowerCase() === 'religious education') {
+                religionContainer.style.display = 'block';
+            } else {
+                religionContainer.style.display = 'none';
+                religionSelect.value = ''; // Reset nilai jika disembunyikan
             }
+        }
 
-            // Jalankan saat pertama kali dimuat (jika ada error validation / form reload)
-            toggleReligionField();
+        // Jalankan saat pertama kali dimuat (jika ada error validation / form reload)
+        toggleReligionField();
 
-            // Jalankan saat pilihan subject berubah
-            subjectSelect.addEventListener('change', toggleReligionField);
-        });
-    </script>
+        // Jalankan saat pilihan subject berubah
+        subjectSelect.addEventListener('change', toggleReligionField);
+    });
+</script>
 
-    @endsection
+@endsection

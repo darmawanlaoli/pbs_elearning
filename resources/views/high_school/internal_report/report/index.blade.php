@@ -221,7 +221,20 @@
                 @if ($murid)
 
                 <?php
-                $grade = substr($murid->class, 0, 2)
+                $grade = substr($murid->class, 0, 2);
+                if($current_term == 'Term 1') {
+                    $term = '1';
+                    $semester = 'I';
+                } elseif ($current_term == 'Term 2') {
+                    $term = '2';
+                    $semester = 'I';
+                }elseif ($current_term == 'Term 3') {
+                    $term = '3';
+                    $semester = 'II';
+                } elseif ($current_term == 'Term 4') {
+                    $term = '4';
+                    $semester = 'II';
+                }
                 ?>
 
                 @if($grade == 'Y7' || $grade == 'Y8' || $grade == 'Y9')

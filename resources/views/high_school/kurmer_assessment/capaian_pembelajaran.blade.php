@@ -31,11 +31,10 @@
             <div class="card-body">
 
                 <a href="{{ route('high_school.kurmer_assessment.cp.create') }}" class="btn btn-primary m-1">
-                    <i class="ti ti-plus"></i> Add
+                    <i class="ti ti-plus"></i> Add Capaian Pembelajaran
                 </a>
 
-                <div class="table-responsive">
-                    <table class="table search-table align-middle text-nowrap">
+                    <table class="table">
                         <thead class="header-item">
                             <th>No.</th>
                             <th>Class</th>
@@ -50,19 +49,10 @@
                                 <td>{{ $data->class}} </td>
                                 <td>{{ $data->subject}} </td>
                                 <td>{{ $data->cp }}</td>
-                                <td class="d-flex">
-
-                                    <div class="d-flex justify-content-center gap-1 flex-wrap">
-
-                                        <div class="d-flex justify-content-center gap-1 flex-wrap">
-
-                                            <a href="{{ route('high_school.kurmer_assessment.input', $data->id) }}"
-                                                class="btn btn-sm btn-success m-1">
-                                                <i class="ti ti-pencil"></i> Edit
-                                            </a>
-
-                                        </div>
-
+                                <td class="text-center">
+                                    <a href="{{ route('high_school.kurmer_assessment.cp.edit', $data->id) }}" class="btn btn-sm btn-primary">
+                                        <i class="ti ti-pencil"></i> Edit
+                                    </a>
                                 </td>
                             <tr>
 
@@ -74,7 +64,6 @@
 
                         </tbody>
                     </table>
-                </div>
             </div>
         </div>
     </div>

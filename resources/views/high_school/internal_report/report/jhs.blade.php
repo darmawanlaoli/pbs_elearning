@@ -43,7 +43,7 @@
 
         <tr>
             <td>TERM/SEMESTER</td>
-            <td>{{ '1 / I' }}</td>
+            <td>{{ $term . ' / ' . $semester }}</td>
         </tr>
 
         <tr>
@@ -616,7 +616,7 @@
 
 
         {{-- Geo --}}
-        @if($imycGeo->imyc_geo != null)
+        @if($imycGeo?->imyc_geo != null)
         <?php
             if($imycGeo->imyc_geo_total >= 81) {
                 $geo_stage = $murid->name . ' ' .$imyc_stage?->mastering_geo;

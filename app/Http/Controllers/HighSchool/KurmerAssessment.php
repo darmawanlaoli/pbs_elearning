@@ -252,8 +252,18 @@ class KurmerAssessment extends Controller
                 'term' => 'required|string',
                 'class' => 'required|string',
                 'subject' => 'required|string',
-                'cp' => 'required|string',
+                'cp' => [
+                    'required',
+                    'string',
+                    'regex:/^[A-Z]/',
+                    'regex:/^(?!(siswa|mampu|bisa)\b)/i',
+                    'ends_with:.',
+                ],
             ],
+            [
+                'cp.regex' => 'Capaian Pembelajaran harus diawali dengan huruf kapital dan kata kerja transitif (contoh: Merancang, Mempraktikkan, Membuat, dll)',
+                'cp.ends_with' => 'Capaian Pembelajaran harus diakhiri dengan tanda titik (.)',
+            ]
 
         );
 
@@ -268,7 +278,60 @@ class KurmerAssessment extends Controller
             'id_teacher' => session('id')
         ]);
 
-        return redirect()->route('high_school.assessment_record')->with('success', 'Data has been successfully saved');
+        return redirect()->route('high_school.kurmer_assessment.cp')->with('success', 'Data has been successfully saved');
+    }
+
+    public function editCP($id)
+    {
+        $title = 'Edit Capaian Pembelajaran';
+        $path = 'Capaian Pembelajaran';
+        $data = CapaianPembelajaran::findOrFail($id);
+        $academicyears = AcademicYear::first();
+        $subjects = DB::table('hs_report_subjects')
+            ->orderBy('subject', 'ASC')
+            ->get();
+        $classes = HsClass::all();
+
+        return view('high_school.kurmer_assessment.edit_capaian_pembelajaran', compact('title', 'path', 'academicyears', 'subjects', 'classes', 'data'));
+    }
+
+    public function updateCp(Request $request, $id)
+    {
+        $request->validate(
+            [
+                'academic_year' => 'required|string',
+                'term' => 'required|string',
+                'class' => 'required|string',
+                'subject' => 'required|string',
+                'cp' => [
+                    'required',
+                    'string',
+                    'regex:/^[A-Z]/',
+                    'regex:/^(?!(siswa|mampu|bisa)\b)/i',
+                    'ends_with:.',
+                ],
+            ],
+            [
+                'cp.regex' => 'Capaian Pembelajaran harus diawali dengan huruf kapital dan kata kerja transitif (contoh: Merancang, Mempraktikkan, Membuat, dll)',
+                'cp.ends_with' => 'Capaian Pembelajaran harus diakhiri dengan tanda titik (.)',
+            ]
+
+        );
+
+        $data = CapaianPembelajaran::findOrFail($id);
+
+        $data->update([
+            'subject' => $request->subject,
+            'religion' => $request->religion,
+            'status' => 0,
+            'term' => $request->term,
+            'class' => $request->class,
+            'academic_year' => $request->academic_year,
+            'cp' => $request->cp,
+            'id_teacher' => session('id')
+        ]);
+
+        return redirect()->route('high_school.kurmer_assessment.cp')->with('success', 'Data has been successfully updated');
     }
 
     public function submit(Request $request, $id)

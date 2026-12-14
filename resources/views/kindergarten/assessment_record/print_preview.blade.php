@@ -223,6 +223,7 @@
 
 @php
 $isDisabledT1 = $assessment->term === 'Term 1' ? 'disabled' : '';
+$isDisabledT2 = $assessment->term === 'Term 2' ? 'disabled' : '';
 @endphp
 
 <div class="container-fluid">

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\KindergartenAssesmentRecord;
 use App\Models\KindergartenAssesmentRecordDetail;
 use App\Models\KindergartenStudent;
+use App\Models\KindergartenReportData;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -379,6 +380,7 @@ class AssesmentRecordController extends Controller
         $title = 'Assessment Record';
         $path = 'Report';
         $request = $request->student_name;
+        $reportData = KindergartenReportData::where('status_aktif', 1)->first();
         if($request == null) {
             $student = null;
             $assessments = DB::table('kindergarten_assesment_record_details')->where('id_assesment', $id)->orderBy('name', 'ASC')->get();
@@ -388,7 +390,15 @@ class AssesmentRecordController extends Controller
             $student = $request;
             $assessments = DB::table('kindergarten_assesment_record_details')->where('id_assesment', $id)->orderBy('name', 'ASC')->get();
             $assessment = DB::table('kindergarten_assesment_records')->where('id', $id)->first();
-            $report = DB::table('kindergarten_assesment_record_details')->where('name', $student)->orderBy('name', 'ASC')->first();
+            // $report = DB::table('kindergarten_assesment_record_details')->where('name', $student)->where('term', $student)->orderBy('name', 'ASC')->first();
+
+            $report = DB::table('kindergarten_assesment_records')
+                ->join('kindergarten_assesment_record_details', 'kindergarten_assesment_records.id', '=', 'kindergarten_assesment_record_details.id_assesment')
+                ->select('kindergarten_assesment_records.class', 'kindergarten_assesment_records.term', 'kindergarten_assesment_records.academic_year', 'kindergarten_assesment_record_details.*')
+                ->where('kindergarten_assesment_record_details.name', $student)
+                ->where('kindergarten_assesment_records.term', $reportData->term)
+                ->where('kindergarten_assesment_records.academic_year', $reportData->academic_year)
+                ->first();
         }
 
         return view('kindergarten/assessment_record/print_preview', compact('title', 'path', 'assessments', 'assessment', 'student', 'report', 'request'));

@@ -85,7 +85,6 @@
                                 </td>
                                 @else
                                 <td class="text-center"><span class="btn btn-sm btn-danger"><i class="ti ti-lock"></i></span></td>
-                                <td class="text-center"><span class="btn btn-sm btn-danger"><i class="ti ti-lock"></i></span></td>
                                 @endif
                             <tr>
 

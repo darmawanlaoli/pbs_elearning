@@ -51,18 +51,12 @@
                                 <td>{{ $assesment->teacher }}</td>
                                 <td>{{ $assesment->class }}</td>
                                 <td>{{ $assesment->subject }}</td>
-                                <td class="d-flex">
-
-                                    <div class="d-flex justify-content-center gap-1 flex-wrap">
-
-                                    <div class="d-flex justify-content-center gap-1 flex-wrap">
-
-                                        <a href="{{ route('high_school.kurmer_assessment.input', $assesment->id) }}" class="btn btn-sm btn-success m-1">
+                                <td>
+                                    @if($assesment->subject != 'IMYC' && $assesment->subject != 'Unit of Inquiry')
+                                        <a href="{{ route('high_school.kurmer_assessment.input', $assesment->id) }}" class="btn btn-sm btn-primary m-1">
                                             <i class="ti ti-pencil"></i> Input
                                         </a>
-
-                                    </div>
-
+                                    @endif
                                 </td>
                             <tr>
 

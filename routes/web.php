@@ -53,7 +53,7 @@ use App\Http\Controllers\HighSchool\AssessmentRecord as HighSchoolAssessmentReco
 use App\Http\Controllers\HighSchool\InternalReportController as HighSchoolInternalReport;
 
 use App\Http\Controllers\HighSchool\KurmerAssessment as HighSchoolKurmerAssessment;
-
+use App\Http\Controllers\HighSchool\KurmerReportController as HighSchoolKurmerReport;
 
 use App\Http\Controllers\HsStudent\AssignmentController as HsStudentAssignment;
 use App\Http\Controllers\HsStudent\HomeController as HsStudentHome;
@@ -299,6 +299,8 @@ Route::middleware(['multi.role:hsadmin,hsteacher'])->group(function () {
     Route::get('high_school/kurmer_assessment/cp', [HighSchoolKurmerAssessment::class, 'CapaianPembelajaran'])->name('high_school.kurmer_assessment.cp');
     Route::get('high_school/kurmer_assessment/cp/create', [HighSchoolKurmerAssessment::class, 'createCp'])->name('high_school.kurmer_assessment.cp.create');
     Route::post('high_school/kurmer_assessment/cp/store', [HighSchoolKurmerAssessment::class, 'storeCp'])->name('high_school.kurmer_assessment.cp.store');
+    Route::get('high_school/kurmer_assessment/cp/edit/{id}', [HighSchoolKurmerAssessment::class, 'editCp'])->name('high_school.kurmer_assessment.cp.edit');
+    Route::put('high_school/kurmer_assessment/cp/update/{id}', [HighSchoolKurmerAssessment::class, 'updateCp'])->name('high_school.kurmer_assessment.cp.update');
 
     // database student
     Route::get('high_school/database/students', [HighSchoolDatabaseStudents::class, 'index'])->name('high_school.database.students');
@@ -306,7 +308,9 @@ Route::middleware(['multi.role:hsadmin,hsteacher'])->group(function () {
     Route::put('high_school/database/students/bulk-update', [HighSchoolDatabaseStudents::class, 'bulkUpdate'])->name('high_school.database.students.bulk-update');
 
     // Kurmer report
-    Route::get('high_school/kurmer_report', [KurmerAssessment::class, 'index'])->name('high_school.kurmer_report');
+    Route::get('high_school/kurmer_report', [HighSchoolKurmerReport::class, 'index'])->name('high_school.kurmer_report');
+    Route::get('high_school/kurmer_report/{class}/accumulated', [HighSchoolKurmerReport::class, 'accumulated'])->name('high_school.kurmer_report.accumulated');
+    Route::get('high_school/kurmer_report/{class}/print', [HighSchoolKurmerReport::class, 'print'])->name('high_school.kurmer_report.print');
 });
 
 // Akses untuk Hs Admin dan HS Teacher
