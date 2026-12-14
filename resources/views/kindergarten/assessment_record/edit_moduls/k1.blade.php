@@ -761,9 +761,9 @@
                                 <tr>
                                     <td>Identify first sound of 3 letters word</td>
                                     <td>
-                                        <select name="identify_first_sound" class="form-select">
+                                        <select name="identify_first_sound_of_3_letters_word" class="form-select">
                                             @foreach(['', 'I', 'G', 'S', 'E'] as $option)
-                                            <option value="{{ $option }}" @selected(old('identify_first_sound', $assessment->identify_first_sound ?? '') ==
+                                            <option value="{{ $option }}" @selected(old('identify_first_sound_of_3_letters_word', $assessment->identify_first_sound_of_3_letters_word ?? '') ==
                                                 $option)>
                                                 {{ $option }}
                                             </option>
@@ -775,9 +775,9 @@
                                 <tr>
                                     <td>Identify second sound of 3 letters word</td>
                                     <td>
-                                        <select name="identify_second_sound" class="form-select">
+                                        <select name="identify_second_sound_of_3_letters_word" class="form-select">
                                             @foreach(['', 'I', 'G', 'S', 'E'] as $option)
-                                            <option value="{{ $option }}" @selected(old('identify_second_sound', $assessment->identify_second_sound ?? '') ==
+                                            <option value="{{ $option }}" @selected(old('identify_second_sound_of_3_letters_word', $assessment->identify_second_sound_of_3_letters_word ?? '') ==
                                                 $option)>
                                                 {{ $option }}
                                             </option>
@@ -789,9 +789,9 @@
                                 <tr>
                                     <td>Identify third sound of 3 letters word</td>
                                     <td>
-                                        <select name="identify_third_sound" class="form-select">
+                                        <select name="identify_third_sound_of_3_letters_word" class="form-select">
                                             @foreach(['', 'I', 'G', 'S', 'E'] as $option)
-                                            <option value="{{ $option }}" @selected(old('identify_third_sound', $assessment->identify_third_sound ?? '') ==
+                                            <option value="{{ $option }}" @selected(old('identify_third_sound_of_3_letters_word', $assessment->identify_third_sound_of_3_letters_word ?? '') ==
                                                 $option)>
                                                 {{ $option }}
                                             </option>
@@ -903,9 +903,9 @@
                                 <tr>
                                     <td>Discriminate more and less</td>
                                     <td>
-                                        <select name="discriminate_more_less" class="form-select">
+                                        <select name="discriminate_more_and_less" class="form-select">
                                             @foreach(['', 'I', 'G', 'S', 'E'] as $option)
-                                            <option value="{{ $option }}" @selected(old('discriminate_more_less', $assessment->discriminate_more_less ?? '')
+                                            <option value="{{ $option }}" @selected(old('discriminate_more_and_less', $assessment->discriminate_more_and_less ?? '')
                                                 ==
                                                 $option)>
                                                 {{ $option }}

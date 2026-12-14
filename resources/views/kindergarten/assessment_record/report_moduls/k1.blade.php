@@ -745,7 +745,7 @@
             <tr>
                 <td>● Read 3 letters word</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->read_3_letters_word == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -754,7 +754,7 @@
             <tr>
                 <td>● Read 3 letters word phrase</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->read_3_letters_word_phrase == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -763,7 +763,7 @@
             <tr>
                 <td>● Read 3 letters word sentence</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center disabled">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->read_3_letters_word_sentence == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -874,7 +874,7 @@
             <tr>
                 <td>● Compare long lenght</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->compare_long_lenght == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -883,7 +883,7 @@
             <tr>
                 <td>● Compare short length</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->compare_short_length == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -892,7 +892,7 @@
             <tr>
                 <td>● Understand tens</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->understand_tens == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -901,7 +901,7 @@
             <tr>
                 <td>● Recognize time (o’clock)</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT2 }}">
                     {{ $report->recognize_time == $code ? 'X' : '' }}
                 </td>
                 @endforeach
