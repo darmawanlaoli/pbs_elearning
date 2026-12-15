@@ -869,7 +869,7 @@
             <tr>
                 <td>● Recognize shapes: rectangle, diamond, oval</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT1 }}">
                     {{ $report->recognize_shapes_rectangle_diamond_oval == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -878,7 +878,7 @@
             <tr>
                 <td>● Identify number 10-12</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT1 }}">
                     {{ $report->identify_number_10_12 == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -887,7 +887,7 @@
             <tr>
                 <td>● Understand quantity 10-12</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT1 }}">
                     {{ $report->understand_quantity_10_12 == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -896,7 +896,7 @@
             <tr>
                 <td>● Recognize colors: black, white, brown, pink</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT1 }}">
                     {{ $report->recognize_colors_black_white_brown_pink == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -905,7 +905,7 @@
             <tr>
                 <td>● Identify number 13-15</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT1 }}">
                     {{ $report->identify_number_13_15 == $code ? 'X' : '' }}
                 </td>
                 @endforeach
@@ -913,7 +913,7 @@
             <tr>
                 <td>● Understand quantity 13-15</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
-                <td class="text-center {{ $isDisabledT1 }}">
+                <td class="text-center {{ $isDisabledT1 }} {{ $isDisabledT1 }}">
                     {{ $report->understand_quantity_13_15 == $code ? 'X' : '' }}
                 </td>
                 @endforeach
