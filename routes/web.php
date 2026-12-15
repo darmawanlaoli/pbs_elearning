@@ -311,6 +311,11 @@ Route::middleware(['multi.role:hsadmin,hsteacher'])->group(function () {
     Route::get('high_school/kurmer_report', [HighSchoolKurmerReport::class, 'index'])->name('high_school.kurmer_report');
     Route::get('high_school/kurmer_report/{class}/accumulated', [HighSchoolKurmerReport::class, 'accumulated'])->name('high_school.kurmer_report.accumulated');
     Route::get('high_school/kurmer_report/{class}/print', [HighSchoolKurmerReport::class, 'print'])->name('high_school.kurmer_report.print');
+    Route::get('high_school/kurmer_report/{class}/create_kurmer_report', [HighSchoolKurmerReport::class, 'createReportData'])->name('high_school.kurmer_report.create_kurmer_report');
+    Route::post('high_school/kurmer_report/store_kurmer_report', [HighSchoolKurmerReport::class, 'storeReportData'])->name('high_school.kurmer_report.store_kurmer_report_data');
+    Route::put('high_school/kurmer_report/input_action', [HighSchoolKurmerReport::class, 'updateReportData'])->name('high_school.kurmer_report.input_action');
+    Route::put('high_school/kurmer_report/{class}/submit', [HighSchoolKurmerReport::class, 'submit'])->name('high_school.kurmer_report.submit');
+
 });
 
 // Akses untuk Hs Admin dan HS Teacher

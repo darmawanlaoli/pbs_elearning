@@ -4,11 +4,11 @@ namespace App\Http\Controllers\HighSchool;
 
 use App\Http\Controllers\Controller;
 use App\Models\AcademicYear;
-use App\Models\HsReportData;
+use App\Models\HsKurmerReportData;
 use App\Models\HsStudent;
 use App\Models\HsClass;
 use App\Models\HsImycStage;
-use App\Models\HsReportDataDetail;
+use App\Models\HsKurmerReportDataDetail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
@@ -1153,11 +1153,11 @@ class KurmerReportController extends Controller
             ->where('class', $class)
             ->orderBy('name', 'ASC')
             ->get();
-        $reportDataDetails = DB::table('hs_report_data_details')
+        $reportDataDetails = DB::table('hs_kurmer_report_data_details')
             ->where('class', $class)
             ->orderBy('name', 'ASC')
             ->get();
-        $reportData = DB::table('hs_report_data')
+        $reportData = DB::table('hs_kurmer_report_data')
             ->where('class', $class)
             ->first();
         $clubs = DB::table('hs_clubs')
@@ -1165,9 +1165,9 @@ class KurmerReportController extends Controller
             ->get();
 
         if ($reportDataDetails->isNotEmpty()) {
-            return view('high_school.internal_report.input_report_data', compact('title', 'path', 'academic_year', 'subjects', 'class', 'students', 'reportData', 'reportDataDetails', 'clubs'));
+            return view('high_school.kurmer_report.input_report_data', compact('title', 'path', 'academic_year', 'subjects', 'class', 'students', 'reportData', 'reportDataDetails', 'clubs'));
         } else {
-            return view('high_school.internal_report.create_report_data', compact('title', 'path', 'academic_year', 'subjects', 'class', 'students'));
+            return view('high_school.kurmer_report.create_report_data', compact('title', 'path', 'academic_year', 'subjects', 'class', 'students'));
         }
     }
 
@@ -1184,7 +1184,6 @@ class KurmerReportController extends Controller
 
         // 2. CEK DATA SISWA TERLEBIH DAHULU (Sebelum melakukan aksi database apapun)
         $students = HsStudent::where('class', $request->class)->get();
-
         // Cegah proses jika tidak ada siswa, sehingga kita tidak perlu membatalkan transaksi
         if ($students->isEmpty()) {
             return redirect()->back()->with('error', 'Tidak ada data siswa di kelas tersebut untuk disimpan.');
@@ -1195,7 +1194,7 @@ class KurmerReportController extends Controller
 
         try {
             // 4. Simpan ke tabel Induk (kindergarten_assesment_records)
-            $record = HsReportData::create([
+            $record = HsKurmerReportData::create([
                 'class' => $request->class,
                 'term' => $request->term,
                 'academic_year' => $request->academic_year,
@@ -1216,17 +1215,17 @@ class KurmerReportController extends Controller
             }
 
             // Gunakan insert() untuk bulk insert (lebih cepat dari create di dalam loop)
-            HsReportDataDetail::insert($details);
+            HsKurmerReportDataDetail::insert($details);
 
             // 6. Commit transaksi jika semuanya sukses
             DB::commit();
 
-            return redirect()->route('high_school.internal_report')
+            return redirect()->route('high_school.kurmer_report')
                 ->with('success', 'Report Data berhasil disimpan!');
         } catch (\Exception $e) {
             // 7. Rollback jika terjadi error
             DB::rollBack();
-            return redirect()->route('high_school.internal_report')
+            return redirect()->route('high_school.kurmer_report')
                 ->with('error', 'Gagal menyimpan data assessment. ' . $e->getMessage());
         }
     }
@@ -1326,15 +1325,13 @@ class KurmerReportController extends Controller
 
             foreach ($students as $assessmentId => $data) {
 
-                HsReportDataDetail::where('id', $assessmentId)
+                HsKurmerReportDataDetail::where('id', $assessmentId)
 
                     ->update([
-                        'comment' => $data['comment'] ?? null,
-                        'present' => $data['present'] ?? null,
+                        'sakit' => $data['sakit'] ?? null,
 
-                        'excused' => $data['excused'] ?? null,
-                        'unexcused' => $data['unexcused'] ?? null,
-                        'tardy' => $data['tardy'] ?? null,
+                        'izin' => $data['izin'] ?? null,
+                        'alpa' => $data['alpa'] ?? null,
 
                         'club1' => $data['club1'] ?? null,
                         'grade_club1' => $data['grade_club1'] ?? null,

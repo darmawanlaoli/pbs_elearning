@@ -593,16 +593,23 @@ class InternalReportController extends Controller
             if (session('homeroom') != null) {
                 $assessmentLists = DB::table('hs_assessment_records')
                     ->where('class', $class)
+                    ->where('term', $current_term)
+                    ->where('academic_year', $current_year)
                     ->orderBy('subject', 'ASC')
                     ->get();
             } else {
                 $assessmentLists = DB::table('hs_assessment_records')
                     ->where('teacher', session('name'))
+                    ->where('term', $current_term)
+                    ->where('academic_year', $current_year)
+                    ->orderBy('subject', 'ASC')
                     ->get();
             }
         } else {
             $assessmentLists = DB::table('hs_assessment_records')
                 ->where('class', $class)
+                ->where('term', $current_term)
+                ->where('academic_year', $current_year)
                 ->orderBy('subject', 'ASC')
                 ->get();
         }

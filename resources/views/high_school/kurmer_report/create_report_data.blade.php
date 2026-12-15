@@ -25,7 +25,7 @@
     </div>
     <div class="widget-content searchable-container list">
 
-        <form action="{{ route('high_school.report_data.store_report_data') }}" method="POST">
+        <form action="{{ route('high_school.kurmer_report.store_kurmer_report_data') }}" method="POST">
             @csrf
             <div class="row">
                 <div class="col-md-6">

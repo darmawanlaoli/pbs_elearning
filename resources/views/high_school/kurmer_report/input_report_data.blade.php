@@ -135,7 +135,7 @@
         @if (session('role') == 'hsteacher')
             @if ($reportData->submitted_at == null)
                 <form id="form-submit-assessment"
-                    action="{{ route('high_school.assessment_record.submit', $reportData->id) }}" method="POST"
+                    action="{{ route('high_school.kurmer_report.submit', $reportData->id) }}" method="POST"
                     style="display: none;">
                     @csrf
                     @method('PUT')
@@ -144,19 +144,19 @@
         @endif
 
         <!-- 2. FORM UTAMA (SAVE) -->
-        <form action="{{ route('high_school.report_data.input_action') }}" method="POST">
+        <form action="{{ route('high_school.kurmer_report.input_action') }}" method="POST">
             @csrf
             @method('PUT')
 
             <div class="m-2 d-flex align-items-center gap-2">
-                @include('high_school.assessment_record.moduls.back_btn')
+                {{-- @include('high_school.kurmer_report.moduls.back_btn') --}}
 
                 <button type="submit" class="btn btn-primary">
                     <i class="fa-regular fa-floppy-disk"></i> Save
                 </button>
 
                 <!-- Teks ini otomatis terdorong ke paling kanan -->
-                <span class="ms-auto fw-bold text-primary">{{ $reportData->class }}</span>
+                <span class="ms-auto fw-bold text-primary">KURMER REPORT DATA - {{ $reportData->class }}</span>
             </div>
 
             <div class="container-fluid">
@@ -166,7 +166,7 @@
                     Jika Anda ingin menutup halaman ini, pastikan semua data sudah tersimpan.
                 </small>
 
-                @include('high_school.internal_report.moduls.form_report_data')
+                @include('high_school.kurmer_report.moduls.form_report_data')
 
 
             </div>
