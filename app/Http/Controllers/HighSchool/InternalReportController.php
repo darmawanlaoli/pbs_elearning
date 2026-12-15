@@ -380,6 +380,10 @@ class InternalReportController extends Controller
         $path = 'Report';
         $classes = HsClass::get();
 
+        $academicyears = AcademicYear::first();
+        $current_term = $academicyears->term;
+        $current_year = $academicyears->academic_year;
+
         if (str_contains($class, 'Y7') || str_contains($class, 'Y8') || str_contains($class, 'Y9')) {
             $u = 'jhs';
         } else {
@@ -411,6 +415,8 @@ class InternalReportController extends Controller
                 'detail.lang_total_dk'
             )
             ->where('record.class', $class)
+            ->where('record.term', $current_term)
+            ->where('record.academic_year', $current_year)
             ->orderBy('detail.name')
             ->get();
 
@@ -426,6 +432,8 @@ class InternalReportController extends Controller
             )
             ->where('record.class', $class)
             ->where('record.subject', 'Entrepreneurship')
+            ->where('record.term', $current_term)
+            ->where('record.academic_year', $current_year)
             ->get()
             ->keyBy('name');
 
@@ -439,6 +447,8 @@ class InternalReportController extends Controller
             )
             ->where('record.class', $class)
             ->where('record.subject', 'Unit of Inquiry')
+            ->where('record.term', $current_term)
+            ->where('record.academic_year', $current_year)
             ->groupBy('detail.name')
             ->get()
             ->keyBy('name');
@@ -457,6 +467,8 @@ class InternalReportController extends Controller
             )
             ->where('record.class', $class)
             ->where('record.subject', 'IMYC')
+            ->where('record.term', $current_term)
+            ->where('record.academic_year', $current_year)
             ->groupBy('detail.name')
             ->get()
             ->keyBy('name');
