@@ -70,14 +70,13 @@
                         name="students[{{ $ass->id }}][kurmer_total_fa]" readonly>
                 </td>
 
+                {{-- HW --}}
+                <td class="text-center">{{ $ass->hw1 ?? '-' }}</td>
+                <td class="text-center">{{ $ass->hw2 ?? '-' }}</td>
 
                 {{-- WS --}}
                 <td class="text-center">{{ $ass->ku1 ?? '-' }}</td>
                 <td class="text-center">{{ $ass->ku2 ?? '-' }}</td>
-
-                {{-- HW --}}
-                <td class="text-center">{{ $ass->hw1 ?? '-' }}</td>
-                <td class="text-center">{{ $ass->hw2 ?? '-' }}</td>
 
                 {{-- Total Summative (Dinamis & Aman) --}}
                 <td class="text-center">

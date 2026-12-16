@@ -49,7 +49,7 @@
 
         <tr>
             <td>TERM/SEMESTER</td>
-            <td>{{ '1 / I' }}</td>
+            <td>{{ '2 / I' }}</td>
         </tr>
 
         <tr>
@@ -1162,7 +1162,7 @@
         </tr>
 
         <tr>
-            <th style="height: 130px;">25-Sep-2026</th>
+            <th style="height: 130px;">18-Dec-2026</th>
             <th style="vertical-align: bottom">{{ session('name') }}</th>
             <th style="vertical-align: bottom">Ancilla Dewi Ruspati</th>
             <th></th>

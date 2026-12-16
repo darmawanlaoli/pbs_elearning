@@ -47,12 +47,12 @@
 
                                         <td class="d-flex">
 
-                                            {{-- <div class="d-flex justify-content-center gap-1 flex-wrap">
+                                            <div class="d-flex justify-content-center gap-1 flex-wrap">
                                                 <a href="{{ route('high_school.kurmer_report.print', $class->class) }}"
                                                     class="btn btn-sm btn-primary m-1">
                                                     <i class="ti ti-printer"></i> Print Report
                                                 </a>
-                                            </div> --}}
+                                            </div>
 
                                             <div class="d-flex justify-content-center gap-1 flex-wrap">
 
@@ -67,13 +67,13 @@
                                                     class="btn btn-sm btn-success m-1">
                                                     <i class="ti ti-report-search"></i> Assessment Record</a>
                                                 </a>
-                                            </div>
+                                            </div> --}}
 
                                             <div class="d-flex justify-content-center gap-1 flex-wrap">
-                                                <a href="{{ route('high_school.kurmer_report.accumulated', $class->class) }}" class="btn btn-sm btn-warning m-1">
+                                                <a href="{{ route('high_school.kurmer_assessment.cp', $class->class) }}" class="btn btn-sm btn-warning m-1">
                                                     <i class="ti ti-current-location"></i> Capaian Pembelajaran</a>
                                                 </a>
-                                            </div> --}}
+                                            </div>
 
                                         </td>
 
