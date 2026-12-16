@@ -250,11 +250,7 @@
                 @include('high_school.kurmer_assessment.moduls.language')
                 @elseif ($assessment->subject == 'Math' ||
                 $assessment->subject == 'Matematika')
-                <div class="text-white card col-6 mx-auto text-center bg-success fw-bold mt-5">
-                    <div class="card-body">
-                        Form assessment KURMER untuk Subject {{ $assessment->subject }} belum tersedia, cek lagi nanti ya 😊.
-                    </div>
-                </div>
+                @include('high_school.kurmer_assessment.moduls.math')
                 @elseif ($assessment->subject == 'Unit of Inquiry')
                 <div class="text-white card col-6 mx-auto text-center bg-success fw-bold mt-5">
                     <div class="card-body">

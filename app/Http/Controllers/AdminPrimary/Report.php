@@ -639,9 +639,9 @@ class Report extends Controller
             ->select(
                 'd.*',
                 'r.subject',
-                'r.term'
+                'r.term',
+                'r.academic_year',
             );
-
 
 
         if ($semester == 1) {
@@ -657,6 +657,7 @@ class Report extends Controller
         $rows = $query
 
             ->where('r.class', $class)
+            ->where('r.academic_year', '2026/2027')
 
             ->orderBy('d.name')
 
