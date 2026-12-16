@@ -988,7 +988,6 @@ class KurmerReportController extends Controller
                 ->get()
                 ->keyBy('subject');
 
-
         } else {
             $assesments = [];
             $religious = null;

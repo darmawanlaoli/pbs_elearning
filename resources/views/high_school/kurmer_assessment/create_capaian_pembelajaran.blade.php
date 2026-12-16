@@ -110,6 +110,7 @@
 
                                 <option value="EKONOMI" {{ old('subject')=='EKONOMI' ? 'selected' : '' }}>EKONOMI</option>
 
+                                <option value="MATEMATIKA" {{ old('subject')=='MATEMATIKA' ? 'selected' : '' }}>MATEMATIKA</option>
                                 <option value="BAHASA INGGRIS" {{ old('subject')=='BAHASA INGGRIS' ? 'selected' : '' }}>BAHASA INGGRIS</option>
 
                                 <option value="SENI BUDAYA DAN PRAKARYA " {{ old('subject')=='SENI BUDAYA DAN PRAKARYA ' ? 'selected' : '' }}>SENI BUDAYA DAN PRAKARYA </option>

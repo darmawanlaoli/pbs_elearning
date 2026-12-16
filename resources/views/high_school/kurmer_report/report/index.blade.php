@@ -241,9 +241,9 @@
                 @endphp
 
                 @if($grade == 'Y7' || $grade == 'Y8' || $grade == 'Y9')
-                @include('high_school.internal_report.report.jhs')
+                @include('high_school.kurmer_report.report.jhs')
                 @else
-                @include('high_school.internal_report.report.shs')
+                @include('high_school.kurmer_report.report.shs')
                 @endif
 
 
