@@ -221,18 +221,21 @@ class KurmerAssessment extends Controller
         return back()->with('success', 'Assessment record berhasil disimpan.');
     }
 
-    public function CapaianPembelajaran($class = null){
-
+    public function CapaianPembelajaran($class = null)
+    {
         $title = 'Capaian Pembelajaran';
         $path = 'Capaian Pembelajaran';
 
-        if ($class== null) {
+        if ($class == null) {
             $datas = DB::table('capaian_pembelajaran')
                 ->where('id_teacher', session('id'))
                 ->get();
         } else {
+            // Mengambil kata sebelum spasi pertama ("Y12" atau "Y7")
+            $grade = explode(' ', trim($class))[0];
+
             $datas = DB::table('capaian_pembelajaran')
-                ->where('class', $class)
+                ->where('class', 'LIKE', "%{$grade}%")
                 ->get();
         }
 

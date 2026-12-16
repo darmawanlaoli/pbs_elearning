@@ -63,8 +63,13 @@
         background-size: 650px;
 
         /* Garis bingkai oranye presisi di dalam */
-        box-shadow: inset 0 0 0 6px rgb(247, 134, 3);
+        /* box-shadow: inset 0 0 0 6px rgb(247, 134, 3); */
         counter-increment: page-counter;
+    }
+
+    .cp {
+        text-align: justify;
+        height: 110px;
     }
 
     .report-container {
@@ -72,39 +77,44 @@
         counter-reset: page-counter;
     }
 
-    /* --- 3. Elemen Tabel --- */
-    table {
+    /* --- 3. E: ;lemen Tabel --- */
+    .tabel {
         border-collapse: collapse;
         width: 100%;
-        margin-top: 15px;
+    }
+
+    .tabel,
+    .td,
+    .th {
+        border: 1px solid black;
+        font-family: 'FontKustomKu';
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        vertical-align: middle;
+        padding: 10px;
     }
 
     table,
     td,
     th {
-        border: 2px solid black;
-        padding: 2px 5px;
         font-family: 'FontKustomKu';
         word-wrap: break-word;
         overflow-wrap: break-word;
+        font-size: 14px;
     }
 
-    table tr .subject {
-        width: 45%;
-    }
-
-    tr td .nilai {
+    /* tr td .nilai {
         padding-top: 13px;
         padding-bottom: 13px;
         background-color: red !important;
-    }
+    } */
 
-    .subject {
+    /* .subject {
         font-size: 16px;
-    }
+    } */
 
     .header {
-        background-color: #FCD5B4;
+        background-color: #c7c7c7;
         font-weight: bold;
         text-align: center;
         color: black;
@@ -168,7 +178,7 @@
             padding: 10mm !important;
             position: relative !important;
 
-            box-shadow: inset 0 0 0 6px rgb(247, 134, 3) !important;
+            /* box-shadow: inset 0 0 0 6px rgb(247, 134, 3) !important; */
             outline: none !important;
 
             page-break-after: always;

@@ -58,9 +58,12 @@
                         <div class="input-group">
                             <select name="class" class="form-control @error('class') is-invalid @enderror">
                                 <option value="" disabled selected>Choose Class</option>
-                                @foreach ($classes as $class)
-                                <option value="{{ $class->class }}">{{ $class->class }}</option>
-                                @endforeach
+                                <option value="Y7">Y7</option>
+                                <option value="Y8">Y8</option>
+                                <option value="Y9">Y9</option>
+                                <option value="Y10">Y10</option>
+                                <option value="Y11">Y11</option>
+                                <option value="Y12">Y12</option>
                             </select>
                             @error('class')
                             <div class="invalid-feedback">{{$message}}</div>
@@ -91,6 +94,8 @@
                                     old('subject')=='PENDIDIKAN PANCASILA DAN KEWARGANEGARAAN' ? 'selected' : '' }}>PENDIDIKAN PANCASILA DAN KEWARGANEGARAAN</option>
 
                                 <option value="BAHASA INDONESIA" {{ old('subject')=='BAHASA INDONESIA' ? 'selected' : '' }}>BAHASA INDONESIA</option>
+
+                                <option value="BAHASA JEPANG" {{ old('subject')=='BAHASA JEPANG' ? 'selected' : '' }}>BAHASA JEPANG</option>
 
                                 <option value="ILMU PENGETAHUAN ALAM" {{ old('subject')=='ILMU PENGETAHUAN ALAM' ? 'selected' : '' }}>ILMU PENGETAHUAN ALAM</option>
 

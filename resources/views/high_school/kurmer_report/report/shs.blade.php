@@ -5,14 +5,12 @@
 
         <div class="logo">
             <img style="margin: auto; display: block; width: 100px"
-                src="https://peachblossomsschool.sch.id/images/logo_imyc.webp" alt="">
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKZ9sqZDLi7WsSFsEVPnik9AtIWr-H1HpofrBmrZf47w&s" alt="">
         </div>
 
         <div class="judul">
-            <h4 class="text-center mt-2 mb-3"><b>STUDENT PROGRESS REPORT CARD <br> PEACHBLOSSOMS
-                    HIGH
-                    SCHOOL</b>
-            </h4>
+            <h3 class="text-center mt-2 mb-3"><b>RAPOR DAN PROFIL PESERTA DIDIK</b>
+            </h3>
         </div>
 
         <div class="logo">
@@ -22,161 +20,147 @@
 
     </div>
 
-    @php
-    $page = 1;
-    @endphp
+    <?php
+        $page = 1;
+
+        if($murid->grade == 'Y7') {
+            $grade = 'VII';
+            $fase = 'D';
+        }elseif($murid->grade == 'Y8') {
+            $grade = 'VIII';
+            $fase = 'D';
+        }elseif($murid->grade == 'Y9') {
+            $grade = 'XI';
+            $fase = 'D';
+        }elseif($murid->grade == 'Y10') {
+            $grade = 'X';
+            $fase = 'E';
+        }elseif($murid->grade == 'Y11') {
+            $grade = 'XI';
+            $fase = 'F';
+        }elseif($murid->grade == 'Y12') {
+            $grade = 'XII';
+            $fase = 'F';
+        }
+
+        // penentuan untuk CP agama
+        if($murid->religion == 'Islam') {
+            $cpAgama = $CpIslam?->cp;
+        }elseif($murid->religion == 'Christian') {
+            $cpAgama = $CpChristian?->cp;
+        }elseif($murid->religion == 'Catholic') {
+            $cpAgama = $CpCatholic?->cp;
+        }elseif($murid->religion == 'Buddha') {
+            $cpAgama = $CpBuddha?->cp;
+        }elseif($murid->religion == 'Hindu') {
+            $cpAgama = $CpHindu?->cp;
+        }else {
+            $cpAgama = '';
+        }
+    ?>
 
     {{-- @php
     $page++
     @endphp --}}
 
-    <table style="font-weight: bold; margin-top: 50px; margin-bottom: 50px">
+    <div style="font-size: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 20px;">
+        <div style="width: 58%;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                    <td style="vertical-align: top; width: 40%;">Nama Peserta Didik</td>
+                    <td style="vertical-align: top;">{{ $murid->name }}</td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">NIS/NISN</td>
+                    <td style="vertical-align: top;">{{ $murid->reg_number }}</td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">Nama Sekolah</td>
+                    <td style="vertical-align: top;">{{ 'SMA Peachblossoms' }}</td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">Alamat Sekolah</td>
+                    <td style="vertical-align: top;">Jl. Mutiara Gading City 93 <br>Pulo Kendal, Kab. Bekasi</td>
+                </tr>
+            </table>
+        </div>
 
-        <tr>
-            <td>STUDENT</td>
-            <td>{{ $murid->name }}</td>
-        </tr>
-
-        <tr>
-            <td>STUDENT NUMBER</td>
-            <td>{{ $murid->reg_number }}</td>
-        </tr>
-
-        <tr>
-            <td>GRADE/HOMEROOM TEACHER</td>
-            <td>{{ $murid->class . '/'.session('name') }}</td>
-        </tr>
-
-        <tr>
-            <td>TERM/SEMESTER</td>
-            <td>{{ '1 / I' }}</td>
-        </tr>
-
-        <tr>
-            <td>ACADEMIC YEAR</td>
-            <td>{{ '2026 / 2027' }}</td>
-        </tr>
-    </table>
+        <div style="width: 38%;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                    <td style="vertical-align: top; width: 40%;">Kelas</td>
+                    <td style="vertical-align: top;">{{ $grade }}</td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">Fase</td>
+                    <td style="vertical-align: top;">{{ $fase }}</td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">Semester</td>
+                    <td style="vertical-align: top;">{{ 'I' }}</td>
+                </tr>
+                <tr>
+                    <td style="vertical-align: top;">Tahun Ajaran</td>
+                    <td style="vertical-align: top;">{{ '2026/2027' }}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
 
     {{-- Religious --}}
-    <table class="mt-5" style="font-weight: bold; text-align: center">
-        <tr>
-            <th>RELIGIOUS EDUCATION</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
+    <table class="tabel" style="font-weight: bold; text-align: center">
+        <tr class="tr header">
+            <th class="header th" style="width: 180px">MATA PELAJARAN</th>
+            <th class="header th" style="width: 20px">NILAI <br> AKHIR</th>
+            <th class="header th">CAPAIAN KOMPETENSI</th>
         </tr>
 
         <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
+            <th style="text-align: left" class="th" colspan="3">Kelompok Umum</th>
         </tr>
 
-        <tr>
-            <td style="padding: 8px">{{ $religious->ku_total ?? 0 }}</td>
-            <td>{{ round($meanReligious->mean_religious_ku) }}</td>
-            <td>{{ $religious->dk_total ?? 0 }}</td>
-            <td>{{ round($meanReligious->mean_religious_dk) }}</td>
+        {{-- AGAMA --}}
+        <tr class="tr">
+            <th class="th">PENDIDIKAN AGAMA DAN BUDI PEKERTI</th>
+            <th class="th"></th>
+            <th class="th cp">{{ $cpAgama ?? 0 }}</th>
         </tr>
 
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $religious->management_skill ?? 0 }}</td>
+        {{-- PKN --}}
+        <tr class="tr">
+            <th class="th">PENDIDIKAN PANCASILA DAN KEWARGANEGARAAN</th>
+            <th class="th">{{ $pkn?->kurmer_total }}</th>
+            <th class="th cp">{{ $CpPKN->cp ?? 0 }}</th>
         </tr>
 
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $religious->active_participation ?? 0 }}</td>
+        {{-- IND --}}
+        <tr class="tr">
+            <th class="th">BAHASA INDONESIA</th>
+            <th class="th">{{ $indonesia?->kurmer_total }}</th>
+            <th class="th cp">{{ $CpIndonesia->cp ?? 0 }}</th>
         </tr>
 
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $religious->social_responsibility ?? 0 }}</td>
-        </tr>
-    </table>
-
-    {{-- PKN --}}
-    <table class="mt-5" style="font-weight: bold; text-align: center">
-        <tr>
-            <th style="padding: 8px">PENDIDIKAN KEWARGANEGARAAN</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
+        {{-- ENG --}}
+        <tr class="tr">
+            <th class="th">BAHASA INGGRIS</th>
+            <th class="th">{{ $english?->kurmer_total ?? 0 }}</th>
+            <th class="th cp">{{ $CpEnglish->cp ?? '' }}</th>
         </tr>
 
-        <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
+        {{-- BAHASA JEPANG --}}
+        <tr class="tr">
+            <th class="th">BAHASA JEPANG</th>
+            <th class="th">{{ $japanese?->kurmer_total ?? 0 }}</th>
+            <th class="th cp">{{ $CpJapanese->cp ?? 0 }}</th>
         </tr>
 
-        <tr>
-            <td style="padding: 8px">{{ $pkn->ku_total ?? '' }}</td>
-            <td>{{ round($meanPKn->mean_ku) }}</td>
-            <td>{{ $pkn->dk_total ?? '' }}</td>
-            <td>{{ round($meanPKn->mean_dk) }}</td>
+        {{-- MATEMATIKA --}}
+        <tr class="tr">
+            <th class="th">MATEMATIKA</th>
+            <th class="th">{{ $math?->kurmer_total ?? 0 }}</th>
+            <th class="th cp">{{ $CpMath->cp ?? 0 }}</th>
         </tr>
 
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $pkn->management_skill ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $pkn->active_participation ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $pkn->social_responsibility ?? 0 }}</td>
-        </tr>
-    </table>
-
-
-    {{-- B. INDO --}}
-    <table class="mt-5" style="font-weight: bold; text-align: center">
-        <tr>
-            <th>BAHASA INDONESIA</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
-        </tr>
-
-        <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-        </tr>
-
-        <tr>
-            <td style="padding: 8px">{{ $indonesia->lang_total_ku ?? '' }}</td>
-            <td>{{ round($meanIndonesia->mean_lang_ku) }}</td>
-            <td>{{ $indonesia->lang_total_dk ?? '' }}</td>
-            <td>{{ round($meanIndonesia->mean_lang_dk) }}</td>
-        </tr>
-
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $indonesia->management_skill ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $indonesia->active_participation ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $indonesia->social_responsibility ?? 0 }}</td>
-        </tr>
     </table>
 
     <div class="footer">
@@ -189,985 +173,170 @@
 {{-- halaman 2 --}}
 <div class="page">
 
-
-    {{-- FISIKA --}}
-    @if($fisika->ku_total != null)
-    <table class="mt-2" style="font-weight: bold; text-align: center">
-        <tr>
-            <th>FISIKA</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
+    <table class="tabel" style="font-weight: bold; text-align: center">
+        <tr class="tr header">
+            <th class="header th" style="width: 180px">MATA PELAJARAN</th>
+            <th class="header th" style="width: 20px">NILAI <br> AKHIR</th>
+            <th class="header th">CAPAIAN KOMPETENSI</th>
         </tr>
 
-        <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
+        {{-- PJOK --}}
+        <tr class="tr">
+            <th class="th">PENDIDIKAN JASMANI, OLAHRAGA DAN KESEHATAN</th>
+            <th class="th">{{ $pe?->kurmer_total }}</th>
+            <th class="th cp">{{ $CpPJOK->cp ?? 0 }}</th>
         </tr>
 
-        <tr>
-            <td style="padding: 8px">{{ $fisika->ku_total ?? 0 }}</td>
-            <td>{{ round($meanFisika->mean_ku) }}</td>
-            <td>{{ $fisika->dk_total ?? 0 }}</td>
-            <td>{{ round($meanFisika->mean_dk) }}</td>
+        {{-- INFORMATIKA --}}
+        <tr class="tr">
+            <th class="th">INFORMATIKA</th>
+            <th class="th">{{ $pkn?->kurmer_total }}</th>
+            <th class="th cp">{{ $CpPKN->cp ?? 0 }}</th>
         </tr>
 
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $fisika->management_skill ?? 0 }}</td>
+        {{-- SENI --}}
+        <tr class="tr">
+            <th class="th">SENI</th>
+            <th class="th">{{ $pkn?->kurmer_total }}</th>
+            <th class="th cp">{{ $CpPKN->cp ?? 0 }}</th>
         </tr>
 
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $fisika->active_participation ?? 0 }}</td>
+        <tr style="padding: 0px">
+            <th style="text-align: left" class="th" colspan="3">Kelompok Pilihan</th>
         </tr>
 
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $fisika->social_responsibility ?? 0 }}</td>
+        {{-- BIOLOGI --}}
+        @if($biologi->ku_total != null)
+        <tr class="tr">
+            <th class="th">BIOLOGI</th>
+            <th class="th">{{ $biologi->kurmer_total }}</th>
+            <th class="th cp">{{ $CpBiologi->cp ?? 0 }}</th>
         </tr>
+        @endif
+
+        {{-- KIMIA --}}
+        @if($biologi->ku_total != null)
+        <tr class="tr">
+            <th class="th">KIMIA</th>
+            <th class="th">{{ $biologi->kurmer_total }}</th>
+            <th class="th cp">{{ $CpBiologi->cp ?? 0 }}</th>
+        </tr>
+        @endif
+
+        {{-- FISIKA --}}
+        @if($biologi->ku_total != null)
+        <tr class="tr">
+            <th class="th">FISIKA</th>
+            <th class="th">{{ $biologi->kurmer_total }}</th>
+            <th class="th cp">{{ $CpBiologi->cp ?? 0 }}</th>
+        </tr>
+        @endif
+
+        {{-- EKONOMI --}}
+        @if($biologi->ku_total != null)
+        <tr class="tr">
+            <th class="th">EKONOMI</th>
+            <th class="th">{{ $biologi->kurmer_total }}</th>
+            <th class="th cp">{{ $CpBiologi->cp ?? 0 }}</th>
+        </tr>
+        @endif
+
+        {{-- SEJARAH --}}
+        @if($biologi->ku_total != null)
+        <tr class="tr">
+            <th class="th">SEJARAH</th>
+            <th class="th">{{ $biologi->kurmer_total }}</th>
+            <th class="th cp">{{ $CpBiologi->cp ?? 0 }}</th>
+        </tr>
+        @endif
+
     </table>
-    @endif
-
-    {{-- KIMIA --}}
-    @if($kimia->ku_total != null)
-    <table class="mt-5" style="font-weight: bold; text-align: center">
-        <tr>
-            <th>KIMIA</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
-        </tr>
-
-        <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-        </tr>
-
-        <tr>
-            <td style="padding: 8px">{{ $kimia->ku_total ?? 0 }}</td>
-            <td>{{ round($meanKimia->mean_ku) }}</td>
-            <td>{{ $kimia->dk_total ?? 0 }}</td>
-            <td>{{ round($meanKimia->mean_dk) }}</td>
-        </tr>
-
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $kimia->management_skill ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $kimia->active_participation ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $kimia->social_responsibility ?? 0 }}</td>
-        </tr>
-    </table>
-    @endif
-
-    {{-- BIOLOGI --}}
-    @if($biologi->ku_total != null)
-    <table class="mt-5" style="font-weight: bold; text-align: center">
-        <tr>
-            <th>BIOLOGI</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
-        </tr>
-
-        <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-        </tr>
-
-        <tr>
-            <td style="padding: 8px">{{ $biologi->ku_total ?? 0 }}</td>
-            <td>{{ round($meanBiologi->mean_ku) }}</td>
-            <td>{{ $biologi->dk_total ?? 0 }}</td>
-            <td>{{ round($meanBiologi->mean_dk) }}</td>
-        </tr>
-
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $biologi->management_skill ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $biologi->active_participation ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $biologi->social_responsibility ?? 0 }}</td>
-        </tr>
-    </table>
-    @endif
-
-    {{-- EKONOMI --}}
-    <table class="mt-5" style="font-weight: bold; text-align: center">
-        <tr>
-            <th>EKONOMI</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
-        </tr>
-
-        <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-        </tr>
-
-        <tr>
-            <td class="nilai">{{ $ekonomi->ku_total ?? '' }}</td>
-            <td>{{ round($meanEkonomi->mean_ku) }}</td>
-            <td>{{ $ekonomi->dk_total ?? '' }}</td>
-            <td>{{ round($meanEkonomi->mean_dk) }}</td>
-        </tr>
-
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $ekonomi->management_skill ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $ekonomi->active_participation ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $ekonomi->social_responsibility ?? 0 }}</td>
-        </tr>
-    </table>
-
-
 
     <div class="footer">
         <span class="left">{{ $murid->name .'/'.$murid->class.'/2026-2027' }}</span>
         <span class="right"></span>
     </div>
 </div>
-
 
 {{-- halaman 3 --}}
 <div class="page">
 
-    {{-- SOSIOLOGI --}}
-    @if($sosiologi->ku_total != null)
-    <table class="mt-2" style="font-weight: bold; text-align: center">
-        <tr>
-            <th>SOSIOLOGI</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
+    <table class="tabel" style="font-weight: bold; text-align: center">
+        <tr class="tr header">
+            <th class="header th" style="width: 180px">MATA PELAJARAN</th>
+            <th class="header th" style="width: 20px">NILAI <br> AKHIR</th>
+            <th class="header th">CAPAIAN KOMPETENSI</th>
         </tr>
 
-        <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-        </tr>
 
-        <tr>
-            <td style="padding: 8px">{{ $sosiologi->ku_total ?? 0 }}</td>
-            <td>{{ round($meanSosiologi->mean_ku) }}</td>
-            <td>{{ $sosiologi->dk_total ?? 0 }}</td>
-            <td>{{ round($meanSosiologi->mean_dk) }}</td>
+        {{-- GEOGRAFI --}}
+        @if($biologi->ku_total != null)
+        <tr class="tr">
+            <th class="th">GEOGRAFI</th>
+            <th class="th">{{ $biologi->kurmer_total }}</th>
+            <th class="th cp">{{ $CpBiologi->cp ?? 0 }}</th>
         </tr>
+        @endif
 
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $sosiologi->management_skill ?? 0 }}</td>
+        {{-- SOSIOLOGI --}}
+        @if($biologi->ku_total != null)
+        <tr class="tr">
+            <th class="th">SOSIOLOGI</th>
+            <th class="th">{{ $biologi->kurmer_total }}</th>
+            <th class="th cp">{{ $CpBiologi->cp ?? 0 }}</th>
         </tr>
-
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $sosiologi->active_participation ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $sosiologi->social_responsibility ?? 0 }}</td>
-        </tr>
+        @endif
     </table>
-    @endif
 
-
-    {{-- GEOGRAFI --}}
-    @if($geografi->ku_total != null)
-    <table class="mt-5" style="font-weight: bold; text-align: center">
-        <tr>
-            <th>GEOGRAFI</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
+    <table class="tabel mt-5" style="font-weight: bold;">
+        <tr class="tr header">
+            <th class="header th" style="width: 20px">NO</th>
+            <th class="header th" style="width: 120px">EKSTRAKURIKULAR</th>
+            <th class="header th">KETERANGAN</th>
         </tr>
-
         <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-        </tr>
-
-        <tr>
-            <td style="padding: 8px">{{ $geografi->ku_total ?? 0 }}</td>
-            <td>{{ round($meanSosiologi->mean_ku) }}</td>
-            <td>{{ $geografi->dk_total ?? 0 }}</td>
-            <td>{{ round($meanSosiologi->mean_dk) }}</td>
-        </tr>
-
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $geografi->management_skill ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $geografi->active_participation ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $geografi->social_responsibility ?? 0 }}</td>
-        </tr>
-    </table>
-    @endif
-
-    {{-- SEJARAH --}}
-    @if($sejarah->ku_total != null)
-    <table class="mt-5" style="font-weight: bold; text-align: center">
-        <tr>
-            <th>SEJARAH</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
-        </tr>
-
-        <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-        </tr>
-
-        <tr>
-            <td style="padding: 8px">{{ $sejarah->ku_total ?? 0 }}</td>
-            <td>{{ round($meanSejarah->mean_ku) }}</td>
-            <td>{{ $sejarah->dk_total ?? 0 }}</td>
-            <td>{{ round($meanSejarah->mean_dk) }}</td>
-        </tr>
-
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $sejarah->management_skill ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $sejarah->active_participation ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $sejarah->social_responsibility ?? 0 }}</td>
-        </tr>
-    </table>
-    @endif
-
-
-    {{-- MATEMATIKA --}}
-    @if($math->ku_total != null)
-    <table class="mt-5" style="font-weight: bold; text-align: center">
-        <tr>
-            <th>MATHEMATIC</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
-        </tr>
-
-        <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-        </tr>
-
-        <tr>
-            <td style="padding: 8px">{{ round($math->ku_total) ?? '' }}</td>
-            <td>{{ round($meanMath->mean_ku) }}</td>
-            <td>{{ $math->dk_total ?? '' }}</td>
-            <td>{{ round($meanMath->mean_dk) }}</td>
-        </tr>
-
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $sejarah->management_skill ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $sejarah->active_participation ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $sejarah->social_responsibility ?? 0 }}</td>
+            <td class="th">1</td>
+            <td class="th"></td>
+            <td class="th"></td>
         </tr>
     </table>
 
-    <div class="footer">
-        <span class="left">{{ $murid->name .'/'.$murid->class.'/2026-2027' }}</span>
-        <span class="right"></span>
-    </div>
-    @endif
-
-</div>
-
-<div class="page">
-
-    {{-- ENGLISH --}}
-    <table class="mt-2" style="font-weight: bold; text-align: center">
-        <tr>
-            <th>ENGLISH</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
+    <table class="tabel mt-5" style="font-weight: bold; width: 50%">
+        <tr class="tr header">
+            <th class="header th" colspan="2">KETIDAKHADIRAN</th>
         </tr>
 
         <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
+            <td class="th" style="width: 50%">Sakit</td>
+            <td class="th"></td>
         </tr>
 
         <tr>
-            <td>{{ $english->lang_total_ku ?? '' }}</td>
-            <td>{{ round($meanEnglish->mean_lang_ku) }}</td>
-            <td>{{ $english->lang_total_dk ?? '' }}</td>
-            <td>{{ round($meanEnglish->mean_lang_dk) }}</td>
+            <td class="th">Izin</td>
+            <td class="th"></td>
         </tr>
 
         <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $english->management_skill ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $english->active_participation ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $english->social_responsibility ?? 0 }}</td>
+            <td class="th">Tanpa Keterangan</td>
+            <td class="th"></td>
         </tr>
     </table>
 
-    {{-- DM --}}
-    <table class="mt-5" style="font-weight: bold; text-align: center">
+    <table style="font-weight: bold; text-align: center; margin-top: 80px; width: 100%">
         <tr>
-            <th>DIGITAL MARKETING</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
+            <th style="width: 33%">Orangtua/Wali</th>
+            <th style="width: 33%">Kepala Sekolah</th>
+            <th style="width: 33%">Bekasi, 18 Desember 2026 <br> Wali Kelas</th>
         </tr>
 
         <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-        </tr>
-
-        <tr>
-            <td>{{ $dm->ku_total ?? 0 }}</td>
-            <td>{{ round($meanDM->mean_ku) }}</td>
-            <td>{{ $dm->dk_total ?? 0 }}</td>
-            <td>{{ round($meanDM->mean_dk) }}</td>
-        </tr>
-
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $dm->management_skill ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $dm->active_participation ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $dm->social_responsibility ?? 0 }}</td>
+            <th style="height: 200px;">(_______________)</th>
+            <th>Ancilla Dewi Ruspati</th>
+            <th>{{ session('name') }}</th>
         </tr>
     </table>
 
-    @if(str_contains($murid->class, "Y10"))
 
-    {{-- ART --}}
-    @if($art->ku_total ?? '')
-    <table class="mt-5" style="font-weight: bold; text-align: center">
-        <tr>
-            <th>ART</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
-        </tr>
-
-        <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-        </tr>
-
-        <tr>
-            <td style="padding: 8px">{{ $art->ku_total ?? 0 }}</td>
-            <td>{{ round($meanArt->mean_ku) }}</td>
-            <td>{{ $art->dk_total ?? 0 }}</td>
-            <td>{{ round($meanArt->mean_dk) }}</td>
-        </tr>
-
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $art->management_skill ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $sejarah->active_participation ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $sejarah->social_responsibility ?? 0 }}</td>
-        </tr>
-    </table>
-    @endif
-
-    @endif
-
-    @if(str_contains($murid->class, "Y11"))
-
-    {{-- PERFORMING ARTS --}}
-    @if($performing_arts->ku_total != null)
-    <table class="mt-5" style="font-weight: bold; text-align: center">
-        <tr>
-            <th>PERFORMING ARTS</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
-        </tr>
-
-        <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-        </tr>
-
-        <tr>
-            <td style="padding: 8px">{{ $performing_arts->ku_total ?? 0 }}</td>
-            <td>{{ round($meanPerformingArts->mean_ku) }}</td>
-            <td>{{ $performing_arts->dk_total ?? 0 }}</td>
-            <td>{{ round($meanPerformingArts->mean_dk) }}</td>
-        </tr>
-
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $performing_arts->management_skill ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $performing_arts->active_participation ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $performing_arts->social_responsibility ?? 0 }}</td>
-        </tr>
-    </table>
-    @endif
-
-    @endif
-
-    {{-- PE --}}
-    <table class="mt-5" style="font-weight: bold; text-align: center">
-        <tr>
-            <th>PHYSICAL EDUCATION</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
-        </tr>
-
-        <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-        </tr>
-
-        <tr>
-            <td>{{ $pe->ku_total ?? 0 }}</td>
-            <td>{{ round($meanPE->mean_ku) }}</td>
-            <td>{{ $pe->dk_total ?? 0 }}</td>
-            <td>{{ round($meanPE->mean_dk) }}</td>
-        </tr>
-
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $pe->management_skill ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $pe->active_participation ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $pe->social_responsibility ?? 0 }}</td>
-        </tr>
-    </table>
-
-    @if(str_contains($murid->class, "Y12"))
-    {{-- JEPANG --}}
-    <table class="mt-5" style="font-weight: bold; text-align: center">
-        <tr>
-            <th>JAPANESE</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
-        </tr>
-
-        <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-        </tr>
-
-        <tr>
-            <td>{{ $japanese->ku_total ?? '' }}</td>
-            <td>{{ round($meanJapanese->mean_ku) }}</td>
-            <td>{{ $japanese->dk_total ?? '' }}</td>
-            <td>{{ round($meanJapanese->mean_dk) }}</td>
-        </tr>
-
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $japanese->management_skill ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $japanese->active_participation ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $japanese->social_responsibility ?? 0 }}</td>
-        </tr>
-    </table>
-    @endif
-
-    <div class="footer">
-        <span class="left">{{ $murid->name .'/'.$murid->class.'/2026-2027' }}</span>
-        <span class="right"></span>
-    </div>
-
-</div>
-
-
-@if(str_contains($murid->class, "Y10") || str_contains($murid->class, "Y11"))
-<div class="page">
-
-    {{-- JEPANG --}}
-    <table class="mt-5" style="font-weight: bold; text-align: center">
-        <tr>
-            <th>JAPANESE</th>
-            <th style="width: 180px" colspan="2">Knowledge and Understanding</th>
-            <th style="width: 180px" colspan="2">Demonstrate The Knowledge of Subject Matter</th>
-        </tr>
-
-        <tr>
-            <th rowspan="2">ACADEMIC ACHIEVEMENT</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-            <th>SCORE</th>
-            <th>MEAN</th>
-        </tr>
-
-        <tr>
-            <td>{{ $japanese->ku_total ?? '' }}</td>
-            <td>{{ round($meanJapanese->mean_ku) }}</td>
-            <td>{{ $japanese->dk_total ?? '' }}</td>
-            <td>{{ round($meanJapanese->mean_dk) }}</td>
-        </tr>
-
-        <tr>
-            <td rowspan="3">LEARNING BEHAVIOURS</td>
-            <td colspan="3">Personal Management Skill</td>
-            <td>{{ $japanese->management_skill ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $japanese->active_participation ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <td colspan="3">Social Responsibility</td>
-            <td>{{ $japanese->social_responsibility ?? 0 }}</td>
-        </tr>
-    </table>
-
-    {{-- UOI --}}
-
-    @if(str_contains($murid->class, "Y10"))
-    <table class="mt-5" style="font-weight: bold; text-align: center">
-        <tr>
-            <th colspan="6" style="padding: 10px">UNIT OF INQUIRY</th>
-        </tr>
-
-        <tr>
-            <th style="width: 120px !important" rowspan="2">SUBJECT AND LEARNING GOAL</th>
-            <th rowspan="2">STAGE</th>
-            <th style="width: 12px" rowspan="2">SCORE</th>
-            <th colspan="3">LEARNING BEHAVIOURS</th>
-        </tr>
-
-        <tr>
-            <th style="width: 15px">Personal Management Skill</th>
-            <th style="width: 15px">Active Participation In Learning</th>
-            <th style="width: 15px">Social Responsibility</th>
-        </tr>
-
-        <tr>
-            <th style="padding-top: 40px; padding-bottom: 40px;">ILMU PENGETAHUAN SOSIAL</th>
-           <?php
-                if($uoiIPS->total_uoi_ips >= 81) {
-                    $uoi_ips_level = 'MASTERING';
-                }elseif($uoiIPS->total_uoi_ips >= 61) {
-                    $uoi_ips_level = 'DEVELOPING';
-                }else {
-                    $uoi_ips_level = 'BEGINNING';
-                }
-            ?>
-            <th>{{ $uoi_ips_level }}</th>
-            <td>{{ $uoiIPS->total_uoi_ips ?? 0 }}</td>
-            <td>{{ $uoiIPS->uoi_ips_personal_management ?? 0 }}</td>
-            <td>{{ $uoiIPS->uoi_ips_active_participation ?? 0 }}</td>
-            <td>{{ $uoiIPS->uoi_ips_social_responsibility ?? 0 }}</td>
-        </tr>
-        <tr>
-            <th style="padding-top: 40px; padding-bottom: 40px;">ILMU PENGETAHUAN ALAM</th>
-            <?php
-                if($uoiIPA->total_uoi_ipa >= 81) {
-                    $uoi_ipa_level = 'MASTERING';
-                }elseif($uoiIPA->total_uoi_ipa >= 61) {
-                    $uoi_ipa_level = 'DEVELOPING';
-                }else {
-                    $uoi_ipa_level = 'BEGINNING';
-                }
-            ?>
-            <th>{{ $uoi_ipa_level }}</th>
-            <td>{{ $uoiIPA->total_uoi_ipa ?? 0 }}</td>
-            <td>{{ $uoiIPA->uoi_ipa_personal_management ?? 0 }}</td>
-            <td>{{ $uoiIPA->uoi_ipa_active_participation ?? 0 }}</td>
-            <td>{{ $uoiIPA->uoi_ipa_social_responsibility ?? 0 }}</td>
-        </tr>
-
-    </table>
-    @endif
-
-
-    <div class="footer">
-        <span class="left">{{ $murid->name .'/'.$murid->class.'/2026-2027' }}</span>
-        <span class="right"></span>
-    </div>
-</div>
-
-
-<div class="page">
-
-    {{-- ENTREPRE --}}
-    <table class="mt-2" style="font-weight: bold; text-align: center">
-        <tr>
-            <th colspan="6" style="padding: 10px">ENTREPRENEURSHIP ASSESSMENT FOR LEARNING</th>
-        </tr>
-
-        <tr>
-            <th style="width: 150px" rowspan="2">CRITERIA</th>
-            <th rowspan="2">STAGE</th>
-            <th style="width: 12px" rowspan="2">SCORE</th>
-            <th colspan="3">LEARNING BEHAVIOURS</th>
-        </tr>
-
-        <tr>
-            <th style="width: 15px">Personal Management Skill</th>
-            <th style="width: 15px">Active Participation In Learning</th>
-            <th style="width: 15px">Social Responsibility</th>
-        </tr>
-
-        <tr>
-            <th style="padding: 10px">Knowledge and Understanding (Subject-specific content acquired in each grade (knowledge), and the comprehension of its
-            meaning and significance (understanding)).</th>
-            <?php
-                if($entrepreneurship->entrepreneur_ku >= 81) {
-                    $entrepreneur_ku_level = 'MASTERING';
-                }elseif($entrepreneurship->entrepreneur_ku >= 61) {
-                    $entrepreneur_ku_level = 'DEVELOPING';
-                }else {
-                    $entrepreneur_ku_level = 'BEGINNING';
-                }
-            ?>
-            <th>{{ $entrepreneur_ku_level }}</th>
-            <td>{{ $entrepreneurship->entrepreneur_ku ?? 0 }}</td>
-            <td>{{ $pe->management_skill ?? 0 }}</td>
-            <td>{{ $pe->active_participation ?? 0 }}</td>
-            <td>{{ $pe->social_responsibility ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <th style="padding: 10px">Thinking
-            (The use of critical and creative thinking skills and/or processes).</th>
-            <?php
-                if($entrepreneurship->entrepreneur_thinking >= 81) {
-                    $entrepreneur_thinking_level = 'MASTERING';
-                }elseif($entrepreneurship->entrepreneur_thinking >= 61) {
-                    $entrepreneur_thinking_level = 'DEVELOPING';
-                }else {
-                    $entrepreneur_thinking_level = 'BEGINNING';
-                }
-            ?>
-            <th>{{ $entrepreneur_thinking_level }}</th>
-            <td>{{ $entrepreneurship->entrepreneur_thinking ?? 0 }}</td>
-            <td>{{ $pe->management_skill ?? 0 }}</td>
-            <td>{{ $pe->active_participation ?? 0 }}</td>
-            <td>{{ $pe->social_responsibility ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <th style="padding: 10px">Communication
-            (The conveying of meaning through various forms).</th>
-            <?php
-                if($entrepreneurship->entrepreneur_communication >= 81) {
-                    $entrepreneur_communication_level = 'MASTERING';
-                }elseif($entrepreneurship->entrepreneur_communication >= 61) {
-                    $entrepreneur_communication_level = 'DEVELOPING';
-                }else {
-                    $entrepreneur_communication_level = 'BEGINNING';
-                }
-            ?>
-            <th>{{ $entrepreneur_communication_level }}</th>
-            <td>{{ $entrepreneurship->entrepreneur_communication ?? 0 }}</td>
-            <td>{{ $pe->management_skill ?? 0 }}</td>
-            <td>{{ $pe->active_participation ?? 0 }}</td>
-            <td>{{ $pe->social_responsibility ?? 0 }}</td>
-        </tr>
-
-        <tr>
-            <th style="padding: 10px">Application
-            (The use of knowledge and skills to make connections within and between various contexts).</th>
-            <?php
-                if($entrepreneurship->entrepreneur_application >= 81) {
-                    $entrepreneur_application_level = 'MASTERING';
-                }elseif($entrepreneurship->entrepreneur_application >= 61) {
-                    $entrepreneur_application_level = 'DEVELOPING';
-                }else {
-                    $entrepreneur_application_level = 'BEGINNING';
-                }
-            ?>
-            <th>{{ $entrepreneur_application_level }}</th>
-            <td>{{ $entrepreneurship->entrepreneur_application ?? 0 }}</td>
-            <td>{{ $pe->management_skill ?? 0 }}</td>
-            <td>{{ $pe->active_participation ?? 0 }}</td>
-            <td>{{ $pe->social_responsibility ?? 0 }}</td>
-        </tr>
-
-    </table>
-
-
-    <div class="footer">
-        <span class="left">{{ $murid->name .'/'.$murid->class.'/2026-2027' }}</span>
-        <span class="right"></span>
-    </div>
-</div>
-
-@endif
-
-{{-- halaman 5 --}}
-<div class="page">
-
-
-    <table class="mt-2" style="font-weight: bold; text-align: center">
-        <tr>
-            <th colspan="2">LEARNING BEHAVIOURS</th>
-        </tr>
-        <tr>
-            <th>Personal Management Skill</th>
-            <th>Uses class time effectively; works independently; completes homework and assignments on time</th>
-        </tr>
-        <tr>
-            <th>Active Participation In Learning</th>
-            <th>Participates in class activities; self assesses; sets learning goals</th>
-        </tr>
-        <tr>
-            <th>Social Responsibility</th>
-            <th>Works well with others; resolves conflicts appropriately; respects self, others and the environment;
-                contributes in a
-                positive way to communities</th>
-        </tr>
-
-    </table>
-
-    <table class="mt-2" style="font-weight: bold; text-align: center">
-        <tr>
-            <th colspan="2">SCALE</th>
-        </tr>
-        <tr>
-            <th>A</th>
-            <th>Consistently</th>
-            <th>Almost all or all of the time</th>
-        </tr>
-        <tr>
-            <th>B</th>
-            <th>Usually</th>
-            <th>More than half of the time</th>
-        </tr>
-        <tr>
-            <th>C</th>
-            <th>Sometimes</th>
-            <th>Less than half of the time</th>
-        </tr>
-        <tr>
-            <th>D</th>
-            <th>Rarely</th>
-            <th>Almost never or never</th>
-        </tr>
-
-    </table>
-
-    <div class="row">
-        <div class="col-8">
-            <table class="mt-2" style="font-weight: bold; text-align: center">
-                <tr>
-                    <th>EXTRACURRICULAR</th>
-                    <th>GRADE LEVEL</th>
-                </tr>
-                <tr>
-                    <th>{{ $reportData->club1 ?? '-' }}</th>
-                    <th>{{ $reportData->grade_club1 ?? '-' }}</th>
-                </tr>
-
-                <tr>
-                    <th>{{ $reportData->club2 ?? '-' }}</th>
-                    <th>{{ $reportData->grade_club2 ?? '-' }}</th>
-                </tr>
-
-                <tr>
-                    <th>{{ $reportData->club3 ?? '-' }}</th>
-                    <th>{{ $reportData->grade_club3 ?? '-' }}</th>
-                </tr>
-            </table>
-        </div>
-
-        <div class="col-4">
-            <table class="mt-3" style="font-weight: bold; text-align: center">
-                <tr>
-                    <th>SCALE:</th>
-                </tr>
-                <tr style="text-align: left">
-                    <th>E = Excellent</th>
-                </tr>
-                <tr style="text-align: left">
-                    <th>G = Good</th>
-                </tr>
-                <tr style="text-align: left">
-                    <th>S = Satisfactory</th>
-                </tr>
-                <tr style="text-align: left">
-                    <th>N = Need Improvement</th>
-                </tr>
-            </table>
-        </div>
-    </div>
-
-    <table class="mt-3" style="font-weight: bold; text-align: center">
-        <tr>
-            <th rowspan="2">ATTENDANCE</th>
-            <th>PRESENT</th>
-            <th>EXCUSED</th>
-            <th>UNEXCUSED</th>
-            <th>TARDY</th>
-        </tr>
-        <tr>
-            <th>{{ $reportData->present ?? '0' }}</th>
-            <th>{{ $reportData->excused ?? '0' }}</th>
-            <th>{{ $reportData->unexcused ?? '0' }}</th>
-            <th>{{ $reportData->tardy ?? '0' }}</th>
-        </tr>
-    </table>
-
-    <table class="mt-3" style="font-weight: bold; text-align: center">
-        <tr>
-            <th style="text-align: left">COMMENT</th>
-        </tr>
-
-        <tr>
-            <th style="text-align: justify">
-                {{ $reportData->comment ?? 'Comment belum diinput' }}
-            </th>
-        </tr>
-    </table>
-
-    <p class="mt-5 text-center">Acknowledged by :</p>
-    <table class="mt-2" style="font-weight: bold; text-align: center">
-        <tr>
-            <th style="width: 20%">DATE ISSUED</th>
-            <th style="width: 26%">HOMEROOM <br> TEACHER</th>
-            <th style="width: 28%">PRINCIPAL</th>
-            <th style="width: 26%">PARENT</th>
-        </tr>
-
-        <tr>
-            <th style="height: 130px;">25-Sep-2026</th>
-            <th style="vertical-align: bottom">{{ session('name') }}</th>
-            <th style="vertical-align: bottom">Ancilla Dewi Ruspati</th>
-            <th></th>
-        </tr>
-    </table>
 
     <div class="footer">
         <span class="left">{{ $murid->name .'/'.$murid->class.'/2026-2027' }}</span>

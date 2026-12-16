@@ -293,25 +293,57 @@ class KurmerReportController extends Controller
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('name', $student)
                 ->where('subject', 'RELIGIOUS EDUCATION')
-                ->where('term', $current_term)
+                ->where('academic_year', $current_year)
+                ->where('class', $murid->grade)
                 ->first();
 
-            $meanReligious = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'RELIGIOUS EDUCATION')
+            $CpIslam = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
                 ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_religious_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_religious_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'RELIGIOUS EDUCATION',
-                    'mean_religious_ku' => 0,
-                    'mean_religious_dk' => 0,
-                ];
+                ->where('subject', 'PENDIDIKAN AGAMA ISLAM DAN BUDI PEKERTI')
+                ->where('class', $murid->grade)
+                ->first();
+
+            $CpChristian = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
+                ->where('term', $current_term)
+                ->where('subject', 'PENDIDIKAN AGAMA KRISTEN DAN BUDI PEKERTI')
+                ->where('class', $murid->grade)
+                ->first();
+
+            $CpBuddha = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
+                ->where('term', $current_term)
+                ->where('subject', 'PENDIDIKAN AGAMA BUDDHA DAN BUDI PEKERTI')
+                ->where('class', $murid->grade)
+                ->first();
+
+            $CpHindu = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
+                ->where('term', $current_term)
+                ->where('subject', 'PENDIDIKAN AGAMA HINDU DAN BUDI PEKERTI')
+                ->where('class', $murid->grade)
+                ->first();
+
+            $CpCatholic = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
+                ->where('term', $current_term)
+                ->where('subject', 'PENDIDIKAN AGAMA KATOLIK DAN BUDI PEKERTI')
+                ->where('class', $murid->grade)
+                ->first();
+
+            $CpIndonesia = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
+                ->where('term', $current_term)
+                ->where('subject', 'Bahasa Indonesia')
+                ->where('class', $murid->grade)
+                ->first();
 
             $pkn = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
@@ -320,22 +352,12 @@ class KurmerReportController extends Controller
                 ->where('subject', 'PKN')
                 ->first();
 
-            $meanPKn = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'PKN')
+            $CpPKN = DB::table('capaian_pembelajaran')
+                ->where('academic_year', $current_year)
                 ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'PKN',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
+                ->where('subject', 'PENDIDIKAN PANCASILA DAN KEWARGANEGARAAN')
+                ->where('class', $murid->grade)
+                ->first();
 
                 // bahasa Indonesia
             $indonesia = DB::table('hs_assessment_record_details')
@@ -345,22 +367,13 @@ class KurmerReportController extends Controller
                 ->where('subject', 'Bahasa Indonesia')
                 ->first();
 
-            $meanIndonesia = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Bahasa Indonesia')
+            $CpIndonesia = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
                 ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.lang_total_ku) as mean_lang_ku'),
-                    DB::raw('AVG(d.lang_total_dk) as mean_lang_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Bahasa Indonesia',
-                    'mean_lang_ku' => 0,
-                    'mean_lang_dk' => 0,
-                ];
+                ->where('subject', 'BAHASA INDONESIA')
+                ->where('class', $murid->grade)
+                ->first();
 
             // english
             $english = DB::table('hs_assessment_record_details')
@@ -370,22 +383,66 @@ class KurmerReportController extends Controller
                 ->where('subject', 'English')
                 ->first();
 
-            $meanEnglish = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'English')
+            $CpEnglish = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
                 ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.lang_total_ku) as mean_lang_ku'),
-                    DB::raw('AVG(d.lang_total_dk) as mean_lang_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'English',
-                    'mean_lang_ku' => 0,
-                    'mean_lang_dk' => 0,
-                ];
+                ->where('subject', 'BAHASA INGGRIS')
+                ->where('class', $murid->grade)
+                ->first();
+
+            $japanese = DB::table('hs_assessment_record_details')
+                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('name', $student)
+                ->where('term', $current_term)
+                ->where('subject', 'Japanese')
+                ->first();
+
+            $CpJapanese = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
+                ->where('term', $current_term)
+                ->where('subject', 'BAHASA JEPANG')
+                ->where('class', $murid->grade)
+                ->first();
+
+            // MTK
+            $mtk = DB::table('hs_assessment_record_details')
+                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('name', $student)
+                ->where('term', $current_term)
+                ->where('subject', 'Matematika')
+                ->first();
+
+            $math = DB::table('hs_assessment_record_details')
+                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('name', $student)
+                ->where('term', $current_term)
+                ->where('subject', 'Math')
+                ->first();
+
+            $CpMath = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
+                ->where('term', $current_term)
+                ->where('class', $murid->grade)
+                ->where('subject', 'MATEMATIKA')
+                ->first();
+
+            $pe = DB::table('hs_assessment_record_details')
+                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('name', $student)
+                ->where('term', $current_term)
+                ->where('subject', 'Physical Education')
+                ->first();
+
+            $CpPJOK = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
+                ->where('term', $current_term)
+                ->where('class', $murid->grade)
+                ->where('subject', 'PENDIDIKAN JASMANI, OLAHRAGA DAN KESEHATAN')
+                ->first();
 
             $ipa = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
@@ -394,24 +451,6 @@ class KurmerReportController extends Controller
                 ->where('subject', 'IPA')
                 ->first();
 
-            $meanIPA = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'IPA')
-                ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'IPA',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
-
-            // FISIKA
             $fisika = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('name', $student)
@@ -589,73 +628,7 @@ class KurmerReportController extends Controller
                 ->where('subject', 'IPS')
                 ->first();
 
-            $meanIPS = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'IPS')
-                ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'IPS',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
 
-            // MTK
-            $mtk = DB::table('hs_assessment_record_details')
-                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
-                ->where('name', $student)
-                ->where('term', $current_term)
-                ->where('subject', 'Matematika')
-                ->first();
-
-            $meanMatematika = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Matematika')
-                ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Matematika',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
-
-            $math = DB::table('hs_assessment_record_details')
-                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
-                ->where('name', $student)
-                ->where('term', $current_term)
-                ->where('subject', 'Math')
-                ->first();
-
-            $meanMath = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Math')
-                ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Math',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
-
-            // dt
             $dt = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('name', $student)
@@ -761,87 +734,6 @@ class KurmerReportController extends Controller
                 ->where('subject', 'Physical Education')
                 ->first();
 
-            $meanPE = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Physical Education')
-                ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Physical Education',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
-
-            $performing_arts = DB::table('hs_assessment_record_details')
-                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
-                ->where('name', $student)
-                ->where('term', $current_term)
-                ->where('subject', 'Performing Arts')
-                ->first();
-
-            $meanPerformingArts = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Performing Arts')
-                ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Performing Arts',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
-
-            $japanese = DB::table('hs_assessment_record_details')
-                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
-                ->where('name', $student)
-                ->where('term', $current_term)
-                ->where('subject', 'Japanese')
-                ->first();
-
-            $meanJapanese = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Japanese')
-                ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Japanese',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
-
-            $uoiIPA = DB::table('hs_assessment_record_details')
-                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
-                ->where('name', $student)
-                ->where('term', $current_term)
-                ->where('subject', 'Unit of Inquiry')
-                ->where('total_uoi_ipa', '!=', null)
-                ->first();
-
-            $uoiIPS = DB::table('hs_assessment_record_details')
-                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
-                ->where('name', $student)
-                ->where('term', $current_term)
-                ->where('subject', 'Unit of Inquiry')
-                ->whereNotNull('total_uoi_ips') // Tips tambahan: lebih tepat gunakan whereNotNull
-                ->first();
-
             $entrepreneurship = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('name', $student)
@@ -849,79 +741,11 @@ class KurmerReportController extends Controller
                 ->where('subject', 'Entrepreneurship')
                 ->first();
 
-
-
-
             $art = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('name', $student)
                 ->where('term', $current_term)
                 ->where('subject', 'Art')
-                ->first();
-
-            $meanArt = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Art')
-                ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Art',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
-
-            $imycLang = DB::table('hs_assessment_record_details')
-                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
-                ->where('name', $student)
-                ->where('term', $current_term)
-                ->where('subject', 'IMYC')
-                ->where('imyc_lang', '!=', null)
-                ->first();
-
-            $imycScience = DB::table('hs_assessment_record_details')
-                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
-                ->where('name', $student)
-                ->where('term', $current_term)
-                ->where('subject', 'IMYC')
-                ->where('imyc_science', '!=', null)
-                ->first();
-
-            $imycTech = DB::table('hs_assessment_record_details')
-                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
-                ->where('name', $student)
-                ->where('term', $current_term)
-                ->where('subject', 'IMYC')
-                ->where('imyc_tech', '!=', null)
-                ->first();
-
-            $imycGeo = DB::table('hs_assessment_record_details')
-                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
-                ->where('name', $student)
-                ->where('term', $current_term)
-                ->where('subject', 'IMYC')
-                ->where('imyc_geo', '!=', null)
-                ->first();
-
-            $imycHistory = DB::table('hs_assessment_record_details')
-                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
-                ->where('name', $student)
-                ->where('term', $current_term)
-                ->where('subject', 'IMYC')
-                ->where('imyc_history', '!=', null)
-                ->first();
-
-            $imycArt = DB::table('hs_assessment_record_details')
-                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
-                ->where('name', $student)
-                ->where('term', $current_term)
-                ->where('subject', 'IMYC')
-                ->where('imyc_art', '!=', null)
                 ->first();
 
             $grade = substr($class, 0, 2);
@@ -1007,50 +831,42 @@ class KurmerReportController extends Controller
             $geografi = null;
             $meanGeografi = [];
             $pkn = null;
-            $meanPKn = [];
+            $CpPKN = [];
             $ipa = null;
-            $meanIPA = [];
             $visualArt = null;
             $meanVisualArt = [];
             $ips = null;
-            $meanIPS = [];
             $pe = null;
-            $meanPE = [];
             $dm = null;
             $meanDM = [];
             $math = null;
-            $meanMath = [];
             $mtk = null;
-            $meanMatematika = [];
             $art = null;
             $meanArt = [];
 
             $performing_arts = null;
             $meanPerformingArts = [];
             $japanese = null;
-            $meanJapanese = [];
-            $uoiIPA = null;
+            $CpJapanese = [];
             $uoiIPS = null;
             $entrepreneurship = null;
+            $CpIslam = [];
+            $CpChristian = [];
+            $CpBuddha = [];
+            $CpHindu = [];
+            $CpCatholic = [];
+            $CpPJOK = [];
+            $CpMath = [];
 
             $indonesia = null;
-            $meanIndonesia = [];
+            $CpIndonesia = [];
             $visualArt = null;
             $meanVisualArt = [];
             $english = null;
-            $meanEnglish = [];
+            $CpEnglish = [];
             $dt = null;
             $meanDT = [];
             $music = null;
-            $meanMusic = [];
-            $mathematic = null;
-            $imycLang = null;
-            $imycArt = null;
-            $imycGeo = null;
-            $imycScience = null;
-            $imycHistory = null;
-            $imycTech = null;
-            $imyc_stage = null;
             $records = [];
             $subjects = [];
             $means = [];
@@ -1063,20 +879,19 @@ class KurmerReportController extends Controller
             'assesments',
             'students',
             'religious',
-            'meanReligious',
+            'CpIslam',
+            'CpChristian',
+            'CpBuddha',
+            'CpHindu',
+            'CpCatholic',
             'pkn',
-            'meanPKn',
+            'CpPKN',
+            'CpPJOK',
             'fisika',
             'meanFisika',
-            'performing_arts',
-            'meanPerformingArts',
+
             'japanese',
-            'meanJapanese',
-            'uoiIPA',
-            'uoiIPS',
-            'entrepreneurship',
-            'dm',
-            'meanDM',
+            'CpJapanese',
             'biologi',
             'meanBiologi',
             'visualArt',
@@ -1093,32 +908,18 @@ class KurmerReportController extends Controller
             'meanGeografi',
 
             'pe',
-            'meanPE',
             'math',
-            'meanMath',
+            'CpMath',
             'mtk',
-            'meanMatematika',
             'ipa',
-            'meanIPA',
             'ips',
-            'meanIPS',
             'dt',
             'meanDT',
-            'art',
-            'meanArt',
             'music',
-            'meanMusic',
             'indonesia',
-            'meanIndonesia',
+            'CpIndonesia',
             'english',
-            'meanEnglish',
-            'imycLang',
-            'imycArt',
-            'imycGeo',
-            'imycHistory',
-            'imycTech',
-            'imycScience',
-            'imyc_stage',
+            'CpEnglish',
             'records',
             'subjects',
             'means',
@@ -1133,9 +934,7 @@ class KurmerReportController extends Controller
         );
 
         return view('high_school.kurmer_report.report.index', $data);
-
     }
-
 
     public function createReportData($class)
     {
