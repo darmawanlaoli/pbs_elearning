@@ -1547,18 +1547,33 @@ class InternalReportController extends Controller
             ->where('class', $class)
             ->orderBy('name', 'ASC')
             ->get();
-        $reportDataDetails = DB::table('hs_report_data_details')
-            ->where('class', $class)
-            ->orderBy('name', 'ASC')
+        // $reportDataDetails = DB::table('hs_report_data_details')
+        //     ->where('class', $class)
+        //     ->orderBy('name', 'ASC')
+        //     ->get();
+        $reportDataDetails = DB::table('hs_report_data_details as d')
+            ->leftJoin('hs_report_data as r', 'd.id_report_data', '=', 'r.id')
+            ->where('d.class', $class)
+            ->where('academic_year', $academic_year->academic_year)
+            ->where('term', $academic_year->term)
+            ->select(
+                'd.*',
+                'r.submitted_at',
+                'r.status as report_status'
+            )
+            ->orderBy('d.name', 'ASC')
             ->get();
+
         $reportData = DB::table('hs_report_data')
             ->where('class', $class)
+            ->where('academic_year', $academic_year->academic_year)
+            ->where('term', $academic_year->term)
             ->first();
         $clubs = DB::table('hs_clubs')
             ->orderBy('name', 'ASC')
             ->get();
 
-        if ($reportDataDetails->isNotEmpty()) {
+        if ($reportData!=null) {
             return view('high_school.internal_report.input_report_data', compact('title', 'path', 'academic_year', 'subjects', 'class', 'students', 'reportData', 'reportDataDetails', 'clubs'));
         } else {
             return view('high_school.internal_report.create_report_data', compact('title', 'path', 'academic_year', 'subjects', 'class', 'students'));

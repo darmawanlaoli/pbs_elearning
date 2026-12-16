@@ -132,8 +132,8 @@
 
     <div class="container-fluid">
         <!-- 1. FORM SUBMIT DIPINDAH KE ATAS / LUAR (TIDAK TERLIHAT DI LAYOUT) -->
-        @if (session('role') == 'hsteacher')
-            @if ($reportData->submitted_at == null)
+        @if (session('role') == 'hsteacher' && $reportData)
+            @if (is_null($reportData->submitted_at))
                 <form id="form-submit-assessment"
                     action="{{ route('high_school.assessment_record.submit', $reportData->id) }}" method="POST"
                     style="display: none;">

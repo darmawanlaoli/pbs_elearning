@@ -162,7 +162,7 @@
                 @include('high_school.kurmer_assessment.moduls.back_btn')
 
 
-                @if(session('role') == 'hsteacher' && session('homeroom') == null)
+                {{-- @if(session('role') == 'hsteacher' && session('homeroom') == null)
                 @if ($assessment->submitted_at == null)
                 <button type="submit" class="btn btn-primary">
                     <i class="fa-regular fa-floppy-disk"></i> Save
@@ -172,7 +172,10 @@
                 <button type="submit" class="btn btn-primary">
                     <i class="fa-regular fa-floppy-disk"></i> Save
                 </button>
-                @endif
+                @endif --}}
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-regular fa-floppy-disk"></i> Save
+                </button>
 
                 @include('high_school.kurmer_assessment.moduls.assessment_list_btn')
 
