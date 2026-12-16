@@ -603,8 +603,8 @@ class Report extends Controller
                     ) as total_score
                 ')
             )
-            ->where('r.academic_year', '2026/2027')
-            ->where('r.term', 'Term 1')
+            ->where('r.academic_year', AcademicYear::first()->academic_year)
+            ->where('r.term', AcademicYear::first()->term)
             ->where('r.class', $class->homeroom_class)
             ->groupBy('d.name')
             ->orderByDesc('total_score')
@@ -657,7 +657,7 @@ class Report extends Controller
         $rows = $query
 
             ->where('r.class', $class)
-            ->where('r.academic_year', '2026/2027')
+            ->where('r.academic_year', AcademicYear::first()->academic_year)
 
             ->orderBy('d.name')
 
