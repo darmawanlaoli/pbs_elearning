@@ -75,12 +75,49 @@
                             <select name="subject" id="subjectSelect"
                                 class="form-control @error('subject') is-invalid @enderror">
                                 <option value="" disabled selected>Select Subject</option>
-                                @foreach ($subjects as $subject)
-                                <option value="{{ $subject->subject }}" {{ old('subject')==$subject->subject ?
-                                    'selected' : '' }}>
-                                    {{ $subject->subject }}
-                                </option>
-                                @endforeach
+                                <option value="PENDIDIKAN AGAMA ISLAM DAN BUDI PEKERTI" {{ old('subject') == 'PENDIDIKAN AGAMA ISLAM DAN BUDI PEKERTI' ? 'selected' : '' }}>PENDIDIKAN AGAMA ISLAM DAN BUDI PEKERTI</option>
+                                <option value="PENDIDIKAN AGAMA KRISTEN DAN BUDI PEKERTI" {{ old('subject') == 'PENDIDIKAN AGAMA KRISTEN DAN BUDI PEKERTI' ? 'selected' : '' }}>PENDIDIKAN AGAMA KRISTEN DAN BUDI PEKERTI</option>
+                                <option value="PENDIDIKAN AGAMA KATOLIK DAN BUDI PEKERTI" {{ old('subject') == 'PENDIDIKAN AGAMA KATOLIK DAN BUDI PEKERTI' ? 'selected' : '' }}>PENDIDIKAN AGAMA KATOLIK DAN BUDI PEKERTI</option>
+                                <option value="PENDIDIKAN AGAMA HINDU DAN BUDI PEKERTI" {{ old('subject') == 'PENDIDIKAN AGAMA HINDU DAN BUDI PEKERTI' ? 'selected' : '' }}>PENDIDIKAN AGAMA HINDU DAN BUDI PEKERTI</option>
+
+                                <option value="PENDIDIKAN AGAMA BUDHA DAN BUDI PEKERTI" {{ old('subject') == 'PENDIDIKAN AGAMA BUDHA DAN BUDI PEKERTI' ? 'selected' : '' }}>PENDIDIKAN AGAMA BUDHA DAN BUDI PEKERTI</option>
+
+                                <option value="PENDIDIKAN AGAMA KONGHUCU DAN BUDI PEKERTI" {{ old('subject') == 'PENDIDIKAN AGAMA KONGHUCU DAN BUDI PEKERTI' ? 'selected' : '' }}>PENDIDIKAN AGAMA KONGHUCU DAN BUDI PEKERTI</option>
+
+                                <option value="PENDIDIKAN AGAMA BUDHA DAN BUDI PEKERTI" {{ old('subject')=='PENDIDIKAN AGAMA BUDHA DAN BUDI PEKERTI'
+                                    ? 'selected' : '' }}>PENDIDIKAN AGAMA BUDHA DAN BUDI PEKERTI</option>
+
+                                <option value="PENDIDIKAN PANCASILA DAN KEWARGANEGARAAN" {{
+                                    old('subject')=='PENDIDIKAN PANCASILA DAN KEWARGANEGARAAN' ? 'selected' : '' }}>PENDIDIKAN PANCASILA DAN KEWARGANEGARAAN</option>
+
+                                <option value="BAHASA INDONESIA" {{ old('subject')=='BAHASA INDONESIA' ? 'selected' : '' }}>BAHASA INDONESIA</option>
+
+                                <option value="ILMU PENGETAHUAN ALAM" {{ old('subject')=='ILMU PENGETAHUAN ALAM' ? 'selected' : '' }}>ILMU PENGETAHUAN ALAM</option>
+
+                                <option value="BIOLOGI" {{ old('subject')=='BIOLOGI' ? 'selected' : '' }}>BIOLOGI</option>
+
+                                <option value="KIMIA" {{ old('subject')=='KIMIA' ? 'selected' : '' }}>KIMIA</option>
+
+                                <option value="FISIKA" {{ old('subject')=='FISIKA' ? 'selected' : '' }}>FISIKA</option>
+
+                                <option value="ILMU PENGETAHUAN SOSIAL" {{ old('subject')=='ILMU PENGETAHUAN SOSIAL' ? 'selected' : '' }}>ILMU PENGETAHUAN SOSIAL</option>
+
+                                <option value="SEJARAH" {{ old('subject')=='SEJARAH' ? 'selected' : '' }}>SEJARAH</option>
+
+                                <option value="GEOGRAFI" {{ old('subject')=='GEOGRAFI' ? 'selected' : '' }}>GEOGRAFI</option>
+
+                                <option value="SOSIOLOGI" {{ old('subject')=='SOSIOLOGI' ? 'selected' : '' }}>SOSIOLOGI</option>
+
+                                <option value="EKONOMI" {{ old('subject')=='EKONOMI' ? 'selected' : '' }}>EKONOMI</option>
+
+                                <option value="BAHASA INGGRIS" {{ old('subject')=='BAHASA INGGRIS' ? 'selected' : '' }}>BAHASA INGGRIS</option>
+
+                                <option value="SENI BUDAYA DAN PRAKARYA " {{ old('subject')=='SENI BUDAYA DAN PRAKARYA ' ? 'selected' : '' }}>SENI BUDAYA DAN PRAKARYA </option>
+
+                                <option value="PENDIDIKAN JASMANI, OLAHRAGA DAN KESEHATAN" {{ old('subject')=='PENDIDIKAN JASMANI, OLAHRAGA DAN KESEHATAN' ? 'selected' : '' }}>PENDIDIKAN JASMANI, OLAHRAGA DAN KESEHATAN</option>
+
+                                <option value="INFORMATIKA" {{ old('subject')=='INFORMATIKA' ? 'selected' : '' }}>INFORMATIKA</option>
+
                             </select>
                             @error('subject')
                             <div class="invalid-feedback">{{$message}}</div>

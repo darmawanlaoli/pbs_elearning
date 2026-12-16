@@ -655,7 +655,7 @@
                 <td>● Trace horizontal lines</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
                 <td class="text-center {{ $isDisabledT1 }}">
-
+                    {{ $report->trace_horizontal_lines == $code ? 'X' : '' }}
                 </td>
                 @endforeach
             </tr>
@@ -664,7 +664,7 @@
                 <td>● Recognize sound of i, l, t</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
                 <td class="text-center {{ $isDisabledT1 }}">
-
+                    {{ $report->recognize_sound_of_i_l_t == $code ? 'X' : '' }}
                 </td>
                 @endforeach
             </tr>
@@ -673,7 +673,7 @@
                 <td>● Recognize shape of i, l, t</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
                 <td class="text-center {{ $isDisabledT1 }}">
-
+                    {{ $report->recognize_shape_of_i_l_t == $code ? 'X' : '' }}
                 </td>
                 @endforeach
             </tr>
@@ -682,7 +682,7 @@
                 <td>● Trace alphabets i, l, t</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
                 <td class="text-center {{ $isDisabledT1 }}">
-
+                    {{ $report->trace_alphabets_of_i_l_t == $code ? 'X' : '' }}
                 </td>
                 @endforeach
             </tr>
@@ -802,7 +802,7 @@
                 <td>● Recognize shapes circle, triangle, square</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
                 <td class="text-center {{ $isDisabledT1 }}">
-
+                    {{ $report->recognize_shapes_circle_triangle_square == $code ? 'X' : '' }}
                 </td>
                 @endforeach
             </tr>
@@ -811,7 +811,7 @@
                 <td>● Discriminate big and small</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
                 <td class="text-center {{ $isDisabledT1 }}">
-
+                    {{ $report->discriminate_big_and_small == $code ? 'X' : '' }}
                 </td>
                 @endforeach
             </tr>
@@ -820,7 +820,7 @@
                 <td>● Understand quantity concept</td>
                 @foreach(['I', 'G', 'S', 'E'] as $code)
                 <td class="text-center {{ $isDisabledT1 }}">
-
+                    {{ $report->understand_quantity_concept == $code ? 'X' : '' }}
                 </td>
                 @endforeach
             </tr>
