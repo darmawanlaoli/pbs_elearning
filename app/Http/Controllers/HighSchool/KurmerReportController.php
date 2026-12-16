@@ -451,6 +451,14 @@ class KurmerReportController extends Controller
                 ->where('subject', 'IPA')
                 ->first();
 
+            $CpIpa = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
+                ->where('term', $current_term)
+                ->where('subject', 'ILMU PENGETAHUAN ALAM')
+                ->where('class', $murid->grade)
+                ->first();
+
             $fisika = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('name', $student)
@@ -458,22 +466,13 @@ class KurmerReportController extends Controller
                 ->where('subject', 'Fisika')
                 ->first();
 
-            $meanFisika = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Fisika')
+            $CpFisika = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
                 ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Fisika',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
+                ->where('subject', 'FISIKA')
+                ->where('class', $murid->grade)
+                ->first();
 
             // KIMIA
             $kimia = DB::table('hs_assessment_record_details')
@@ -483,22 +482,13 @@ class KurmerReportController extends Controller
                 ->where('subject', 'Kimia')
                 ->first();
 
-            $meanKimia = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Kimia')
+            $CpKimia = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
                 ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Kimia',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
+                ->where('subject', 'KIMIA')
+                ->where('class', $murid->grade)
+                ->first();
 
             $biologi = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
@@ -507,22 +497,13 @@ class KurmerReportController extends Controller
                 ->where('subject', 'Biologi')
                 ->first();
 
-            $meanBiologi = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Biologi')
+            $CpBiologi = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
                 ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Biologi',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
+                ->where('subject', 'BIOLOGI')
+                ->where('class', $murid->grade)
+                ->first();
 
             $sejarah = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
@@ -531,22 +512,13 @@ class KurmerReportController extends Controller
                 ->where('subject', 'Sejarah')
                 ->first();
 
-            $meanSejarah = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Sejarah')
+            $CpSejarah = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
                 ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Sejarah',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
+                ->where('subject', 'SEJARAH')
+                ->where('class', $murid->grade)
+                ->first();
 
             $ekonomi = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
@@ -555,22 +527,13 @@ class KurmerReportController extends Controller
                 ->where('subject', 'Ekonomi')
                 ->first();
 
-            $meanEkonomi = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Ekonomi')
+            $CpEkonomi = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
                 ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Ekonomi',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
+                ->where('subject', 'EKONOMI')
+                ->where('class', $murid->grade)
+                ->first();
 
             $sosiologi = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
@@ -579,22 +542,13 @@ class KurmerReportController extends Controller
                 ->where('subject', 'Sosiologi')
                 ->first();
 
-            $meanSosiologi = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Sosiologi')
+            $CpSosiologi = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
                 ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Sosiologi',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
+                ->where('subject', 'SOSIOLOGI')
+                ->where('class', $murid->grade)
+                ->first();
 
             $geografi = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
@@ -603,22 +557,13 @@ class KurmerReportController extends Controller
                 ->where('subject', 'Geografi')
                 ->first();
 
-            $meanGeografi = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Geografi')
+            $CpGeografi = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
                 ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Geografi',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
+                ->where('subject', 'GEOGRAFI')
+                ->where('class', $murid->grade)
+                ->first();
 
             // IPS
             $ips = DB::table('hs_assessment_record_details')
@@ -628,6 +573,13 @@ class KurmerReportController extends Controller
                 ->where('subject', 'IPS')
                 ->first();
 
+            $CpIps = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
+                ->where('term', $current_term)
+                ->where('subject', 'ILMU PENGETAHUAN SOSIAL')
+                ->where('class', $murid->grade)
+                ->first();
 
             $dt = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
@@ -636,22 +588,13 @@ class KurmerReportController extends Controller
                 ->where('subject', 'Design and Technology')
                 ->first();
 
-            $meanDT = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Design and Technology')
+            $CpInformatika = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
                 ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Design and Technology',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
+                ->where('subject', 'INFORMATIKA')
+                ->where('class', $murid->grade)
+                ->first();
 
             // dt
             $dm = DB::table('hs_assessment_record_details')
@@ -661,23 +604,6 @@ class KurmerReportController extends Controller
                 ->where('subject', 'Digital Marketing')
                 ->first();
 
-            $meanDM = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Digital Marketing')
-                ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Digital Marketing',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
-
 
             $visualArt = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
@@ -686,22 +612,13 @@ class KurmerReportController extends Controller
                 ->where('subject', 'Visual Art')
                 ->first();
 
-            $meanVisualArt = DB::table('hs_assessment_record_details as d')
-                ->join('hs_assessment_records as r', 'r.id', '=', 'd.id_assesment')
-                ->where('r.class', $class)
-                ->where('r.subject', 'Visual Art')
+            $CpSeni = DB::table('capaian_pembelajaran')
+                // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('academic_year', $current_year)
                 ->where('term', $current_term)
-                ->select(
-                    'r.subject',
-                    DB::raw('AVG(d.ku_total) as mean_ku'),
-                    DB::raw('AVG(d.dk_total) as mean_dk'),
-                )
-                ->groupBy('r.subject')
-                ->first() ?? (object)[
-                    'subject' => 'Visual Art',
-                    'mean_ku' => 0,
-                    'mean_dk' => 0,
-                ];
+                ->where('subject', 'SENI')
+                ->where('class', $murid->grade)
+                ->first();
 
             $music = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
@@ -755,11 +672,11 @@ class KurmerReportController extends Controller
                 ->where('class', $grade)
                 ->first();
 
-            $reportData = DB::table('hs_report_data_details')
-                ->join('hs_report_data', 'hs_report_data.id', '=', 'hs_report_data_details.id_report_data')
+            $reportData = DB::table('hs_kurmer_report_data_details')
+                ->join('hs_kurmer_report_data', 'hs_kurmer_report_data.id', '=', 'hs_kurmer_report_data_details.id_report_data')
                 ->where('name', $student)
-                ->where('hs_report_data.class', $class)
-                ->where('hs_report_data.academic_year', $current_year)
+                ->where('hs_kurmer_report_data.class', $class)
+                ->where('hs_kurmer_report_data.academic_year', $current_year)
                 ->where('term', $current_term)
                 ->first();
 
@@ -817,19 +734,19 @@ class KurmerReportController extends Controller
             $religious = null;
             $meanReligious = [];
             $fisika = null;
-            $meanFisika = [];
+            $CpFisika = [];
             $biologi = null;
-            $meanBiologi = [];
+            $CpBiologi = [];
             $kimia = null;
-            $meanKimia = [];
+            $CpKimia = [];
             $sejarah = null;
-            $meanSejarah = [];
+            $CpSejarah = [];
             $ekonomi = null;
-            $meanEkonomi = [];
+            $CpEkonomi = [];
             $sosiologi = null;
-            $meanSosiologi = [];
+            $CpSosiologi = [];
             $geografi = null;
-            $meanGeografi = [];
+            $CpGeografi = [];
             $pkn = null;
             $CpPKN = [];
             $ipa = null;
@@ -861,11 +778,11 @@ class KurmerReportController extends Controller
             $indonesia = null;
             $CpIndonesia = [];
             $visualArt = null;
-            $meanVisualArt = [];
+            $CpSeni = [];
             $english = null;
             $CpEnglish = [];
             $dt = null;
-            $meanDT = [];
+            $CpInformatika = [];
             $music = null;
             $records = [];
             $subjects = [];
@@ -888,25 +805,23 @@ class KurmerReportController extends Controller
             'CpPKN',
             'CpPJOK',
             'fisika',
-            'meanFisika',
-
+            'CpFisika',
             'japanese',
             'CpJapanese',
             'biologi',
-            'meanBiologi',
+            'CpBiologi',
             'visualArt',
-            'meanVisualArt',
+            'CpSeni',
             'kimia',
-            'meanKimia',
+            'CpKimia',
             'sejarah',
-            'meanSejarah',
+            'CpSejarah',
             'ekonomi',
-            'meanEkonomi',
+            'CpEkonomi',
             'sosiologi',
-            'meanSosiologi',
+            'CpSosiologi',
             'geografi',
-            'meanGeografi',
-
+            'CpGeografi',
             'pe',
             'math',
             'CpMath',
@@ -914,10 +829,11 @@ class KurmerReportController extends Controller
             'ipa',
             'ips',
             'dt',
-            'meanDT',
+            'dm',
             'music',
             'indonesia',
             'CpIndonesia',
+            'CpInformatika',
             'english',
             'CpEnglish',
             'records',

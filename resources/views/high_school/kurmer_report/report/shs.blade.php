@@ -68,19 +68,19 @@
             <table style="width: 100%; border-collapse: collapse;">
                 <tr>
                     <td style="vertical-align: top; width: 40%;">Nama Peserta Didik</td>
-                    <td style="vertical-align: top;">{{ $murid->name }}</td>
+                    <td style="vertical-align: top;">: {{ $murid->name }}</td>
                 </tr>
                 <tr>
                     <td style="vertical-align: top;">NIS/NISN</td>
-                    <td style="vertical-align: top;">{{ $murid->reg_number }}</td>
+                    <td style="vertical-align: top;">: {{ $murid->reg_number }}</td>
                 </tr>
                 <tr>
                     <td style="vertical-align: top;">Nama Sekolah</td>
-                    <td style="vertical-align: top;">{{ 'SMA Peachblossoms' }}</td>
+                    <td style="vertical-align: top;">: {{ 'SMA Peachblossoms' }}</td>
                 </tr>
                 <tr>
                     <td style="vertical-align: top;">Alamat Sekolah</td>
-                    <td style="vertical-align: top;">Jl. Mutiara Gading City 93 <br>Pulo Kendal, Kab. Bekasi</td>
+                    <td style="vertical-align: top;">: Jl. Mutiara Gading City 93 <br> &nbsp; Pulo Kendal, Kab. Bekasi</td>
                 </tr>
             </table>
         </div>
@@ -89,19 +89,19 @@
             <table style="width: 100%; border-collapse: collapse;">
                 <tr>
                     <td style="vertical-align: top; width: 40%;">Kelas</td>
-                    <td style="vertical-align: top;">{{ $grade }}</td>
+                    <td style="vertical-align: top;">: {{ $grade }}</td>
                 </tr>
                 <tr>
                     <td style="vertical-align: top;">Fase</td>
-                    <td style="vertical-align: top;">{{ $fase }}</td>
+                    <td style="vertical-align: top;">: {{ $fase }}</td>
                 </tr>
                 <tr>
                     <td style="vertical-align: top;">Semester</td>
-                    <td style="vertical-align: top;">{{ 'I' }}</td>
+                    <td style="vertical-align: top;">: {{ 'I' }}</td>
                 </tr>
                 <tr>
                     <td style="vertical-align: top;">Tahun Ajaran</td>
-                    <td style="vertical-align: top;">{{ '2026/2027' }}</td>
+                    <td style="vertical-align: top;">: {{ '2026/2027' }}</td>
                 </tr>
             </table>
         </div>
@@ -190,15 +190,15 @@
         {{-- INFORMATIKA --}}
         <tr class="tr">
             <th class="th">INFORMATIKA</th>
-            <th class="th">{{ $pkn?->kurmer_total }}</th>
-            <th class="th cp">{{ $CpPKN->cp ?? 0 }}</th>
+            <th class="th">{{ $dm?->kurmer_total }}</th>
+            <th class="th cp">{{ $CpInformatika->cp ?? 0 }}</th>
         </tr>
 
         {{-- SENI --}}
         <tr class="tr">
             <th class="th">SENI</th>
-            <th class="th">{{ $pkn?->kurmer_total }}</th>
-            <th class="th cp">{{ $CpPKN->cp ?? 0 }}</th>
+            <th class="th">{{ $visualArt?->kurmer_total }}</th>
+            <th class="th cp">{{ $CpSeni->cp ?? 0 }}</th>
         </tr>
 
         <tr style="padding: 0px">
@@ -215,38 +215,38 @@
         @endif
 
         {{-- KIMIA --}}
-        @if($biologi->ku_total != null)
+        @if($kimia->ku_total != null)
         <tr class="tr">
             <th class="th">KIMIA</th>
-            <th class="th">{{ $biologi->kurmer_total }}</th>
-            <th class="th cp">{{ $CpBiologi->cp ?? 0 }}</th>
+            <th class="th">{{ $kimia->kurmer_total }}</th>
+            <th class="th cp">{{ $CpKimia->cp ?? 0 }}</th>
         </tr>
         @endif
 
         {{-- FISIKA --}}
-        @if($biologi->ku_total != null)
+        @if($fisika->ku_total != null)
         <tr class="tr">
             <th class="th">FISIKA</th>
-            <th class="th">{{ $biologi->kurmer_total }}</th>
-            <th class="th cp">{{ $CpBiologi->cp ?? 0 }}</th>
+            <th class="th">{{ $fisika->kurmer_total }}</th>
+            <th class="th cp">{{ $CpFisika->cp ?? 0 }}</th>
         </tr>
         @endif
 
         {{-- EKONOMI --}}
-        @if($biologi->ku_total != null)
+        @if($ekonomi->ku_total != null)
         <tr class="tr">
             <th class="th">EKONOMI</th>
-            <th class="th">{{ $biologi->kurmer_total }}</th>
-            <th class="th cp">{{ $CpBiologi->cp ?? 0 }}</th>
+            <th class="th">{{ $ekonomi->kurmer_total }}</th>
+            <th class="th cp">{{ $CpEkonomi->cp ?? 0 }}</th>
         </tr>
         @endif
 
         {{-- SEJARAH --}}
-        @if($biologi->ku_total != null)
+        @if($sejarah->ku_total != null)
         <tr class="tr">
             <th class="th">SEJARAH</th>
-            <th class="th">{{ $biologi->kurmer_total }}</th>
-            <th class="th cp">{{ $CpBiologi->cp ?? 0 }}</th>
+            <th class="th">{{ $sejarah->kurmer_total }}</th>
+            <th class="th cp">{{ $CpSejarah->cp ?? 0 }}</th>
         </tr>
         @endif
 
@@ -288,54 +288,7 @@
         @endif
     </table>
 
-    <table class="tabel mt-5" style="font-weight: bold;">
-        <tr class="tr header">
-            <th class="header th" style="width: 20px">NO</th>
-            <th class="header th" style="width: 120px">EKSTRAKURIKULAR</th>
-            <th class="header th">KETERANGAN</th>
-        </tr>
-        <tr>
-            <td class="th">1</td>
-            <td class="th"></td>
-            <td class="th"></td>
-        </tr>
-    </table>
-
-    <table class="tabel mt-5" style="font-weight: bold; width: 50%">
-        <tr class="tr header">
-            <th class="header th" colspan="2">KETIDAKHADIRAN</th>
-        </tr>
-
-        <tr>
-            <td class="th" style="width: 50%">Sakit</td>
-            <td class="th"></td>
-        </tr>
-
-        <tr>
-            <td class="th">Izin</td>
-            <td class="th"></td>
-        </tr>
-
-        <tr>
-            <td class="th">Tanpa Keterangan</td>
-            <td class="th"></td>
-        </tr>
-    </table>
-
-    <table style="font-weight: bold; text-align: center; margin-top: 80px; width: 100%">
-        <tr>
-            <th style="width: 33%">Orangtua/Wali</th>
-            <th style="width: 33%">Kepala Sekolah</th>
-            <th style="width: 33%">Bekasi, 18 Desember 2026 <br> Wali Kelas</th>
-        </tr>
-
-        <tr>
-            <th style="height: 200px;">(_______________)</th>
-            <th>Ancilla Dewi Ruspati</th>
-            <th>{{ session('name') }}</th>
-        </tr>
-    </table>
-
+    @include('high_school.kurmer_report.report.last_page')
 
 
     <div class="footer">
