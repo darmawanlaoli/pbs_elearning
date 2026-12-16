@@ -241,15 +241,12 @@ class KurmerAssessment extends Controller
 
     public function createCP()
     {
-        $title = 'New Capaian Pembelajaran';
+        $title = 'Capaian Pembelajaran';
         $path = 'Capaian Pembelajaran';
         $academicyears = AcademicYear::first();
-        $subjects = DB::table('hs_report_subjects')
-            ->orderBy('subject', 'ASC')
-            ->get();
         $classes = HsClass::all();
 
-        return view('high_school.kurmer_assessment.create_capaian_pembelajaran', compact('title', 'path', 'academicyears', 'subjects', 'classes'));
+        return view('high_school.kurmer_assessment.create_capaian_pembelajaran', compact('title', 'path', 'academicyears', 'classes'));
     }
 
     public function storeCP(Request $request)

@@ -30,7 +30,7 @@
 
             <div class="card-body">
 
-                <a href="{{ route('high_school.kurmer_assessment.cp.create') }}" class="btn btn-primary m-1">
+                <a href="{{ route('high_school.kurmer_assessment.capaian_pembelajaran.create', ['class' => null]) }}" class="btn btn-primary m-1">
                     <i class="ti ti-plus"></i> Add Capaian Pembelajaran
                 </a>
 

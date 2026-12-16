@@ -297,7 +297,8 @@ Route::middleware(['multi.role:hsadmin,hsteacher'])->group(function () {
     Route::get('high_school/kurmer_assessment/{class}/input', [HighSchoolKurmerAssessment::class, 'input'])->name('high_school.kurmer_assessment.input');
     Route::put('high_school/kurmer_assessment/input_action', [HighSchoolKurmerAssessment::class, 'inputAction'])->name('high_school.kurmer_assessment.input_action');
     Route::get('high_school/kurmer_assessment/cp/{class?}', [HighSchoolKurmerAssessment::class, 'CapaianPembelajaran'])->name('high_school.kurmer_assessment.cp');
-    Route::get('high_school/kurmer_assessment/cp/create', [HighSchoolKurmerAssessment::class, 'createCp'])->name('high_school.kurmer_assessment.cp.create');
+    // Route::get('high_school/kurmer_assessment/cp/create', [HighSchoolKurmerAssessment::class, 'createCp'])->name('high_school.kurmer_assessment.cp.create');
+    Route::get('high_school/kurmer_assessment/capaian_pembelajaran/create', [HighSchoolKurmerAssessment::class, 'createCP'])->name('high_school.kurmer_assessment.capaian_pembelajaran.create');
     Route::post('high_school/kurmer_assessment/cp/store', [HighSchoolKurmerAssessment::class, 'storeCp'])->name('high_school.kurmer_assessment.cp.store');
     Route::get('high_school/kurmer_assessment/cp/edit/{id}', [HighSchoolKurmerAssessment::class, 'editCp'])->name('high_school.kurmer_assessment.cp.edit');
     Route::put('high_school/kurmer_assessment/cp/update/{id}', [HighSchoolKurmerAssessment::class, 'updateCp'])->name('high_school.kurmer_assessment.cp.update');
