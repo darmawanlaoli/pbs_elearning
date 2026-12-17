@@ -197,7 +197,7 @@
         {{-- SENI --}}
         @if($seniSemester != null)
         <tr class="tr">
-            <th class="th">SENI</th>
+            <th class="th">SENI BUDAYA DAN PRAKARYA</th>
             <th class="th">{{ $seniSemester }}</th>
             <th class="th cp">{{ $CpSeni->cp ?? 0 }}</th>
         </tr>
@@ -208,7 +208,7 @@
         <tr class="tr">
             <th class="th">SENI BUDAYA DAN PRAKARYA</th>
             <th class="th">{{ $performingArtSemester }}</th>
-            <th class="th cp">{{ $CpPerformingArts->cp ?? 0 }}</th>
+            <th class="th cp">{{ $CpSeni->cp ?? 0 }}</th>
         </tr>
         @endif
 
