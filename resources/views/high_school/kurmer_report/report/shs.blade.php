@@ -203,6 +203,15 @@
         </tr>
         @endif
 
+        {{-- PERFORMING --}}
+        @if($performingArtSemester != null)
+        <tr class="tr">
+            <th class="th">SENI BUDAYA DAN PRAKARYA</th>
+            <th class="th">{{ $performingArtSemester }}</th>
+            <th class="th cp">{{ $CpPerformingArts->cp ?? 0 }}</th>
+        </tr>
+        @endif
+
         <tr style="padding: 0px">
             <th style="text-align: left" class="th" colspan="3">Kelompok Pilihan</th>
         </tr>

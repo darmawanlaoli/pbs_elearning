@@ -771,6 +771,29 @@ class KurmerReportController extends Controller
                 ? round(($t1Ku + $t2Ku + $t1Dk + $t2Dk) / 4, 0)
                 : ($t1Ku ?? $t2Ku ?? $t1Dk ?? $t2Dk);
 
+            // Performing Arts
+            $PerformingArts = DB::table('hs_assessment_record_details')
+                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('hs_assessment_record_details.name', $student)
+                ->whereIn('hs_assessment_records.term', ['Term 1', 'Term 2'])
+                ->where('hs_assessment_records.subject', 'Performing Arts')
+                ->select(
+                    'hs_assessment_records.term',
+                    'hs_assessment_record_details.ku_total',
+                    'hs_assessment_record_details.dk_total'
+                )
+                ->get()
+                ->keyBy('term');
+
+            $t1Ku = $PerformingArts->get('Term 1')?->ku_total;
+            $t2Ku = $PerformingArts->get('Term 2')?->ku_total;
+            $t1Dk = $PerformingArts->get('Term 1')?->dk_total;
+            $t2Dk = $PerformingArts->get('Term 2')?->dk_total;
+
+            $performingArtSemester = (!is_null($t1Ku) && !is_null($t2Ku) && !is_null($t1Dk) && !is_null($t2Dk))
+                ? round(($t1Ku + $t2Ku + $t1Dk + $t2Dk) / 4, 0)
+                : ($t1Ku ?? $t2Ku ?? $t1Dk ?? $t2Dk);
+
             // Art
             $VisualArtRecord = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
@@ -1030,7 +1053,7 @@ class KurmerReportController extends Controller
                 // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('academic_year', $current_year)
                 ->where('term', $current_term)
-                ->where('subject', 'ILMU PENGETAHUAN SOSIAL')
+                ->where('subject', 'IPS')
                 ->where('class', $murid->grade)
                 ->first();
 
@@ -1204,6 +1227,7 @@ class KurmerReportController extends Controller
             $seniSemester = null;
             $visualArtSemester= null;
             $musicSemester = null;
+            $performingArtSemester = null;
             $dTSemester = null;
 
             $religious = null;
@@ -1285,6 +1309,7 @@ class KurmerReportController extends Controller
             'musicSemester',
             'ipaSemester',
             'ipsSemester',
+            'performingArtSemester',
             'dTSemester',
 
             'religious',
