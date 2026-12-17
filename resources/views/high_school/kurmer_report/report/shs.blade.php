@@ -190,14 +190,14 @@
         {{-- INFORMATIKA --}}
         <tr class="tr">
             <th class="th">INFORMATIKA</th>
-            <th class="th">{{ $dm?->kurmer_total }}</th>
+            <th class="th">{{ $informatikaSemester }}</th>
             <th class="th cp">{{ $CpInformatika->cp ?? 0 }}</th>
         </tr>
 
         {{-- SENI --}}
         <tr class="tr">
             <th class="th">SENI</th>
-            <th class="th">{{ $visualArt?->kurmer_total }}</th>
+            <th class="th">{{ $seniSemester }}</th>
             <th class="th cp">{{ $CpSeni->cp ?? 0 }}</th>
         </tr>
 
@@ -273,8 +273,8 @@
         @if($biologi->ku_total != null)
         <tr class="tr">
             <th class="th">GEOGRAFI</th>
-            <th class="th">{{ $biologi->kurmer_total }}</th>
-            <th class="th cp">{{ $CpBiologi->cp ?? 0 }}</th>
+            <th class="th">{{ $geografiSemester }}</th>
+            <th class="th cp">{{ $CpGeografi->cp ?? 0 }}</th>
         </tr>
         @endif
 
@@ -282,8 +282,8 @@
         @if($biologi->ku_total != null)
         <tr class="tr">
             <th class="th">SOSIOLOGI</th>
-            <th class="th">{{ $biologi->kurmer_total }}</th>
-            <th class="th cp">{{ $CpBiologi->cp ?? 0 }}</th>
+            <th class="th">{{ $sosiologiSemester }}</th>
+            <th class="th cp">{{ $CpSosiologi->cp ?? 0 }}</th>
         </tr>
         @endif
     </table>

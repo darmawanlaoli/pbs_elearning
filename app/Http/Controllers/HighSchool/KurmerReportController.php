@@ -273,6 +273,7 @@ class KurmerReportController extends Controller
         $class_admin = $request->class;
         $homeroom = DB::table('primary_teachers')->where('homeroom_class', $class_admin)->orderBy('name', 'ASC')->first();
         $murid = DB::table('hs_students')->where('name', $siswa)->first();
+
         // ambil semua kelas homeroom
         $classes = DB::table('primary_teachers')->where('is_homeroom', 1)->orderBy('homeroom_class', 'ASC')->get();
 
@@ -296,6 +297,7 @@ class KurmerReportController extends Controller
                 ->where('academic_year', $current_year)
                 ->where('class', $murid->grade)
                 ->first();
+
 
             $CpIslam = DB::table('capaian_pembelajaran')
                 // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
@@ -336,6 +338,7 @@ class KurmerReportController extends Controller
                 ->where('subject', 'PENDIDIKAN AGAMA KATOLIK DAN BUDI PEKERTI')
                 ->where('class', $murid->grade)
                 ->first();
+
 
             $CpIndonesia = DB::table('capaian_pembelajaran')
                 // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
@@ -702,6 +705,29 @@ class KurmerReportController extends Controller
                 ? round(($t1Ku + $t2Ku + $t1Dk + $t2Dk) / 4, 0)
                 : ($t1Ku ?? $t2Ku ?? $t1Dk ?? $t2Dk);
 
+            // INFOMATIKA/DT
+            $dTRecord = DB::table('hs_assessment_record_details')
+                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('hs_assessment_record_details.name', $student)
+                ->whereIn('hs_assessment_records.term', ['Term 1', 'Term 2'])
+                ->where('hs_assessment_records.subject', 'Design and Technology')
+                ->select(
+                    'hs_assessment_records.term',
+                    'hs_assessment_record_details.ku_total',
+                    'hs_assessment_record_details.dk_total'
+                )
+                ->get()
+                ->keyBy('term');
+
+            $t1Ku = $dTRecord->get('Term 1')?->ku_total;
+            $t2Ku = $dTRecord->get('Term 2')?->ku_total;
+            $t1Dk = $dTRecord->get('Term 1')?->dk_total;
+            $t2Dk = $dTRecord->get('Term 2')?->dk_total;
+
+            $dTSemester = (!is_null($t1Ku) && !is_null($t2Ku) && !is_null($t1Dk) && !is_null($t2Dk))
+                ? round(($t1Ku + $t2Ku + $t1Dk + $t2Dk) / 4, 0)
+                : ($t1Ku ?? $t2Ku ?? $t1Dk ?? $t2Dk);
+
 
             // Seni
             $SeniRecord = DB::table('hs_assessment_record_details')
@@ -746,6 +772,29 @@ class KurmerReportController extends Controller
             $t2Dk = $VisualArtRecord->get('Term 2')?->dk_total;
 
             $visualArtSemester = (!is_null($t1Ku) && !is_null($t2Ku) && !is_null($t1Dk) && !is_null($t2Dk))
+                ? round(($t1Ku + $t2Ku + $t1Dk + $t2Dk) / 4, 0)
+                : ($t1Ku ?? $t2Ku ?? $t1Dk ?? $t2Dk);
+
+            // Music
+            $MusicRecord = DB::table('hs_assessment_record_details')
+                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('hs_assessment_record_details.name', $student)
+                ->whereIn('hs_assessment_records.term', ['Term 1', 'Term 2'])
+                ->where('hs_assessment_records.subject', 'Music')
+                ->select(
+                    'hs_assessment_records.term',
+                    'hs_assessment_record_details.ku_total',
+                    'hs_assessment_record_details.dk_total'
+                )
+                ->get()
+                ->keyBy('term');
+
+            $t1Ku = $MusicRecord->get('Term 1')?->ku_total;
+            $t2Ku = $MusicRecord->get('Term 2')?->ku_total;
+            $t1Dk = $MusicRecord->get('Term 1')?->dk_total;
+            $t2Dk = $MusicRecord->get('Term 2')?->dk_total;
+
+            $musicSemester = (!is_null($t1Ku) && !is_null($t2Ku) && !is_null($t1Dk) && !is_null($t2Dk))
                 ? round(($t1Ku + $t2Ku + $t1Dk + $t2Dk) / 4, 0)
                 : ($t1Ku ?? $t2Ku ?? $t1Dk ?? $t2Dk);
 
@@ -1133,6 +1182,8 @@ class KurmerReportController extends Controller
             $informatikaSemester= null;
             $seniSemester = null;
             $visualArtSemester= null;
+            $musicSemester = null;
+            $dTSemester = null;
 
             $religious = null;
             $fisika = null;
@@ -1207,6 +1258,8 @@ class KurmerReportController extends Controller
             'informatikaSemester',
             'seniSemester',
             'visualArtSemester',
+            'musicSemester',
+            'dTSemester',
 
             'religious',
             'CpIslam',

@@ -523,17 +523,17 @@
         <tr>
             <td rowspan="3">LEARNING BEHAVIOURS</td>
             <td colspan="3">Personal Management Skill</td>
-            <td>{{ $sejarah->management_skill ?? 0 }}</td>
+            <td>{{ $math->management_skill ?? 0 }}</td>
         </tr>
 
         <tr>
             <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $sejarah->active_participation ?? 0 }}</td>
+            <td>{{ $math->active_participation ?? 0 }}</td>
         </tr>
 
         <tr>
             <td colspan="3">Social Responsibility</td>
-            <td>{{ $sejarah->social_responsibility ?? 0 }}</td>
+            <td>{{ $math->social_responsibility ?? 0 }}</td>
         </tr>
     </table>
 
@@ -661,12 +661,12 @@
 
         <tr>
             <td colspan="3">Active Participation In Learning</td>
-            <td>{{ $sejarah->active_participation ?? 0 }}</td>
+            <td>{{ $art->active_participation ?? 0 }}</td>
         </tr>
 
         <tr>
             <td colspan="3">Social Responsibility</td>
-            <td>{{ $sejarah->social_responsibility ?? 0 }}</td>
+            <td>{{ $art->social_responsibility ?? 0 }}</td>
         </tr>
     </table>
     @endif
