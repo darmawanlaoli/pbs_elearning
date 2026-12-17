@@ -519,7 +519,7 @@ class KurmerReportController extends Controller
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('hs_assessment_record_details.name', $student)
                 ->whereIn('hs_assessment_records.term', ['Term 1', 'Term 2'])
-                ->where('hs_assessment_records.subject', 'Japanese')
+                ->where('hs_assessment_records.subject', 'Fisika')
                 ->select(
                     'hs_assessment_records.term',
                     'hs_assessment_record_details.kurmer_total'
@@ -540,7 +540,7 @@ class KurmerReportController extends Controller
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('hs_assessment_record_details.name', $student)
                 ->whereIn('hs_assessment_records.term', ['Term 1', 'Term 2'])
-                ->where('hs_assessment_records.subject', 'Japanese')
+                ->where('hs_assessment_records.subject', 'Kimia')
                 ->select(
                     'hs_assessment_records.term',
                     'hs_assessment_record_details.kurmer_total'
@@ -560,7 +560,7 @@ class KurmerReportController extends Controller
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('hs_assessment_record_details.name', $student)
                 ->whereIn('hs_assessment_records.term', ['Term 1', 'Term 2'])
-                ->where('hs_assessment_records.subject', 'Japanese')
+                ->where('hs_assessment_records.subject', 'Ekonomi')
                 ->select(
                     'hs_assessment_records.term',
                     'hs_assessment_record_details.kurmer_total'
@@ -580,7 +580,7 @@ class KurmerReportController extends Controller
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('hs_assessment_record_details.name', $student)
                 ->whereIn('hs_assessment_records.term', ['Term 1', 'Term 2'])
-                ->where('hs_assessment_records.subject', 'Japanese')
+                ->where('hs_assessment_records.subject', 'Sosiologi')
                 ->select(
                     'hs_assessment_records.term',
                     'hs_assessment_record_details.kurmer_total'
@@ -600,7 +600,7 @@ class KurmerReportController extends Controller
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('hs_assessment_record_details.name', $student)
                 ->whereIn('hs_assessment_records.term', ['Term 1', 'Term 2'])
-                ->where('hs_assessment_records.subject', 'Japanese')
+                ->where('hs_assessment_records.subject', 'Geografi')
                 ->select(
                     'hs_assessment_records.term',
                     'hs_assessment_record_details.kurmer_total'
