@@ -319,7 +319,7 @@ class KurmerReportController extends Controller
                 // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('academic_year', $current_year)
                 ->where('term', $current_term)
-                ->where('subject', 'PENDIDIKAN AGAMA BUDDHA DAN BUDI PEKERTI')
+                ->where('subject', 'PENDIDIKAN AGAMA BUDHA DAN BUDI PEKERTI')
                 ->where('class', $murid->grade)
                 ->first();
 
