@@ -195,11 +195,13 @@
         </tr>
 
         {{-- SENI --}}
+        @if($seniSemester != null)
         <tr class="tr">
             <th class="th">SENI</th>
             <th class="th">{{ $seniSemester }}</th>
             <th class="th cp">{{ $CpSeni->cp ?? 0 }}</th>
         </tr>
+        @endif
 
         <tr style="padding: 0px">
             <th style="text-align: left" class="th" colspan="3">Kelompok Pilihan</th>
