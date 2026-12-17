@@ -129,14 +129,14 @@
         {{-- PKN --}}
         <tr class="tr">
             <th class="th">PENDIDIKAN PANCASILA DAN KEWARGANEGARAAN</th>
-            <th class="th">{{ $pkn?->kurmer_total }}</th>
+            <th class="th">{{ $pknSemester }}</th>
             <th class="th cp">{{ $CpPKN->cp ?? 0 }}</th>
         </tr>
 
         {{-- IND --}}
         <tr class="tr">
             <th class="th">BAHASA INDONESIA</th>
-            <th class="th">{{ $indonesia?->kurmer_total }}</th>
+            <th class="th">{{ $indonesiaSemester }}</th>
             <th class="th cp">{{ $CpIndonesia->cp ?? 0 }}</th>
         </tr>
 
@@ -150,14 +150,14 @@
         {{-- BAHASA JEPANG --}}
         <tr class="tr">
             <th class="th">BAHASA JEPANG</th>
-            <th class="th">{{ $japanese?->kurmer_total ?? 0 }}</th>
+            <th class="th">{{ $jepangSemester }}</th>
             <th class="th cp">{{ $CpJapanese->cp ?? 0 }}</th>
         </tr>
 
         {{-- MATEMATIKA --}}
         <tr class="tr">
             <th class="th">MATEMATIKA</th>
-            <th class="th">{{ $math?->kurmer_total ?? 0 }}</th>
+            <th class="th">{{ $mathSemester + $matematikaSemester }}</th>
             <th class="th cp">{{ $CpMath->cp ?? 0 }}</th>
         </tr>
 
@@ -209,7 +209,7 @@
         @if($biologi->ku_total != null)
         <tr class="tr">
             <th class="th">BIOLOGI</th>
-            <th class="th">{{ $biologi->kurmer_total }}</th>
+            <th class="th">{{ $biologiSemester }}</th>
             <th class="th cp">{{ $CpBiologi->cp ?? 0 }}</th>
         </tr>
         @endif
@@ -218,7 +218,7 @@
         @if($kimia->ku_total != null)
         <tr class="tr">
             <th class="th">KIMIA</th>
-            <th class="th">{{ $kimia->kurmer_total }}</th>
+            <th class="th">{{ $kimiaSemester }}</th>
             <th class="th cp">{{ $CpKimia->cp ?? 0 }}</th>
         </tr>
         @endif
@@ -227,7 +227,7 @@
         @if($fisika->ku_total != null)
         <tr class="tr">
             <th class="th">FISIKA</th>
-            <th class="th">{{ $fisika->kurmer_total }}</th>
+            <th class="th">{{ $fisikaSemester }}</th>
             <th class="th cp">{{ $CpFisika->cp ?? 0 }}</th>
         </tr>
         @endif
@@ -236,7 +236,7 @@
         @if($ekonomi->ku_total != null)
         <tr class="tr">
             <th class="th">EKONOMI</th>
-            <th class="th">{{ $ekonomi->kurmer_total }}</th>
+            <th class="th">{{ $ekonomiSemester }}</th>
             <th class="th cp">{{ $CpEkonomi->cp ?? 0 }}</th>
         </tr>
         @endif
@@ -245,7 +245,7 @@
         @if($sejarah->ku_total != null)
         <tr class="tr">
             <th class="th">SEJARAH</th>
-            <th class="th">{{ $sejarah->kurmer_total }}</th>
+            <th class="th">{{ $sejarahSemester }}</th>
             <th class="th cp">{{ $CpSejarah->cp ?? 0 }}</th>
         </tr>
         @endif
