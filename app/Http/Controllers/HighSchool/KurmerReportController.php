@@ -374,6 +374,25 @@ class KurmerReportController extends Controller
                 ->where('subject', 'Bahasa Indonesia')
                 ->first();
 
+            $ReligiousService = DB::table('hs_assessment_record_details')
+                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('hs_assessment_record_details.name', $student)
+                ->whereIn('hs_assessment_records.term', ['Term 1', 'Term 2'])
+                ->where('hs_assessment_records.subject', 'Religious Education')
+                ->select(
+                    'hs_assessment_records.term',
+                    'hs_assessment_record_details.kurmer_total'
+                )
+                ->get()
+                ->keyBy('term');
+
+            $t1 = $ReligiousService->get('Term 1')?->kurmer_total;
+            $t2 = $ReligiousService->get('Term 2')?->kurmer_total;
+
+            $agamaSemester = (!is_null($t1) && !is_null($t2))
+                ? round(($t1 + $t2) / 2, 0)
+                : ($t1 ?? $t2);
+
             $IndonesiaRecords = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('hs_assessment_record_details.name', $student)
@@ -635,6 +654,100 @@ class KurmerReportController extends Controller
             $sejarahSemester = (!is_null($t1) && !is_null($t2))
                 ? round(($t1 + $t2) / 2, 0)
                 : ($t1 ?? $t2);
+
+            // PJOK
+            $PjokRecord = DB::table('hs_assessment_record_details')
+                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('hs_assessment_record_details.name', $student)
+                ->whereIn('hs_assessment_records.term', ['Term 1', 'Term 2'])
+                ->where('hs_assessment_records.subject', 'Physical Education')
+                ->select(
+                    'hs_assessment_records.term',
+                    'hs_assessment_record_details.ku_total',
+                    'hs_assessment_record_details.dk_total'
+                )
+                ->get()
+                ->keyBy('term');
+
+            $t1Ku = $PjokRecord->get('Term 1')?->ku_total;
+            $t2Ku = $PjokRecord->get('Term 2')?->ku_total;
+            $t1Dk = $PjokRecord->get('Term 1')?->dk_total;
+            $t2Dk = $PjokRecord->get('Term 2')?->dk_total;
+
+            $pjokSemester = (!is_null($t1Ku) && !is_null($t2Ku) && !is_null($t1Dk) && !is_null($t2Dk))
+                ? round(($t1Ku + $t2Ku + $t1Dk + $t2Dk) / 4, 0)
+                : ($t1Ku ?? $t2Ku ?? $t1Dk ?? $t2Dk);
+
+
+            // INFOMATIKA
+            $InformatikaRecord = DB::table('hs_assessment_record_details')
+                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('hs_assessment_record_details.name', $student)
+                ->whereIn('hs_assessment_records.term', ['Term 1', 'Term 2'])
+                ->where('hs_assessment_records.subject', 'Digital Marketing')
+                ->select(
+                    'hs_assessment_records.term',
+                    'hs_assessment_record_details.ku_total',
+                    'hs_assessment_record_details.dk_total'
+                )
+                ->get()
+                ->keyBy('term');
+
+            $t1Ku = $InformatikaRecord->get('Term 1')?->ku_total;
+            $t2Ku = $InformatikaRecord->get('Term 2')?->ku_total;
+            $t1Dk = $InformatikaRecord->get('Term 1')?->dk_total;
+            $t2Dk = $InformatikaRecord->get('Term 2')?->dk_total;
+
+            $informatikaSemester = (!is_null($t1Ku) && !is_null($t2Ku) && !is_null($t1Dk) && !is_null($t2Dk))
+                ? round(($t1Ku + $t2Ku + $t1Dk + $t2Dk) / 4, 0)
+                : ($t1Ku ?? $t2Ku ?? $t1Dk ?? $t2Dk);
+
+
+            // Seni
+            $SeniRecord = DB::table('hs_assessment_record_details')
+                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('hs_assessment_record_details.name', $student)
+                ->whereIn('hs_assessment_records.term', ['Term 1', 'Term 2'])
+                ->where('hs_assessment_records.subject', 'Seni')
+                ->select(
+                    'hs_assessment_records.term',
+                    'hs_assessment_record_details.ku_total',
+                    'hs_assessment_record_details.dk_total'
+                )
+                ->get()
+                ->keyBy('term');
+
+            $t1Ku = $SeniRecord->get('Term 1')?->ku_total;
+            $t2Ku = $SeniRecord->get('Term 2')?->ku_total;
+            $t1Dk = $SeniRecord->get('Term 1')?->dk_total;
+            $t2Dk = $SeniRecord->get('Term 2')?->dk_total;
+
+            $seniSemester = (!is_null($t1Ku) && !is_null($t2Ku) && !is_null($t1Dk) && !is_null($t2Dk))
+                ? round(($t1Ku + $t2Ku + $t1Dk + $t2Dk) / 4, 0)
+                : ($t1Ku ?? $t2Ku ?? $t1Dk ?? $t2Dk);
+
+            // Art
+            $VisualArtRecord = DB::table('hs_assessment_record_details')
+                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('hs_assessment_record_details.name', $student)
+                ->whereIn('hs_assessment_records.term', ['Term 1', 'Term 2'])
+                ->where('hs_assessment_records.subject', 'Visual Art')
+                ->select(
+                    'hs_assessment_records.term',
+                    'hs_assessment_record_details.ku_total',
+                    'hs_assessment_record_details.dk_total'
+                )
+                ->get()
+                ->keyBy('term');
+
+            $t1Ku = $VisualArtRecord->get('Term 1')?->ku_total;
+            $t2Ku = $VisualArtRecord->get('Term 2')?->ku_total;
+            $t1Dk = $VisualArtRecord->get('Term 1')?->dk_total;
+            $t2Dk = $VisualArtRecord->get('Term 2')?->dk_total;
+
+            $visualArtSemester = (!is_null($t1Ku) && !is_null($t2Ku) && !is_null($t1Dk) && !is_null($t2Dk))
+                ? round(($t1Ku + $t2Ku + $t1Dk + $t2Dk) / 4, 0)
+                : ($t1Ku ?? $t2Ku ?? $t1Dk ?? $t2Dk);
 
 
             $CpIndonesia = DB::table('capaian_pembelajaran')
@@ -1015,7 +1128,11 @@ class KurmerReportController extends Controller
             $geografiSemester = null;
             $mathSemester = null;
             $matematikaSemester = null;
-            // $Semester = null;
+            $agamaSemester = null;
+            $pjokSemester = null;
+            $informatikaSemester= null;
+            $seniSemester = null;
+            $visualArtSemester= null;
 
             $religious = null;
             $fisika = null;
@@ -1073,6 +1190,7 @@ class KurmerReportController extends Controller
             'assesments',
             'students',
             'indonesiaSemester',
+            'agamaSemester',
             'pknSemester',
             'englishSemester',
             'jepangSemester',
@@ -1085,6 +1203,10 @@ class KurmerReportController extends Controller
             'sosiologiSemester',
             'sejarahSemester',
             'geografiSemester',
+            'pjokSemester',
+            'informatikaSemester',
+            'seniSemester',
+            'visualArtSemester',
 
             'religious',
             'CpIslam',

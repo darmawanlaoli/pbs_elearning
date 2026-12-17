@@ -122,7 +122,7 @@
         {{-- AGAMA --}}
         <tr class="tr">
             <th class="th">PENDIDIKAN AGAMA DAN BUDI PEKERTI</th>
-            <th class="th"></th>
+            <th class="th">{{ $agamaSemester }}</th>
             <th class="th cp">{{ $cpAgama ?? 0 }}</th>
         </tr>
 
@@ -157,7 +157,7 @@
         {{-- MATEMATIKA --}}
         <tr class="tr">
             <th class="th">MATEMATIKA</th>
-            <th class="th">{{ $mathSemester + $matematikaSemester }}</th>
+            <th class="th">{{ $mathSemester }}</th>
             <th class="th cp">{{ $CpMath->cp ?? 0 }}</th>
         </tr>
 
@@ -183,7 +183,7 @@
         {{-- PJOK --}}
         <tr class="tr">
             <th class="th">PENDIDIKAN JASMANI, OLAHRAGA DAN KESEHATAN</th>
-            <th class="th">{{ $pe?->kurmer_total }}</th>
+            <th class="th">{{ $pjokSemester }}</th>
             <th class="th cp">{{ $CpPJOK->cp ?? 0 }}</th>
         </tr>
 
