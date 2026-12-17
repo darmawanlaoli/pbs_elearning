@@ -200,7 +200,7 @@
         <tr class="tr">
             <th class="th">SENI BUDAYA DAN PRAKARYA</th>
             <th class="th">{{ $musicSemester }}</th>
-            <th class="th cp">{{ $CpMusic->cp ?? 0 }}</th>
+            <th class="th cp">{{ $CpSeni->cp ?? 0 }}</th>
         </tr>
         @endif
 
