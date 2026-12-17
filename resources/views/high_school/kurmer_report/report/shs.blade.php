@@ -217,7 +217,7 @@
         </tr>
 
         {{-- BIOLOGI --}}
-        @if($biologi->ku_total != null)
+        @if($biologiSemester)
         <tr class="tr">
             <th class="th">BIOLOGI</th>
             <th class="th">{{ $biologiSemester }}</th>
@@ -226,7 +226,7 @@
         @endif
 
         {{-- KIMIA --}}
-        @if($kimia->ku_total != null)
+        @if($kimiaSemester)
         <tr class="tr">
             <th class="th">KIMIA</th>
             <th class="th">{{ $kimiaSemester }}</th>
@@ -235,7 +235,7 @@
         @endif
 
         {{-- FISIKA --}}
-        @if($fisika->ku_total != null)
+        @if($fisikaSemester)
         <tr class="tr">
             <th class="th">FISIKA</th>
             <th class="th">{{ $fisikaSemester }}</th>
@@ -244,7 +244,7 @@
         @endif
 
         {{-- EKONOMI --}}
-        @if($ekonomi->ku_total != null)
+        @if($ekonomiSemester)
         <tr class="tr">
             <th class="th">EKONOMI</th>
             <th class="th">{{ $ekonomiSemester }}</th>
@@ -253,7 +253,7 @@
         @endif
 
         {{-- SEJARAH --}}
-        @if($sejarah->ku_total != null)
+        @if($sejarahSemester != null)
         <tr class="tr">
             <th class="th">SEJARAH</th>
             <th class="th">{{ $sejarahSemester }}</th>
@@ -281,7 +281,7 @@
 
 
         {{-- GEOGRAFI --}}
-        @if($biologi->ku_total != null)
+        @if($geografiSemester)
         <tr class="tr">
             <th class="th">GEOGRAFI</th>
             <th class="th">{{ $geografiSemester }}</th>
@@ -290,7 +290,7 @@
         @endif
 
         {{-- SOSIOLOGI --}}
-        @if($biologi->ku_total != null)
+        @if($sosiologiSemester)
         <tr class="tr">
             <th class="th">SOSIOLOGI</th>
             <th class="th">{{ $sosiologiSemester }}</th>
