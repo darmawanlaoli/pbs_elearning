@@ -78,7 +78,7 @@
                 </tr>
                 <tr>
                     <td style="vertical-align: top;">Nama Sekolah</td>
-                    <td style="vertical-align: top;">: {{ 'SMA Peachblossoms' }}</td>
+                    <td style="vertical-align: top;">: {{ 'SMP Peachblossoms' }}</td>
                 </tr>
                 <tr>
                     <td style="vertical-align: top;">Alamat Sekolah</td>
