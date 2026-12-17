@@ -118,10 +118,6 @@
             <th class="header th">CAPAIAN KOMPETENSI</th>
         </tr>
 
-        <tr>
-            <th style="text-align: left" class="th" colspan="3">Kelompok Umum</th>
-        </tr>
-
         {{-- AGAMA --}}
         <tr class="tr">
             <th class="th">PENDIDIKAN AGAMA DAN BUDI PEKERTI</th>
@@ -146,7 +142,7 @@
         {{-- MATEMATIKA --}}
         <tr class="tr">
             <th class="th">MATEMATIKA</th>
-            <th class="th">{{ $mathSemester }}</th>
+            <th class="th">{{ round($mathSemester) }}</th>
             <th class="th cp">{{ $CpMath->cp ?? 0 }}</th>
         </tr>
 

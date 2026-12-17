@@ -1,4 +1,4 @@
-<table class="tabel mt-5" style="font-weight: bold;">
+<table class="tabel mt-4" style="font-weight: bold;">
     <tr class="tr header">
         <th class="header th" style="width: 20px">NO</th>
         <th class="header th" style="width: 250px">EKSTRAKURIKULAR</th>
@@ -23,7 +23,7 @@
     </tr>
 </table>
 
-<table class="tabel mt-5" style="font-weight: bold; width: 50%">
+<table class="tabel mt-4" style="font-weight: bold; width: 50%">
     <tr class="tr header">
         <th class="header th" colspan="2">KETIDAKHADIRAN</th>
     </tr>
@@ -44,7 +44,7 @@
     </tr>
 </table>
 
-<table style="font-weight: bold; text-align: center; margin-top: 80px; width: 100%">
+<table style="font-weight: bold; text-align: center; margin-top: 50px; width: 100%">
     <tr>
         <th style="width: 33%">Orangtua/Wali</th>
         <th style="width: 33%">Kepala Sekolah</th>

@@ -362,21 +362,6 @@ class KurmerReportController extends Controller
                 ->where('class', $murid->grade)
                 ->first();
 
-                // bahasa Indonesia
-            $indonesiaT1 = DB::table('hs_assessment_record_details')
-                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
-                ->where('name', $student)
-                ->where('term', 'Term 1')
-                ->where('subject', 'Bahasa Indonesia')
-                ->first();
-
-            $indonesiaT2 = DB::table('hs_assessment_record_details')
-                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
-                ->where('name', $student)
-                ->where('term', 'Term 2')
-                ->where('subject', 'Bahasa Indonesia')
-                ->first();
-
             $ReligiousService = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('hs_assessment_record_details.name', $student)
@@ -488,14 +473,10 @@ class KurmerReportController extends Controller
                 ->get()
                 ->keyBy('term');
 
-            $t1 = $MathRecord->get('Term 1')?->kurmer_total;
-            $t2 = $MathRecord->get('Term 2')?->kurmer_total;
+            $mathT1 = $MathRecord->get('Term 1')?->kurmer_total;
+            $mathT2 = $MathRecord->get('Term 2')?->kurmer_total;
 
-            $mathSemester = (!is_null($t1) && !is_null($t2))
-                ? round(($t1 + $t2) / 2, 0)
-                : ($t1 ?? $t2);
-
-            // MATEMATIKA
+            // Math
             $MatematikaRecord = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('hs_assessment_record_details.name', $student)
@@ -508,13 +489,10 @@ class KurmerReportController extends Controller
                 ->get()
                 ->keyBy('term');
 
-            $t1 = $MatematikaRecord->get('Term 1')?->kurmer_total;
-            $t2 = $MatematikaRecord->get('Term 2')?->kurmer_total;
+            $mtkT1 = $MatematikaRecord->get('Term 1')?->kurmer_total;
+            $mtkT2 = $MatematikaRecord->get('Term 2')?->kurmer_total;
 
-            $matematikaSemester = (!is_null($t1) && !is_null($t2))
-                ? round(($t1 + $t2) / 2, 0)
-                : ($t1 ?? $t2);
-
+            $mathSemester = ($mathT1 + $mathT2 + $mtkT1 + $mtkT2)/4;
 
             // BIOLOGI
             $BiologiRecord = DB::table('hs_assessment_record_details')
@@ -1176,7 +1154,6 @@ class KurmerReportController extends Controller
             $sosiologiSemester = null;
             $geografiSemester = null;
             $mathSemester = null;
-            $matematikaSemester = null;
             $agamaSemester = null;
             $pjokSemester = null;
             $informatikaSemester= null;
@@ -1246,7 +1223,6 @@ class KurmerReportController extends Controller
             'englishSemester',
             'jepangSemester',
             'mathSemester',
-            'matematikaSemester',
             'biologiSemester',
             'fisikaSemester',
             'kimiaSemester',

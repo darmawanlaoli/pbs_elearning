@@ -91,7 +91,7 @@
         word-wrap: break-word;
         overflow-wrap: break-word;
         vertical-align: middle;
-        padding: 10px;
+        padding: 6px 10px;
     }
 
     table,
