@@ -493,6 +493,7 @@ class KurmerReportController extends Controller
             $mtkT2 = $MatematikaRecord->get('Term 2')?->kurmer_total;
 
             $mathSemester = ($mathT1 + $mathT2 + $mtkT1 + $mtkT2)/4;
+            $mathHsSemester = ($mathT1 + $mathT2) / 2;
 
             // BIOLOGI
             $BiologiRecord = DB::table('hs_assessment_record_details')
@@ -636,6 +637,46 @@ class KurmerReportController extends Controller
                 ? round(($t1 + $t2) / 2, 0)
                 : ($t1 ?? $t2);
 
+            // IPA
+            $IpaRecord = DB::table('hs_assessment_record_details')
+                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('hs_assessment_record_details.name', $student)
+                ->whereIn('hs_assessment_records.term', ['Term 1', 'Term 2'])
+                ->where('hs_assessment_records.subject', 'IPA')
+                ->select(
+                    'hs_assessment_records.term',
+                    'hs_assessment_record_details.kurmer_total'
+                )
+                ->get()
+                ->keyBy('term');
+
+            $t1 = $IpaRecord->get('Term 1')?->kurmer_total;
+            $t2 = $IpaRecord->get('Term 2')?->kurmer_total;
+
+            $ipaSemester = (!is_null($t1) && !is_null($t2))
+                ? round(($t1 + $t2) / 2, 0)
+                : ($t1 ?? $t2);
+
+            // IPS
+            $IpsRecord = DB::table('hs_assessment_record_details')
+                ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
+                ->where('hs_assessment_record_details.name', $student)
+                ->whereIn('hs_assessment_records.term', ['Term 1', 'Term 2'])
+                ->where('hs_assessment_records.subject', 'IPS')
+                ->select(
+                    'hs_assessment_records.term',
+                    'hs_assessment_record_details.kurmer_total'
+                )
+                ->get()
+                ->keyBy('term');
+
+            $t1 = $IpsRecord->get('Term 1')?->kurmer_total;
+            $t2 = $IpsRecord->get('Term 2')?->kurmer_total;
+
+            $ipsSemester = (!is_null($t1) && !is_null($t2))
+                ? round(($t1 + $t2) / 2, 0)
+                : ($t1 ?? $t2);
+
             // PJOK
             $PjokRecord = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
@@ -712,7 +753,7 @@ class KurmerReportController extends Controller
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('hs_assessment_record_details.name', $student)
                 ->whereIn('hs_assessment_records.term', ['Term 1', 'Term 2'])
-                ->where('hs_assessment_records.subject', 'Seni')
+                ->where('hs_assessment_records.subject', 'Art')
                 ->select(
                     'hs_assessment_records.term',
                     'hs_assessment_record_details.ku_total',
@@ -775,6 +816,8 @@ class KurmerReportController extends Controller
             $musicSemester = (!is_null($t1Ku) && !is_null($t2Ku) && !is_null($t1Dk) && !is_null($t2Dk))
                 ? round(($t1Ku + $t2Ku + $t1Dk + $t2Dk) / 4, 0)
                 : ($t1Ku ?? $t2Ku ?? $t1Dk ?? $t2Dk);
+
+
 
 
             $CpIndonesia = DB::table('capaian_pembelajaran')
@@ -1154,6 +1197,7 @@ class KurmerReportController extends Controller
             $sosiologiSemester = null;
             $geografiSemester = null;
             $mathSemester = null;
+            $mathHsSemester = null;
             $agamaSemester = null;
             $pjokSemester = null;
             $informatikaSemester= null;
@@ -1195,9 +1239,12 @@ class KurmerReportController extends Controller
             $CpCatholic = [];
             $CpPJOK = [];
             $CpMath = [];
-
+            $CpIpa = [];
+            $CpIps = [];
 
             $indonesiaSemester = null;
+            $ipaSemester = null;
+            $ipsSemester = null;
             $CpIndonesia = [];
             $visualArt = null;
             $CpSeni = [];
@@ -1223,6 +1270,7 @@ class KurmerReportController extends Controller
             'englishSemester',
             'jepangSemester',
             'mathSemester',
+            'mathHsSemester',
             'biologiSemester',
             'fisikaSemester',
             'kimiaSemester',
@@ -1235,6 +1283,8 @@ class KurmerReportController extends Controller
             'seniSemester',
             'visualArtSemester',
             'musicSemester',
+            'ipaSemester',
+            'ipsSemester',
             'dTSemester',
 
             'religious',
@@ -1254,6 +1304,8 @@ class KurmerReportController extends Controller
             'CpBiologi',
             'visualArt',
             'CpSeni',
+            'CpIpa',
+            'CpIps',
             'kimia',
             'CpKimia',
             'sejarah',

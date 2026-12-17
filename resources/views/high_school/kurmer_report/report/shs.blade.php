@@ -157,7 +157,7 @@
         {{-- MATEMATIKA --}}
         <tr class="tr">
             <th class="th">MATEMATIKA</th>
-            <th class="th">{{ $mathSemester }}</th>
+            <th class="th">{{ round($mathHsSemester); }}</th>
             <th class="th cp">{{ $CpMath->cp ?? 0 }}</th>
         </tr>
 

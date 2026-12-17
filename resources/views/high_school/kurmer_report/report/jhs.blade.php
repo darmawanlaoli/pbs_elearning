@@ -146,11 +146,18 @@
             <th class="th cp">{{ $CpMath->cp ?? 0 }}</th>
         </tr>
 
-        {{-- BAHASA JEPANG --}}
+        {{-- IPA --}}
         <tr class="tr">
-            <th class="th">BAHASA JEPANG</th>
-            <th class="th">{{ $jepangSemester }}</th>
-            <th class="th cp">{{ $CpJapanese->cp ?? 0 }}</th>
+            <th class="th">ILMU PENGETAHUAN ALAM</th>
+            <th class="th">{{ $ipaSemester }}</th>
+            <th class="th cp">{{ $CpIpa->cp ?? 0 }}</th>
+        </tr>
+
+        {{-- IPS --}}
+        <tr class="tr">
+            <th class="th">ILMU PENGETAHUAN SOSIAL</th>
+            <th class="th">{{ $ipsSemester }}</th>
+            <th class="th cp">{{ $CpIps->cp ?? 0 }}</th>
         </tr>
 
     </table>
