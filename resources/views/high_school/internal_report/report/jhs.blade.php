@@ -174,7 +174,7 @@
     </table>
 
     <div class="footer">
-        <span class="left">{{ $murid->name .'/'.$murid->class.'/2026-2027' }}</span>
+        <span class="left">{{ $murid->name .'/'.$murid->class.'/T2S1/PRC/2026-2027' }}</span>
         <span class="right"></span>
     </div>
 </div>
@@ -352,7 +352,7 @@
 
 
     <div class="footer">
-        <span class="left">{{ $murid->name .'/'.$murid->class.'/2026-2027' }}</span>
+        <span class="left">{{ $murid->name .'/'.$murid->class.'/T2S1/PRC/2026-2027' }}</span>
         <span class="right"></span>
     </div>
 </div>
@@ -529,7 +529,7 @@
 
 
     <div class="footer">
-        <span class="left">{{ $murid->name .'/'.$murid->class.'/2026-2027' }}</span>
+        <span class="left">{{ $murid->name .'/'.$murid->class.'/T2S1/PRC/2026-2027' }}</span>
         <span class="right"></span>
     </div>
 </div>
@@ -732,7 +732,7 @@
 
 
     <div class="footer">
-        <span class="left">{{ $murid->name .'/'.$murid->class.'/2026-2027' }}</span>
+        <span class="left">{{ $murid->name .'/'.$murid->class.'/T2S1/PRC/2026-2027' }}</span>
         <span class="right"></span>
     </div>
 </div>
@@ -881,7 +881,7 @@
     </table>
 
     <div class="footer">
-        <span class="left">{{ $murid->name .'/'.$murid->class.'/2026-2027' }}</span>
+        <span class="left">{{ $murid->name .'/'.$murid->class.'/T2S1/PRC/2026-2027' }}</span>
         <span class="right"></span>
     </div>
 </div>

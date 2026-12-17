@@ -163,7 +163,7 @@
     </table>
 
     <div class="footer">
-        <span class="left">{{ $murid->name .'/'.$murid->class.'/T2S1/PRC/2026-2027' }}</span>
+        <span class="left">{{ $murid->name .'/'.$murid->class.'/2026-2027' }}</span>
         <span class="right"></span>
     </div>
 </div>
@@ -223,7 +223,7 @@
     @include('high_school.kurmer_report.report.last_page')
 
     <div class="footer">
-        <span class="left">{{ $murid->name .'/'.$murid->class.'/T2S1/PRC/2026-2027' }}</span>
+        <span class="left">{{ $murid->name .'/'.$murid->class.'/2026-2027' }}</span>
         <span class="right"></span>
     </div>
 </div>
