@@ -1053,9 +1053,11 @@ class KurmerReportController extends Controller
                 // ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
                 ->where('academic_year', $current_year)
                 ->where('term', $current_term)
-                ->where('subject', 'IPS')
+                ->where('subject', 'ILMU PENGETAHUAN SOSIAL')
                 ->where('class', $murid->grade)
                 ->first();
+
+
 
             $dt = DB::table('hs_assessment_record_details')
                 ->join('hs_assessment_records', 'hs_assessment_records.id', '=', 'hs_assessment_record_details.id_assesment')
